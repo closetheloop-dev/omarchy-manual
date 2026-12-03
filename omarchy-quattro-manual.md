@@ -180,7 +180,7 @@ hl.config({
 
 A floating workspace works like a traditional desktop: windows overlap, and you move and size them yourself. Each window gets a titlebar in your theme's colors, with buttons to minimize, maximize, tile, and close. `Super + M` minimizes the focused window too. A minimized window waits in the dock; click its app to bring it back. Click a window to bring it forward. Resize it from any edge or corner. Double-click a titlebar to maximize the window while keeping the top bar in view, and again to get its old size back. Chrome and other Chromium-based browsers, Disks and Document Viewer skip the titlebar and use their own header instead; `Super + Alt + F` maximizes them, and `Super + M` minimizes them.
 
-Every workspace has a dock, with your pinned apps, everything that's running, and a grid of every app behind the apps button, which `Super + Alt + Space` and _Apps_ in the Omarchy menu open too. Right-click an app on the grid, or press `Delete`, to uninstall it. Click an app to open it, or to bring its window forward; click again to cycle through its windows. Files only brings back a window from the workspace you're on and otherwise opens a new one, and Terminal and Agent always start another, though a minimized window comes back first. Middle-click opens a new window. Drag an icon along the dock to move it; dragging a running app in among the others keeps it there. Right-click to keep an app in the dock, take it out, or quit it. The dock stays out while a workspace is empty, and once the workspace has a window it hides until the pointer reaches its edge. A fullscreen window hides it altogether. Drag the apps button toward another edge of the screen to move the dock there. Right-click it for _Position_, to pick an edge, _Layout_, to set the default layout as _Appearance > Workspace Layout_ does, and _Visibility_, to keep the dock always on, have the first app hide it, or keep it always hidden. `omarchy dock visibility always` sets that from a terminal. The icons stand bare on whatever is behind them; _Backdrop_ in the same menu puts a blurred shelf under them, as _Appearance > Dock > Dock Backdrop_ and `omarchy dock backdrop on` do. The position is also under _Appearance > Dock > Dock Position_, and `omarchy dock position left` sets it from a terminal. Apps you keep in the dock are faded while they aren't running. To turn the dock off, use _Appearance > Dock > Dock Visibility > Disable Dock_ or `omarchy dock visibility off`.
+Every workspace has a dock, with your pinned apps, everything that's running, and a grid of every app behind the apps button, which `Super + Alt + Space` and _Apps_ in the Omarchy menu open too. Right-click an app on the grid, or press `Delete`, to uninstall it. Click an app to open it, or to bring its window forward; click again to cycle through its windows. Files only brings back a window from the workspace you're on and otherwise opens a new one, and Terminal and Agent always start another, though a minimized window comes back first. Middle-click opens a new window. Drag an icon along the dock to move it; dragging a running app in among the others keeps it there. Right-click to keep an app in the dock, take it out, or quit it. The dock stays out while a workspace is empty, and once the workspace has a window it hides until the pointer reaches its edge. A fullscreen window hides it altogether. Drag the apps button toward another edge of the screen to move the dock there. Right-click it for _Position_, to pick an edge, _Layout_, to set the default layout as _Appearance > Workspace Layout_ does, and _Visibility_, to keep the dock always on, have the first app hide it, or keep it always hidden. `omarchy dock visibility always` sets that from a terminal. The icons stand bare on an empty workspace, and on a glassy shelf that blurs whatever is behind them once the workspace has a window; _Background_ in the same menu keeps them _Glassy_ or _Clear_ always instead, as _Appearance > Dock > Dock Background_ and `omarchy dock background glassy` do. The position is also under _Appearance > Dock > Dock Position_, and `omarchy dock position left` sets it from a terminal. Apps you keep in the dock are faded while they aren't running. To turn the dock off, use _Appearance > Dock > Dock Visibility > Disable Dock_ or `omarchy dock visibility off`.
 
 New workspaces, and any you haven't given a layout of their own with `Super + L`, use the default layout. Changing the default resets every workspace without windows to it, while one with windows on it keeps the layout it has. A window minimized to the dock still counts as a window on the workspace it left. Pick it under _Appearance > Workspace Layout_: Tiling, Floating, or Scrolling. `omarchy hyprland workspace layout default scrolling` sets it from a terminal.
 
@@ -943,6 +943,8 @@ Silencing notifications holds them back, except Omarchy's own confirmations, eme
 
 The location is detected from your IP address, which is usually close enough, but not always. You can pin it down with `omarchy weather location --set Malibu`, or be exact about it by adding coordinates: `omarchy weather location --set Malibu 34.0259,-118.7798`. Run `omarchy weather location` on its own to see where it thinks you are, and `--clear` to go back to auto-detection.
 
+Units follow the pinned place's country when one is saved, and picking a search suggestion saves its country for you. From the CLI, pass a two-letter code: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` keeps Melbourne in °C on an `en_US` session even when wttr.in is unavailable. Without a saved country, units follow wttr.in's reported country, then the session's locale.
+
 ### Battery
 
 `Super + Ctrl + Alt + B`
@@ -1445,11 +1447,11 @@ But you should treat these skills as experimental. Different models will use it 
 
 ## Alternative Editors
 
-Omarchy ships with Plain as the default editor on new installs and [Neovim](https://neovim.io/) preinstalled, but if you'd like something a bit more mainstream and familiar, you can run the Omarchy Menu (`Super + Space`) and see the options under _Install > Editor_. We have VSCode, Cursor, Zed, Sublime Text, Helix, Vim, and Emacs listed there. If you don't find what you're looking for, checkout _Install > Package_, and see if it isn't in an Arch package (and if not, try _Install > AUR_ to check the AUR).
+Omarchy ships with Plain as the default editor on new installs and [Neovim](https://neovim.io/) preinstalled, but if you'd like something a bit more mainstream and familiar, you can run the Omarchy Menu (`Super + Space`) and see the options under _Install > Editor_. We have VSCode, Grok Build (formerly Cursor), Zed, Sublime Text, Helix, Vim, and Emacs listed there. If you don't find what you're looking for, checkout _Install > Package_, and see if it isn't in an Arch package (and if not, try _Install > AUR_ to check the AUR).
 
 The original `vi` editor is also available out of the box. Run `vi filename` to edit a file in the terminal.
 
-Theme matching is offered for `VSCode`, `Cursor`, `VSCodium`, and `Helix`.
+Theme matching is offered for `VSCode`, `Grok Build`, `VSCodium`, and `Helix`.
 
 You can set the system-wide default editor under `Setup > Defaults > Editor`.
 
@@ -3144,6 +3146,83 @@ Be clear-eyed about this one: while it's on, anything running as your user can d
 Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop, for the **Next boot**, the **Next 3 boots**, or **Always**. Waking from sleep stops asking for your password too. Run it again to turn it off, which removes the key from the disk.
 
 While it's on, the encryption no longer protects the machine against someone who takes it: the key travels with it. Turn it on only for as long as you need it.
+
+## Secure Boot
+
+Omarchy offers opt-in UEFI Secure Boot on x86_64 with Omarchy-signed bootloaders and kernels. You do not generate, store, or rotate kernel signing keys on your machine: Omarchy signs the bootloader and kernel centrally, and `omarchy-boot-secure` enrolls Omarchy's public Root CA alongside Microsoft's keys.
+
+Before enabling Secure Boot, confirm your machine meets these requirements:
+
+- **x86_64 UEFI firmware** with **TPM 2.0** and **hardware IOMMU** (Intel VT-d or AMD-Vi) enabled in UEFI settings. BIOS/legacy boot, Intel and T2 Macs, Steam Deck, HP ZBook Ultra G3a 16, and ARM (`aarch64`) are not supported today.
+- **`systemd-boot` active:** check with `omarchy-boot-backend`. If your machine uses Limine, switch first with _Update > Secure Bootloader_ (`omarchy-update-secure-bootloader`), which requires two successful boots to complete, and confirm `Switch: active` with `omarchy-boot-switch status`. Switching removes Limine snapshots and can drop other OS entries from the boot menu.
+- **No active DKMS modules:** under kernel lockdown, locally built unsigned DKMS modules cannot load. Remove any `*-dkms` packages and leftover trees under `/var/lib/dkms`, or switch to prebuilt Omarchy driver packages (`linux-omarchy-nvidia-open`, `linux-omarchy-nvidia-580xx`, `linux-omarchy-ipu7`, `linux-omarchy-v4l2loopback`, `linux-omarchy-openrazer`).
+- **UEFI Setup Mode (or existing `sbctl` keys):** your firmware must let you clear Secure Boot keys into Setup Mode so `omarchy-boot-secure` can enroll Omarchy's Root CA. Laptops whose firmware hides Secure Boot key management (such as many Razer Blade models) cannot enroll custom CAs until Omarchy ships a Microsoft-signed shim.
+- **Hibernation trade-off:** kernel lockdown blocks resuming unverified hibernation images, so hibernation is unavailable while Secure Boot is enabled.
+
+### Enabling Secure Boot
+
+1. Run `omarchy update` and reboot if a new kernel was installed.
+
+2. Install the setup tool and check your machine before touching UEFI settings:
+
+   ```bash
+   omarchy-pkg-add omarchy-boot-secure
+   sudo omarchy-boot-secure --check
+   ```
+
+3. If you dual-boot Windows with **BitLocker**, suspend BitLocker in an elevated Windows PowerShell **before** changing any Secure Boot keys or settings (including User Mode key updates), and keep your 48-digit BitLocker recovery key handy:
+
+   ```powershell
+   Suspend-BitLocker -MountPoint C: -RebootCount 0
+   ```
+
+4. **Enter UEFI Setup Mode (one-time BIOS step).** Skip this step if you already manage keys with `sbctl` in User Mode or if Omarchy's Root CA is already enrolled. Back up any custom keys you want to keep, reboot into UEFI settings with `systemctl reboot --firmware-setup`, and clear **all** Secure Boot keys (do not choose _Restore Factory Keys_, Dell's _Reset All Keys_, or _Reset BIOS Defaults_):
+
+   | Firmware / Vendor | Where to enter Setup Mode |
+   |---|---|
+   | **Framework (InsydeH2O)** | _Security > Secure Boot > Erase all Secure Boot Settings_ (keep _Enforce Secure Boot_ enabled). |
+   | **Dell** | _Boot Configuration > Secure Boot > Expert Key Management > Enable Custom Mode > Delete All Keys_. Leave _Custom Mode_ enabled and avoid _Reset All Keys_. On Dell XPS desktops with discrete GPUs (such as XPS 8950/8960), switch the monitor to the integrated display output if POST goes blank after deleting keys. |
+   | **ThinkPad / Lenovo** | Use the model-specific option under _Security > Secure Boot_ that clears **all** Secure Boot keys. Clearing only `PK` can leave `KEK` and `db` immutable. |
+   | **AMI Aptio (ASUS, MSI, Gigabyte, desktops)** | _Security_ or _Boot > Secure Boot > Secure Boot Mode: Custom > Key Management > Clear Secure Boot Keys_ (or _Delete all Secure Boot variables_). |
+
+5. Boot back into Omarchy and enable Secure Boot:
+
+   ```bash
+   sudo omarchy-boot-secure enable
+   ```
+
+6. Reboot. Many boards turn Secure Boot on automatically after enrollment; if yours leaves it off, open UEFI settings and set **Secure Boot** to **Enabled**. After booting back into Omarchy, verify all 14 checks pass:
+
+   ```bash
+   sudo omarchy-boot-secure status
+   ```
+
+7. If you dual-boot Windows, boot Windows via your firmware boot menu to confirm it starts cleanly. If BitLocker was suspended in step 3, verify `Confirm-SecureBootUEFI` returns `True` in an elevated PowerShell and resume BitLocker so it reseals against the updated Secure Boot database:
+
+   ```powershell
+   Resume-BitLocker -MountPoint C:
+   ```
+
+Never run `sbctl sign` on Omarchy's kernel or `systemd-boot` — both arrive pre-signed by Omarchy, and `omarchy-boot-secure` rejects locally re-signed copies.
+
+### Disabling Secure Boot
+
+1. If you dual-boot Windows with BitLocker, suspend BitLocker (`Suspend-BitLocker -MountPoint C: -RebootCount 0`) before changing UEFI Secure Boot settings or restoring factory keys.
+2. Reboot into UEFI firmware settings and set **Secure Boot** to **Disabled**.
+3. Boot back into Omarchy and run:
+
+   ```bash
+   sudo omarchy-boot-secure disable
+   ```
+
+`omarchy-boot-secure disable` refuses while firmware still reports Secure Boot enabled so you cannot accidentally leave your machine unbootable. Once disabled, you may optionally restore factory keys in BIOS and then boot Windows to resume BitLocker.
+
+### Troubleshooting
+
+- **`Active DKMS modules (...) cannot load under lockdown=integrity`:** Remove the listed `*-dkms` package and leftover directory under `/var/lib/dkms`, or switch to a prebuilt signed package such as `linux-omarchy-nvidia-open` or `linux-omarchy-nvidia-580xx`, then re-run `sudo omarchy-boot-secure --check`.
+- **`File is immutable: .../KEK-...` or `db-...`:** Only `PK` was cleared. Use the firmware option that clears **all** Secure Boot keys, reboot, and retry `sudo omarchy-boot-secure enable`.
+- **`Stored kernel image has an extra signature` or `Signed systemd-boot loader has an extra signature`:** Untrack the reported path with `sudo sbctl remove-file <path>`, reinstall `linux-omarchy` or `systemd-boot-omarchy-signed`, run `sudo omarchy-boot-rebuild`, and retry.
+- **`Omarchy Secure Boot is enabled` during factory reset or old snapshot restore:** Turn Secure Boot off in firmware and run `sudo omarchy-boot-secure disable` first.
 
 ## Signing Keys
 
