@@ -12,13 +12,23 @@ Let's get started with the basics.
 
 # Chapter 2: Getting Started
 
-Omarchy is installed using an ISO. You can choose between a full-disk install, which takes over the entire drive, or a free-space install, which puts Omarchy in the unallocated space on a drive — that's how you dual boot alongside Windows or another OS (see [dual-boot install](#chapter-50-dual-boot-install) — note that you'll need to turn off BitLocker in Windows first). Either way, the installation defaults to full encryption, and the full-disk option will wipe the selected drive, so be sure to take a backup before using an existing one!
+Omarchy is installed using an ISO. You can choose between a full-disk install, which takes over the entire drive, or a free-space install, which puts Omarchy in the unallocated space on a drive — that's how you dual boot alongside Windows or another OS (see [dual-boot install](#chapter-50-dual-boot-install) — note that you'll need to turn off BitLocker in Windows first). Either way, the installation is always fully encrypted, and the full-disk option will wipe the selected drive, so be sure to take a backup before using an existing one!
 
 On an Apple Silicon Mac, you install from macOS instead, with no ISO or USB stick. See [Omarchy for Apple Silicon](#omarchy-for-apple-silicon).
 
 [Download the Omarchy ISO](https://omarchy.org/) first, put it on a USB stick (use [Rufus](https://rufus.ie/) on Windows, [balenaEtcher](https://etcher.balena.io/) on Mac, or [caligula](https://github.com/ifd3f/caligula) on Linux), and boot off the stick.
 
-_You must turn off Secure Boot and/or TPM in the BIOS. You have to turn these off to be able to install Omarchy. They're Microsoft security schemes meant for Windows and Microsoft-affiliated Linux distributions._
+There are three ISOs, so pick the one for your machine:
+
+- **x86** for PCs with an Intel or AMD processor.
+- **ARM** for the NVIDIA DGX Spark, RTX Spark laptops from ASUS and Dell, and the Raspberry Pi 4.
+- **Snapdragon** for laptops with a Qualcomm Snapdragon processor.
+
+In mainland China, download the China edition's ISOs from [omarchy.cn](https://omarchy.cn/) instead.
+
+Omarchy supports Secure Boot, and you [set it up](#secure-boot) once Omarchy is installed. The USB stick itself can't start with it on yet, so turn off **Secure Boot** in your UEFI settings before booting the stick, but leave **TPM 2.0** on.
+
+Not ready to install? Press `Space` on the installer's welcome screen to try the full Omarchy desktop without touching your disks. Your machine's hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.
 
 Then answer the configuration questions, and confirm them like this:
 
@@ -124,7 +134,7 @@ The instincts transfer faster than you'd think. Skim the [hotkeys](#chapter-7-ho
 
 # Chapter 4: Navigation
 
-Everything in Omarchy happens via the keyboard — _EVERYTHING!_ When the system first starts, you literally can't do a thing with the mouse alone. But you can hit `Super + Space` to reveal the Omarchy Menu and from here you can do just about everything.
+Everything in Omarchy happens via the keyboard — _EVERYTHING!_ When the system first starts, you get an empty workspace with the top bar and the dock, and you can click an app in the dock or the Omarchy logo in the bar. But the fast way is to hit `Super + Space` to reveal the Omarchy Menu, and from here you can do just about everything.
 
 But the Omarchy menu is not even intended to be the main way to operate the system most of the time. We can get faster than that! All the most important applications are bound directly to individual hotkeys. You start the terminal with `Super + Return` and a browser with `Super + Shift + Return`. Try doing one after the other, and you'll see the magic of Hyprland's tiling in action:
 
@@ -178,7 +188,7 @@ hl.config({
 
 ### Floating workspaces
 
-A floating workspace works like a traditional desktop: windows overlap, and you move and size them yourself. Each window gets a titlebar in your theme's colors, with buttons to minimize, maximize, tile, and close. `Super + M` minimizes the focused window too. A minimized window waits in the dock; click its app to bring it back. Click a window to bring it forward. Resize it from any edge or corner. Double-click a titlebar to maximize the window while keeping the top bar in view, and again to get its old size back. Chrome and other Chromium-based browsers, Disks and Document Viewer skip the titlebar and use their own header instead; `Super + Alt + F` maximizes them, and `Super + M` minimizes them.
+A floating workspace works like a traditional desktop: windows overlap, and you move and size them yourself. Each window gets a titlebar in your theme's colors, with buttons to minimize, maximize, tile, and close. `Super + M` minimizes the focused window too. A minimized window waits in the dock; click its app to bring it back. Click a window to bring it forward. Resize it from any edge or corner. Double-click a titlebar to maximize the window while keeping the top bar in view, and again to get its old size back. Chrome and other Chromium-based browsers get the same titlebar, because Omarchy sets them to use the system title bar. A browser you've switched back to its own frame skips the titlebar and uses its own header instead; `Super + Alt + F` maximizes it, and `Super + M` minimizes it.
 
 Every workspace has a dock, with your pinned apps, everything that's running, and a grid of every app behind the apps button, which `Super + Alt + Space` and _Apps_ in the Omarchy menu open too. Right-click an app on the grid, or press `Delete`, to uninstall it. Click an app to open it, or to bring its window forward; click again to cycle through its windows. Files only brings back a window from the workspace you're on and otherwise opens a new one, and Terminal and Agent always start another, though a minimized window comes back first. Middle-click opens a new window. Drag an icon along the dock to move it; dragging a running app in among the others keeps it there. Right-click to keep an app in the dock, take it out, or quit it. The dock stays out while a workspace is empty, and once the workspace has a window it hides until the pointer reaches its edge. A fullscreen window hides it altogether. Drag the apps button toward another edge of the screen to move the dock there. Right-click it for _Position_, to pick an edge, _Layout_, to set the default layout as _Appearance > Workspace Layout_ does, and _Visibility_, to keep the dock always on, have the first app hide it, or keep it always hidden. `omarchy dock visibility always` sets that from a terminal. The icons stand bare on an empty workspace, and on a glassy shelf that blurs whatever is behind them once the workspace has a window; _Background_ in the same menu keeps them _Glassy_ or _Clear_ always instead, as _Appearance > Dock > Dock Background_ and `omarchy dock background glassy` do. The position is also under _Appearance > Dock > Dock Position_, and `omarchy dock position left` sets it from a terminal. Apps you keep in the dock are faded while they aren't running. To turn the dock off, use _Appearance > Dock > Dock Visibility > Disable Dock_ or `omarchy dock visibility off`.
 
@@ -222,9 +232,9 @@ It's also the one piece of the desktop that's always on screen, so it's worth kn
 
 ## What's on it by default
 
-The bar has three sections. On the left sits the Omarchy logo (the menu launcher) and the workspace indicators. In the center you get the status indicators, the clock, Elsewhen (a world clock), the weather, and an Omarchy update badge. On the right: the system tray, the keyboard layout (when more than one layout or input method is configured), agents, bluetooth, network, audio, display, and power.
+The bar has three sections. On the left sits the Omarchy logo (the menu launcher) and the workspace indicators. In the center you get the status indicators, the clock, Elsewhen (a world clock), the weather, and an Omarchy update badge. On the right: the system tray, the keyboard layout (when more than one layout or input method is configured), agents, bluetooth, audio, network, display, and power.
 
-A few of those only show up when they have something to say. The keyboard layout appears only if you've configured more than one layout or input method. The update badge appears only when there's an Omarchy update waiting.
+A few of those only show up when they have something to say. The keyboard layout appears only if you've configured more than one layout or input method. The update badge appears only when there's an Omarchy update waiting. Two more widgets sit on the right and only show up when they apply: a camera widget while your webcam is in use, with gamma, contrast, and saturation for its picture, and a Shure MV7+ widget while that microphone is plugged in.
 
 ## Clicking around
 
@@ -271,8 +281,8 @@ The panels aren't read-outs. They're where you actually do the thing:
 - **Audio** has a master volume slider, an output-device picker, and a per-app mixer, so you can turn down that one browser tab without touching everything else.
 - **Network** scans for Wi-Fi, shows signal strength, connects, and lets you pick a DNS provider.
 - **Bluetooth** lists your devices with connect/disconnect and battery levels.
-- **Power** shows battery stats, charts the last 24 hours of battery level and time on power (hover an hour to see what it used) alongside your screen-on time, limits charging to spare the battery, switches power profiles (it remembers a separate choice for battery and AC), and prints some system info.
-- **Display** carries a brightness slider, text size, monitor scaling presets, and — when you have more than one screen — per-monitor controls. See [monitors](#chapter-33-monitors) for the deeper story.
+- **Power** shows your battery's charge, size, and health, charts the last 24 hours of battery level and time on power (hover an hour to see what it used) alongside your screen-on time, shows how much battery the last sleep used, limits charging to spare the battery (with a one-time top-up to 100% for when you travel), and switches power profiles (it remembers a separate choice for battery and AC).
+- **Display** shows one display at a time, with its brightness, text size, scale, resolution, and refresh rate. With more than one screen, a map below shows them all at their relative sizes: drag one next to another to arrange them, right-click one to rotate it, or switch the whole setup between Extend and Mirror. See [monitors](#chapter-33-monitors) for the deeper story.
 - **Clock** opens a month grid with ISO week numbers and month stepping.
 - **World clock** keeps a row per city, with its weather and how its day is going. Search finds towns as well as time zones, so Fort Lauderdale is Fort Lauderdale and not New York. If the line at the top names the wrong city, click it and say where you are; pick somewhere on another time zone and the system clock moves there too, which is handy when you travel. Hover a city and click the person button to say who lives there — plain names, or `@` GitHub handles to bring their faces along.
 
@@ -292,7 +302,7 @@ Removing either service takes its widget back off the bar.
 
 ## Indicators
 
-The little cluster in the center is the indicators widget. These are status glyphs for modes you've turned on: do not disturb, night light, a queued [reminder](#chapter-9-reminders), an active screen recording, and stay awake, plus warnings while passwordless sudo is on or someone is connected to a remote session. They light up when the mode is active and otherwise stay out of the way — hover just beside them, where the inactive ones would sit, to peek at those. Clicking an indicator toggles that mode. One more is status only: a remote session lights up red while someone is connected to this machine through gliff.
+The little cluster in the center is the indicators widget. These are status glyphs for modes you've turned on: do not disturb, night light, a queued [reminder](#chapter-9-reminders), an active screen recording, and stay awake, plus red warnings while passwordless sudo or [passwordless login](#passwordless-login) is on. They light up when the mode is active and otherwise stay out of the way — hover just beside them, where the inactive ones would sit, to peek at those. Clicking an indicator toggles that mode. One more is status only: a remote session lights up red while someone is connected to this machine through gliff.
 
 If you'd rather they were always visible, set `alwaysShow` to `true` on the widget. And if you only care about some of them, list the ones you want in `items`: `["Dnd", "Reminder", "NightLight"]`. You can have more than one indicators widget, so different sections can show different subsets.
 
@@ -448,7 +458,7 @@ The icons in the app launcher and dock are drawn in the colors of your theme, so
 
 You can install an icon set someone else has made with _Install > Style > Icons_ (or `omarchy icons install <git url>`), and remove it again under _Remove > Icons_. _Update > Extra Icons_ fetches the latest version of the sets you have installed.
 
-To make your own, put your icons in `~/.config/omarchy/icons/<name>/`, one file per app, named after the `Icon=` line of the app's `.desktop` file. A file ending in `.svg` is shown as it is. A file ending in `.svg.tpl` is drawn in the theme's colors: write `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` or `{{ icon_shadow }}` where a color goes. The default set in `/usr/share/omarchy/icons/papercraft/` is a good place to start from. Add a `preview.png` to show your set in the picker; without one, Omarchy draws a preview from your icons. To change a single icon of the default set, put your version in `~/.config/omarchy/icons/papercraft/`.
+To make your own, put your icons in `~/.config/omarchy/icons/<name>/`, one file per app, named after the `Icon=` line of the app's `.desktop` file. A file ending in `.svg` is shown as it is. A file ending in `.svg.tpl` is drawn in the theme's colors: write `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}`, `{{ icon_shadow }}`, `{{ icon_red }}` or `{{ icon_orange }}` where a color goes. The default set in `/usr/share/omarchy/icons/papercraft/` is a good place to start from. Add a `preview.png` to show your set in the picker; without one, Omarchy draws a preview from your icons. To change a single icon of the default set, put your version in `~/.config/omarchy/icons/papercraft/`.
 
 ### Boot and login
 
@@ -633,6 +643,8 @@ Resizing uses the two keys right of 0, whatever your keyboard prints on them: `-
 
 Change/add bindings in `~/.config/hypr/bindings.lua`.
 
+On the China edition, the hotkeys for services that don't work in mainland China go to their local stand-ins: `Super + Shift + A` opens DeepSeek, `Super + Shift + Alt + A` Qwen, `Super + Shift + Y` Bilibili, `Super + Shift + S` Amap, and `Super + Shift + X` Weibo. The Spotify, Signal, HEY, WhatsApp, Google Messages, and Google Photos hotkeys are left unbound there.
+
 ## Universal clipboard
 
 | Hotkey                  | Function              |
@@ -786,6 +798,7 @@ These functions must be run inside a Tmux session.
 | ------- | -------- |
 | `tdl <ai> [<second_ai>]` | Create dev layout with editor, AI, and terminal |
 | `tdlm <ai> [<second_ai>]` | Create dev layout per subdirectory |
+| `tds` | Create dev square with editor, diff watcher, terminal, and opencode |
 | `tsl <count> <command>` | Create multi-pane swarm layout |
 
 ## Ghostty Terminal
@@ -845,7 +858,7 @@ Ghostty terminal is installed using _Install > Terminal_ via the Omarchy menu.
 
 ## Quick Emojis
 
-You can use `Super + Ctrl + E` to show a complete emoji picker that'll put the selection on the clipboard or you can use these quick access options.
+You can use `Super + Ctrl + E` to show a complete emoji picker that types your pick straight into the app you're in, or you can use these quick access options.
 
 | Hotkey       | EM | Clue       |
 | ------------ | -- | ---------- |
@@ -925,7 +938,7 @@ Cards offer what they carry: _Copy code_ for verification codes (kept out of [cl
 
 `Super + ,` dismisses the newest notification, or opens what it points to when it offers that, `Super + Alt + ,` dismisses only the last one, `Super + Shift + ,` dismisses them all, and `Super + Shift + Alt + ,` opens the history. To use them without the mouse, press `Super + Ctrl + ,`. The newest notification is selected and its buttons numbered: press a number to use one, `Enter` to click the notification, `↑` and `↓` to move between notifications, `Delete` to dismiss one, and `Esc` to give the keyboard back. It also lets go on its own after a few idle seconds.
 
-Silencing notifications holds them back, except Omarchy's own confirmations, emergency alerts, and verification codes, which you asked for a moment ago. Put the last few back on screen, held back or not, with `Super + Shift + Alt + ,`. History is kept for a day.
+Silencing notifications holds them back, except Omarchy's own confirmations, emergency alerts, and verification codes, which you asked for a moment ago. Notifications are held back the same way while a window is fullscreen on that display, so a game or a video isn't interrupted. Put the last few back on screen, held back or not, with `Super + Shift + Alt + ,`. History is kept for a day.
 
 ## Hotkey notices
 
@@ -982,6 +995,7 @@ Everything you can grab off the screen hangs off the Print Screen key. One key o
 | `Print Screen` | Screenshot |
 | `Super + Ctrl + Alt + C` | Screenshot |
 | `Alt + Print Screen` | Screenrecord (or stop the one that's running) |
+| `Super + Shift + Ctrl + Alt + C` | Screenrecord with no audio, skipping the menu (hit again to stop) |
 | `Super + Print Screen` | Colour picker |
 | `Super + Ctrl + Print Screen` | Extract text from a region |
 | `Super + Ctrl + C` | Capture menu |
@@ -1016,9 +1030,9 @@ These bindings only exist while Omasnap is open, so they can't collide with anyt
 
 ## Screen recording
 
-`Alt + Print Screen` opens _Trigger > Capture > Screenrecord_, which asks what you want on the soundtrack: no audio, desktop audio, desktop plus microphone, or desktop plus microphone plus webcam. That last one only shows up if you actually have a camera plugged in. Pick one and Omarchy's recording picker lets you drag a region or click a window or monitor.
+`Alt + Print Screen` opens _Trigger > Capture > Screenrecord_, which asks what you want on the soundtrack: no audio, desktop audio, desktop plus microphone, or desktop plus microphone plus webcam. That last one only shows up if you actually have a camera plugged in. Pick one and Omarchy's recording picker lets you drag a region or click a window or monitor. To skip the menu and record with no audio right away, hit `Super + Shift + Ctrl + Alt + C`.
 
-Recording runs on gpu-screen-recorder, which encodes on the GPU at 60fps and falls back to the CPU if it has to; on GPUs it doesn't support, such as Apple Silicon's, Omarchy records with wf-recorder instead. The result is an MP4 in `~/Videos`, named `screenrecording-2026-08-13_14-22-05.mp4`. Set `OMARCHY_SCREENRECORD_DIR` to change that — but note that unlike the screenshot directory, this one has to exist already, or the recording refuses to start.
+Recording runs on gpu-screen-recorder, which encodes on the GPU at 60fps and falls back to the CPU if it has to. Anything larger than 4K is recorded at 4K, so the file plays everywhere. On GPUs it doesn't support, such as Apple Silicon's, Omarchy records with wf-recorder instead. The result is an MP4 in `~/Videos`, named `screenrecording-2026-08-13_14-22-05.mp4`. Set `OMARCHY_SCREENRECORD_DIR` to change that — but note that unlike the screenshot directory, this one has to exist already, or the recording refuses to start.
 
 While you're recording, a little indicator shows up in the bar. Click it to stop. You can also stop with `Alt + Print Screen` again, or with the _Stop Screenrecording_ entry under _Trigger > Capture > Screenrecord_, which only appears while something is actually recording.
 
@@ -1099,9 +1113,9 @@ The flags are named for the off state — `screensaver-off`, `suspend-off`, `bar
 
 ### Indicators in the bar
 
-When a mode is on, you get a small glyph in the middle of the top bar next to the clock. That's the indicators widget, and it carries screen recording, pending reminders, night light, do not disturb, and stay awake, plus warnings while passwordless sudo is on or someone is connected to a remote session.
+When a mode is on, you get a small glyph in the middle of the top bar next to the clock. That's the indicators widget, and it carries screen recording, pending reminders, night light, do not disturb, and stay awake, plus warnings while passwordless sudo or passwordless login is on, or someone is connected to a remote session.
 
-Inactive indicators are hidden. Hover anywhere on the bar and they fade in dimmed, so you can click one to turn it on without knowing its hotkey. Clicking an active one turns it back off. If you'd rather see all of them all the time, set `alwaysShow` to `true` on the `omarchy.indicators` entry in `~/.config/omarchy/shell.json` — see [the top bar](#chapter-5-the-top-bar) for how bar widgets are configured.
+Inactive indicators are hidden. Hover just beside the active ones, where the hidden ones would sit, and they fade in dimmed, so you can click one to turn it on without knowing its hotkey. Clicking an active one turns it back off. If you'd rather see all of them all the time, set `alwaysShow` to `true` on the `omarchy.indicators` entry in `~/.config/omarchy/shell.json` — see [the top bar](#chapter-5-the-top-bar) for how bar widgets are configured.
 
 ### Night light
 
@@ -1197,14 +1211,14 @@ Groups:
   bar            Omarchy shell bar layout and settings
   battery        Battery status helpers
   bluetooth      Bluetooth device controls
-  branch         Omarchy git branch management
+  boot           Boot loader, boot images and snapshot boot entries
   branding       About and screensaver branding
   brightness     Display and keyboard brightness
+  camera         Webcam relay and image tuning
   capture        Screenshots and screen recording
   channel        Omarchy release channel management
-  clipboard      Clipboard helpers
   cmd            Command and shortcut helpers
-  config         System configuration helpers
+  crash          Crash notification controls
   ...
 ```
 
@@ -1215,6 +1229,7 @@ And you can dive deeper on every group:
 ```
 ~ ❯ omarchy capture
 Capture commands — Screenshots and screen recording:
+  omarchy capture color                                                                                                                                                                                                    Pick a color from the screen and copy it to the clipboard
   omarchy capture qr                                                                                                                                                                                                       Decode a QR code from a screenshot region
   omarchy capture screenrecording [--fullscreen] [--with-desktop-audio] [--with-microphone-audio] [--with-webcam] [--webcam-device=<device>] [--webcam-size=<small|medium|large>] [--resolution=<size>] [--stop-recording] [--status]  Start or stop screen recording
   omarchy capture screenrecording with webcam                                                                                                                                                                              Pick a webcam and start a screen recording with it
@@ -1241,7 +1256,7 @@ You start a new terminal using `Super + Return`. (This binding will automaticall
 
 Tmux provides a consistent, programmable interface for panes, windows (aka tabs), and resumable sessions regardless of your terminal. It even works on remote hosts, so when you're SSH'ing into a server, you can use the same approach.
 
-You start a new Tmux session in a fresh terminal using `Super + Alt + Return`, and because Tmux is a persistent process, you can resume your session even if you close that terminal. Just hit `Ctrl + Space` (called the prefix key) then `s` to see all your active sessions.
+`Super + Alt + Return` opens Tmux in a fresh terminal. The first time, it starts a session called Work; because Tmux is a persistent process, closing that terminal doesn't end it, and the same hotkey drops you right back into it. Hit `Ctrl + Space` (called the prefix key) then `s` to see all your active sessions.
 
 Omarchy ships with an ergonomically-optimized Tmux configuration, which has a lot of keybindings to learn, so keep [the cheatsheet handy](#tmux).
 
@@ -1249,7 +1264,7 @@ Omarchy ships with an ergonomically-optimized Tmux configuration, which has a lo
 
 Because Tmux is programmable, we can use functions to create layouts. Omarchy ships with four different functions for common developer layouts.
 
-`tdl [agent]` starts a three-way split IDE-like interface with the `$EDITOR` on the left, your chosen AI agent on the right (like `c` for opencode or `cx` for Claude or `codex` for OpenAI), and then a terminal at the bottom.
+`tdl [agent]` starts a three-way split IDE-like interface with your editor on the left, your chosen AI agent on the right (like `c` for opencode or `cx` for Claude or `codex` for OpenAI), and then a terminal at the bottom. The editor is whatever `$EDITOR` points to, so pick Neovim (or another terminal editor) under _Setup > Defaults > Editor_ first; Plain, the default on new installs, opens in its own window instead of the pane.
 
 So `tdl c` would start this (or just `ic`):
 
@@ -1259,7 +1274,7 @@ You can also start a second agent with `tdl c cx` (opencode + claude) (or just `
 
 
 
-There's also `tds`, which starts a four-way square with the editor top left, a live diff watcher top right, a terminal bottom left, and opencode bottom right.
+There's also `tds`, which starts a four-way square with Neovim top left, a live diff watcher top right, a terminal bottom left, and opencode bottom right. It needs Hunk from _Install > CLI_ and OpenCode from _Install > AI > CLI_.
 
 You can also start this layout configuration for every subdirectory in the current directory using `tdlm [agent]`, then navigate using `alt + 1/2/3/4/5/...`:
 
@@ -1365,7 +1380,7 @@ Personal rules for every agent go in `~/.agents/AGENTS.md`, next to the shared s
 
 ### The agents panel
 
-The top bar has an agents icon. Before you've set up an agent, its panel offers three ways to start: sign in to a Claude, Codex, Grok, Gemini, Muse, Cursor, or Copilot subscription, or under More an OpenCode Go, MiniMax, Synthetic, or Z.ai coding plan; pay as you go with Fireworks, OpenCode Zen and Go, OpenRouter, or under More DeepSeek or any other provider OpenCode signs in to, all run in OpenCode; or run the best model for your computer, when one fits it. The first one you finish becomes your default agent, and the + in the panel offers the same three later. After that, the panel puts every subscription on one page: each agent and account with its plan, a meter for each of its 5-hour session and weekly limits with the time until it resets (hover for the exact percentage), or the remaining prepaid balance, under a line that rotates through what you've used across all of them, like tokens this week and your most used model. Under _Make something cool_ it offers starter prompts for a new theme, plugin, app, or game that hand the task to your default agent. Apps are built the way Omarchy's own Hype, Monologue, and Omacut are, in C++ and Qt Quick, following the omarchy-make-app agent skill, and the compiler and Qt pieces they need come installed. Games are a single three.js page in `~/Games/vibes`, following the omarchy-make-game agent skill, and all open from one Game Vibes launcher in the current theme; they load three.js from the web, so they need a connection to start. Claude Code, Codex, Grok, Kimi, Cursor and its Grok Bot allowance, GitHub Copilot, Muse, Gemini (through Antigravity), and Devin are covered out of the box with their limits, Kimchi with its plan, prepaid credits, and spend budgets, and Hermes, Mistral Vibe, and Qwen Code show their sessions and tokens once you've used them. Provider plans and keys you use through pi, omp, or opencode show up as well: OpenCode Zen and Go, the Z.ai GLM Coding Plan, Ollama Cloud, the MiniMax Token Plan, and Synthetic with their limits; OpenRouter and DeepSeek with their prepaid balances; Fireworks with its spend over the last 30 days. Coding models you run on your own hardware get lines of their own, and their tokens count toward the totals too, as described under [Local models](#local-models). Every agent is counted once, under whoever bills it, however many harnesses you drive it through.
+The top bar has an agents icon. Before you've set up an agent, its panel offers three ways to start: sign in to a Claude, Codex, Grok, Gemini, Muse, Cursor, or Copilot subscription, or under More an OpenCode Go, MiniMax, Synthetic, or Z.ai coding plan; pay as you go with Fireworks, OpenCode Zen and Go, OpenRouter, or under More DeepSeek or any other provider OpenCode signs in to, all run in OpenCode; or run the best model for your computer, when one fits it. The first one you finish becomes your default agent, and the + in the panel offers the same three later. After that, the panel puts every subscription on one page: each agent and account with its plan, a meter for each of its 5-hour session and weekly limits with the time until it resets (hover for the exact percentage), or the remaining prepaid balance, under a line that rotates through what you've used across all of them, like tokens this week and your most used model. Under _Make something cool_ it offers starter prompts for a new theme, plugin, app, or game that hand the task to your default agent. Apps are built the way Omarchy's own Hype, Monologue, and Omacut are, in C++ and Qt Quick, following the omarchy-make-app agent skill, and the compiler and Qt pieces they need come installed. Games are a single three.js page in `~/Games/vibes`, following the omarchy-make-game agent skill, and all open from one Game Vibes launcher in the current theme; three.js comes with Omarchy, so they play offline. Claude Code, Codex, Grok, Kimi, Cursor and its Grok Bot allowance, GitHub Copilot, Muse, Gemini (through Antigravity), and Devin are covered out of the box with their limits, Kimchi with its plan, prepaid credits, and spend budgets, and Hermes, Mistral Vibe, and Qwen Code show their sessions and tokens once you've used them. Provider plans and keys you use through pi, omp, or opencode show up as well: OpenCode Zen and Go, the Z.ai GLM Coding Plan, Ollama Cloud, the MiniMax Token Plan, and Synthetic with their limits; OpenRouter and DeepSeek with their prepaid balances; Fireworks with its spend over the last 30 days. Coding models you run on your own hardware get lines of their own, and their tokens count toward the totals too, as described under [Local models](#local-models). Every agent is counted once, under whoever bills it, however many harnesses you drive it through.
 
 Left-click the bar icon or press `Super + Ctrl + X` for the panel, right-click to launch your default agent, and middle-click to refresh. The usage records behind it are regenerated every 15 minutes by `omarchy agent usage update`, and the panel can even merge usage from your other machines via a synced folder. See the README under `$OMARCHY_PATH/shell/plugins/agents/` for the full settings.
 
@@ -1395,7 +1410,7 @@ Crashes can also be silenced one program at a time, which is what the diagnosis 
 
 ### Desktop apps
 
-_Install > AI > Desktop_ carries the graphical AI apps: Amp Desktop, Antigravity Desktop, the ChatGPT desktop app, the Claude desktop app (Anthropic's Linux beta, with Chat, Cowork, and Claude Code tabs), Grok Bot for chatting with xAI's models, Herdr Desktop, Hermes Desktop, OpenClaw, the Perplexity desktop app, and T3 Code. Grok Bot is the desktop chat app. The coding agent is the `grok` command.
+_Install > AI > Desktop_ carries the graphical AI apps: Amp Desktop, Antigravity Desktop, the ChatGPT desktop app, the Claude desktop app (Anthropic's Linux beta, with Chat, Cowork, and Claude Code tabs), Grok Bot for chatting with xAI's models, Herdr Desktop, Hermes Desktop, LM Studio, OpenClaw, OpenCode Desktop, the Perplexity desktop app, and T3 Code. Grok Bot is the desktop chat app. The coding agent is the `grok` command.
 
 Hermes Desktop is the one to know about, because a machine has one Hermes, and it is the app's: Hermes is only ever installed through the app, and the `hermes` command the default agent runs is the app's. Choosing Hermes as the default agent installs the same thing the _Install > AI > Desktop_ entry does: the package, and a Hermes runtime under `~/.hermes` set up by Hermes' own installer, which takes a few minutes the first time. That runtime is the one Hermes the terminal `hermes` command, the default agent and the app all use, and it updates itself with `hermes update` rather than waiting on an Omarchy release. Installing it also hands Hermes the Omarchy theme as a skin named `omarchy`, which every Hermes surface follows as you switch themes; pick another under Hermes' Appearance settings or with `/skin` if you'd rather it didn't, and Omarchy leaves that choice alone. Removing the app under _Remove > AI > Desktop_ closes Hermes first, gateway included, takes that runtime with it, and keeps your chats, memories, and the skills Hermes wrote for itself unless you tell it otherwise: it asks, defaulting to no, whether that data and your connection settings should go too.
 
@@ -1417,13 +1432,13 @@ That sets up the best text model for this machine, the kind your agents use. Ima
 
 Or choose + in the agents panel: under _Use a local model_ it lists every coding model that fits this machine, the recommended one first. Podman, which runs the models, comes with Omarchy, as does NVIDIA's container toolkit on an NVIDIA machine, which gives them the GPU; if either is missing, the first setup installs it. Omarchy then picks the recommended model for this machine, downloads it, and starts it. Expect a download of tens of GB and most of the machine's memory to be in use while the model runs: Flash Next uses about 100 GiB with its full 256K context. If other models hold the memory it needs, it's set up stopped, ready to start once you stop one. The model stops at logout; stop it yourself when you need the memory for something else.
 
-`omarchy models list` shows the options and explains why some don't fit. To set up another one, run `omarchy models use <recipe>`. Today, `qwen3.8-flash-next-gufo` and `qwen3.8-27b-gufo` are available for 128 GB Strix Halo machines; the 27B takes about 40 GiB, so it leaves room for other work. On a 64 GB laptop with Intel's Arc B390, `qwen3.6-35b-a3b-llamacpp` runs in about 30 GiB. New recipes and recommendations arrive with `omarchy update`, through the package.
+`omarchy models list` shows the options and explains why some don't fit. To set up another one, run `omarchy models use <recipe>`. Today, Inkling 2 Mini is the recommendation on most machines: `inkling-2-mini-llamacpp` on 32 GB laptops with AMD Strix Point, Strix Halo, or Intel Arc graphics, and `inkling-2-mini-gufo` on 64 GB Strix Halo machines, where `qwen3.8-27b-gufo` is the second choice at about 40 GiB. On 128 GB Strix Halo machines `qwen3.8-flash-next-gufo` leads. NVIDIA RTX Spark laptops and the DGX Spark run the same three models as `inkling-2-mini-tensorfold`, `qwen3.8-27b-tensorfold`, and `qwen3.8-flash-next-tensorfold`. New recipes and recommendations arrive with `omarchy update`, through the package.
 
-A coding model you add gets its own line in the agents panel, beside your subscriptions: play to start it, pause to stop it and free its memory, the Tailscale mark to share it with the other machines on your tailnet while it runs, and the terminal button to open your agent on it. Its line shows the download, load or stop as it goes, and says so when there isn't enough free memory to start it, or links to its logs when it stopped with an error. Several can run at once when they fit in memory together. Press Delete on a selected line to remove the model from this machine, download and all; + can set it up again. A coding model set up from a terminal waits under + until you add it, and so do the models a machine you've paired with (`omarchy models pair <host>`) runs.
+A coding model you add gets its own line in the agents panel, beside your subscriptions: play to start it, pause to stop it and free its memory, the Tailscale mark to share it with the other machines on your tailnet while it runs, and the terminal button to open your agent on it. Its line shows the download, load or stop as it goes, and says so when there isn't enough free memory to start it, or links to its logs when it stopped with an error. Several can run at once when they fit in memory together. Press Delete on a selected line to remove the model from this machine, download and all; + can set it up again. A coding model set up from a terminal waits under + until you add it. A model another Omarchy machine shares on your tailnet shows up under + too, in _Use a network model_: pick it and Omarchy pairs with that machine and uses the model as if it were local. `omarchy models network` lists what's shared, and `omarchy models pair <host>` pairs from a terminal.
 
 Every coding model you set up also gets its own entry in the app launcher, under the model's name and with its maker's logo, the way signing in to Claude, Codex or Grok adds one. It opens your agent on that model, and starts the model first if it isn't running: the terminal shows it loading and hands over to the agent once it's up. Removing a model removes its entry.
 
-Not every model is for coding. Image, video and music models open in Fantasi instead, Omarchy's app for making pictures, video and music with a model running on this machine, and are managed there or with `omarchy models`.
+Not every model is for coding. Image, video and music models open in Fantasi instead, Omarchy's app for making pictures, video and music with a model running on this machine, and the music model also plays in Flowtunes. They are managed in those apps or with `omarchy models`.
 
 A model keeps running exactly as it was set up, so an Omarchy update never restarts one under your agents. When Omarchy has a newer runtime or newer weights for a model you have set up, its line shows an update button: press it and the model is set up again in the background, downloading only what changed, and restarts on the new version. A model that was stopped stays stopped. `omarchy models update` does the same for every model from a terminal.
 
@@ -1433,9 +1448,9 @@ From the command line, `omarchy models start <recipe>` and `omarchy models stop 
 
 Third-party runtimes are labeled with their publisher. Omarchy runs every model with no network access.
 
-### Local LLMs
+### LM Studio and Ollama
 
-Omarchy recommends two ways of running local LLM models: LM Studio and Ollama. LM Studio provides a GUI interface for finding open-weight models, installing them, and running them. It's a great way to get going easily. Ollama offers a CLI for doing so similarly. But if you're new to local models, I'd start with LM Studio. Install LM Studio from _Install > AI > Desktop_ and Ollama from _Install > AI > CLI_ in the Omarchy Menu.
+Omarchy's own [local models](#local-models) are the quickest way to run a model for your agents, but you can also bring your own runtime. LM Studio provides a GUI for finding open-weight models, installing them, and running them. Ollama does the same from the command line. Install LM Studio from _Install > AI > Desktop_ and Ollama from _Install > AI > CLI_ in the Omarchy Menu.
 
 ### The Omarchy skills
 
@@ -1493,7 +1508,7 @@ In addition to the standard Linux tools, Omarchy also ships with a bunch of enha
 
 You can use `Ctrl + R` to use fzf to fuzzy find through your command history.
 
-This tool is also used by Neovim when you type `Space Space`.
+Neovim has the same kind of fuzzy file finder built in on `Space Space`.
 
 The full manual can be found via `man fzf`.
 
@@ -1563,8 +1578,8 @@ Omarchy comes with a set of shell functions to simplify common tasks and encapsu
 
 Instant multi-pane development layouts for tmux:
 
-- `tdl [ai]`: Create a Tmux Dev Layout with your editor, an AI agent, and a terminal. Use the agent aliases, like `tdl c` for opencode or `tdl cx` for Claude Code, or pass a second agent to run both, like `tdl c cx`.
-- `tds`: Create a Tmux Dev Square with editor, diff watching (via `hunk diff --watch`), terminal, and opencode.
+- `tdl [ai]`: Create a Tmux Dev Layout with your editor, an AI agent, and a terminal. Use the agent aliases, like `tdl c` for opencode or `tdl cx` for Claude Code, or pass a second agent to run both, like `tdl c cx`. Set a terminal editor like Neovim under _Setup > Defaults > Editor_ to get it in the left pane; Plain opens in its own window.
+- `tds`: Create a Tmux Dev Square with Neovim, diff watching (via `hunk diff --watch`), terminal, and opencode. Install Hunk from _Install > CLI_ and OpenCode from _Install > AI > CLI_ first.
 - `tdlm [ai]`: Create a `tdl` window for every subdirectory in the current directory.
 - `tsl [count] [command]`: Create a swarm of panes tiled in a grid, all running the same command (great for AI agents).
 
@@ -1667,6 +1682,24 @@ You start Obsidian with `Super + Shift + O`. To use theme syncing, you must sele
 
 You start Omawrite with `Super + Shift + W`.
 
+## Plain
+
+[Plain](https://github.com/omacom/plain) is Omarchy's own dead-simple text editor for config files, with regular keys like `Ctrl + S`, `Ctrl + Z`, and `Ctrl + F`. It's the default editor on new installs, so it's what opens config and text files unless you pick another under _Setup > Defaults > Editor_.
+
+You start Plain with `Super + Shift + N`, or as _Text Editor_ via the application launcher (`Super + Space`).
+
+## Fantasi
+
+[Fantasi](https://github.com/omacom/fantasi) makes pictures, video clips, and songs on your own machine with Omarchy's [local models](#local-models). Describe a picture and watch it appear, then change it by saying what should change.
+
+You start Fantasi via the application launcher (`Super + Space`).
+
+## Flowtunes
+
+[Flowtunes](https://github.com/omacom/flowtunes) plays endless music in the genre you pick, made on your own machine by the local music model.
+
+You start Flowtunes via the application launcher (`Super + Space`).
+
 ## Pinta
 
 [Pinta](https://www.pinta-project.com/) is a basic image editing tool that's great for cropping, resizing, and other basic manipulations. Just don't expect a Photoshop alternative. But it's still got a Magic Wand and layers!
@@ -1716,9 +1749,9 @@ You start Signed via the application launcher (`Super + Space`), or open a PDF w
 
 ## Game Vibes
 
-Game Vibes, in the application launcher (`Super + Space`), is where Omarchy's little games live: Checkmate, a 3D chess game against a friend or the built-in opponent; Cards, Klondike solitaire; Death Wish, a pixel-precise platformer of ten rooms full of spikes and saws; and Neon Swarm, an arcade shooter. Each is a single web page that follows your theme. Pick one with the arrows and `Enter`, and come back to the list with `Esc` from a game's title screen or `Q` while it's paused. It opens full screen: `Super + F` makes it a window, and `Super + W` closes it.
+Game Vibes, in the application launcher (`Super + Space`), is where Omarchy's little games live: Checkmate, a 3D chess game against a friend or the built-in opponent; Cards, Klondike solitaire; Death Wish, a pixel-precise platformer of ten rooms full of spikes and saws; and Neon Swarm, an arcade shooter. Each is a single web page that follows your theme. Pick one with the arrows and `Enter`, and come back to the list with `Esc` from a game's title screen or `Q` while it's paused. It opens full screen: `Super + F` makes it a window, and `Super + W` closes it. Press `N` in the list to start a new game with your agent, or `V` on a game to open it with the agent chat beside it and keep working on it live.
 
-The games you make with an agent show up here too: choose _Make something cool → Game_ in the agents panel and describe one, or name a game already in Game Vibes to keep working on it. The agent copies it into `~/Games/vibes`, where it's yours to change, and opens it when it's done. You can make that copy yourself with `omarchy games vibes copy <game>`. A game someone else shares installs like a theme: choose _Install > Gaming > Game Vibes_ and paste its git address, or run `omarchy games vibes install <git-repo-url>`. _Remove > Gaming_ takes one out again, and _Update > Game Vibes Games_ fetches new versions. Games load three.js from the web, so they need a connection to start.
+The games you make with an agent show up here too: choose _Make something cool → Game_ in the agents panel and describe one, or name a game already in Game Vibes to keep working on it. The agent copies it into `~/Games/vibes`, where it's yours to change, and opens it when it's done. You can make that copy yourself with `omarchy games vibes copy <game>`. A game someone else shares installs like a theme: choose _Install > Gaming > Game Vibes_ and paste its git address, or run `omarchy games vibes install <git-repo-url>`. _Remove > Gaming_ takes one out again, and _Update > Game Vibes Games_ fetches new versions. Games use the copy of three.js that comes with Omarchy, so they play without a connection.
 
 ## Omacalc
 
@@ -1954,6 +1987,8 @@ Thanks to Valve's incredible work on [the proton compatibility layer](https://en
 
 All gaming installers live under _Install > Gaming_ in the Omarchy menu (`Super + Space`). If you ever want to undo one, use _Remove > Gaming_. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris, and Heroic are offered on x86 machines only.
 
+While a game has focus, the mouse cursor gets out of the way: it hides after a couple of seconds of sitting still, and comes back when you move the mouse. Handy when you play with a controller.
+
 ## Steam
 
 Install [Steam](https://store.steampowered.com/) by selecting _Install > Gaming > Steam_ from the Omarchy menu (`Super + Space`).
@@ -1966,13 +2001,23 @@ Note that Steam can take 10-20 seconds to start up, and it's not going to provid
 
 ## Epic Games
 
-Install the [Epic Games Launcher](https://launcher.epicgames.com/) by selecting _Install > Gaming > Epic Games_ from the Omarchy menu (`Super + Space`). This is Epic's own native Linux launcher, still in preview, and it sets up Proton by itself the first time a Windows game needs it. Games that rely on anti-cheat, like Fortnite, don't run on Linux yet.
+Install the [Epic Games Launcher](https://launcher.epicgames.com/) by selecting _Install > Gaming > Epic Games_ from the Omarchy menu (`Super + Space`).
+
+### Fortnite
+
+Fortnite runs on Omarchy in Epic's Linux beta, on Intel and AMD PCs with Secure Boot set up:
+
+1. Set up [Secure Boot](#secure-boot).
+2. Install the Epic Games Launcher, sign in, and install Fortnite.
+3. Start Fortnite and follow any Easy Anti-Cheat prompts.
+
+Tournaments aren't available in the Linux beta yet. See [Epic's Linux beta FAQ](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta).
 
 ## RetroArch
 
 Install [RetroArch](https://www.retroarch.com/) by selecting _Install > Gaming > RetroArch_ from the Omarchy menu (`Super + Space`). It comes with the full set of libretro cores, so all the classic systems are covered.
 
-RetroArch is fully preconfigured with the beautiful CRT Royale shader for that perfect retro look.
+RetroArch is fully preconfigured with the beautiful CRT Royale shader for that perfect retro look. Its menu is a pixel-art sunset over a neon grid, drawn in the colors of your current theme, with box art next to each game once you've scanned your ROMs. Switch themes and the menu follows the next time you start RetroArch.
 
 To get going:
 
@@ -1988,7 +2033,7 @@ You can also give a favorite game its own entry in the app launcher with _Instal
 
 Install the Xbox Cloud Gaming web app by selecting _Install > Gaming > Xbox Cloud Gaming_ from the Omarchy menu (`Super + Space`). It's "just" a web app for the service, but it's quick to start and runs great at 1080p.
 
-If you already have Xbox Game Pass, this is a solid way to play Fortnite and other titles you can't run natively on Linux.
+Where the service is available, Fortnite streams for free with a Microsoft account, and Game Pass plans with cloud play open up the rest of the catalog.
 
 
 
@@ -2008,13 +2053,21 @@ Like Steam, note that it can take a while after logging in or starting up for th
 
 ## Xbox Controllers
 
-Install support for Bluetooth Xbox controllers by selecting _Install > Gaming > Xbox Controllers_ from the Omarchy menu (`Super + Space`). Pair the controllers via Bluetooth (`Super + Ctrl + B`) and they'll work in all your games. You don't need this if you're just hardwiring your controller with a USB-C cable.
+Xbox controllers just work. Plug one in with a USB cable, or pair it over Bluetooth (`Super + Ctrl + B`).
+
+If a wireless controller keeps flashing after pairing, run _Install > Gaming > Xbox Controllers_ from the Omarchy menu (`Super + Space`) if it's there, then forget the controller and pair it again. Other Bluetooth devices may need pairing again too.
+
+If you've installed another kernel or held Omarchy's kernel back from updates, _Install > Gaming > Xbox Controllers_ adds Bluetooth support for use with Secure Boot off. To switch to the signed driver, go back to just Omarchy's kernel, let it update, then run `omarchy install gaming xbox-controllers`.
+
+## Gaming Tools
+
+Install MangoHud, Gamescope, and GameMode in one go by selecting _Install > Gaming > Gaming Tools_ from the Omarchy menu (`Super + Space`). Use them from a game's launch options in Steam or another launcher: `MANGOHUD=1 %command%` shows an overlay with FPS and frame times, `gamemoderun %command%` gives the game CPU priority, and `gamescope -f -- %command%` runs it in its own micro-compositor. Log out and back in after installing so GameMode can apply its priority boosts.
 
 ## Moonlight (Game streaming from a PC)
 
 Install the [Moonlight client](https://github.com/moonlight-stream/moonlight-qt) by selecting _Install > Gaming > Moonlight_ from the Omarchy menu (`Super + Space`), and you can stream games from a Windows PC running [Sunshine](https://app.lizardbyte.dev/Sunshine/).
 
-If both your Omarchy machine and the remote gaming PC are hardwired, the experience is indistinguishable from playing locally. Crank the resolution up to native, set the refresh to 120Hz, and max the bitrate — this is the best way to play competitive shooters like Fortnite on Linux.
+If both machines are wired, the stream feels local. Set native resolution, 120Hz, and maximum bitrate, and you can play Windows-only games like Valorant or Call of Duty from your Omarchy desktop.
 
 You can also turn an Omarchy machine into the host by running `omarchy install service sunshine`, which installs Sunshine and opens the Moonlight streaming ports for your LAN and Tailscale.
 
@@ -2120,7 +2173,7 @@ When new releases are made, a circle arrow icon will appear to the right of your
 
 ### Four channels
 
-Omarchy is updated along four channels: stable, RC, edge, and dev. New installations start on the stable channel, which tracks the [official releases](https://github.com/omacom/omarchy/releases/), as well as the [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) that's running one month behind the latest, so we can catch any new incompatibilities that require config changes before they cause problems for people.
+Omarchy is updated along four channels: stable, RC, edge, and dev. New installations start on the stable channel (edge on Apple Silicon, where you can pick stable under _Update > Channel_), which tracks the [official releases](https://github.com/omacom/omarchy/releases/), as well as the [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) that's running one month behind the latest, so we can catch any new incompatibilities that require config changes before they cause problems for people.
 
 But if you'd like to help spot those potential issues, you can run on the edge channel. That'll keep your Omarchy packages tracking the latest development builds, and lets you update to the latest Arch packages as soon as they're available. You should only do this if you're experienced with Linux, and know how to recover a system that has problems.
 
@@ -2146,7 +2199,7 @@ If you're already familiar with Arch, you might be tempted to just run `pacman -
 
 ### Rolling back bad updates
 
-If you ever have a problem after doing an update, you can rollback your system to the snapshot taken before the update. Just restart and pick the snapshot in the boot loading menu from before you started the update.
+If you ever have a problem after doing an update, you can rollback your system to the snapshot taken before the update. On new installs, pick _System > Snapshots_ in the Omarchy menu, or hold `Space` while the machine starts, and choose the snapshot from before the update. On older installs that boot with Limine, press any key as Limine starts and pick the snapshot there. See [system snapshots](#chapter-47-system-snapshots) for making a snapshot your system again.
 
 
 
@@ -2156,7 +2209,7 @@ If somehow your configuration files have been corrupted, you can also perform an
 
 Omarchy is primarily configured through the so-called dotfiles that live in `~/.config`. Those are considered your files for your changes. The files that live in `/usr/share/omarchy` belong to Omarchy itself, and you shouldn't be messing with those. If you need to change anything in `/usr/share/omarchy`, you should be overwriting the value in `~/.config` instead.
 
-The key configs can be edited straight from the Omarchy menu (`Super + Space`), like _Setup > Keyboard > Keybindings_, _Setup > Input_, and _Setup > Config > [file]_. When you do it this way, any process that needs restarting after config edits automatically will be after you quit the editor (Neovim by default — `:wq`, remember! — but you can change that via _Setup > Defaults > Editor_).
+The key configs can be edited straight from the Omarchy menu (`Super + Space`), like _Setup > Keyboard > Keybindings_, _Setup > Input_, and _Setup > Config > [file]_. When you do it this way, any process that needs restarting after config edits automatically will be after you close the editor (Plain on new installs, Neovim on machines installed before 4.6; change it via _Setup > Defaults > Editor_).
 
 Here's a list of the key files in `~/.config` and what they control:
 
@@ -2345,15 +2398,15 @@ To help people actually find it, list it at [plugins.omarchy.org](https://plugin
 
 # Chapter 33: Monitors
 
-Omarchy assumes you're running on a 2x-capable retina-class display by default. This is what you need to get those nice, crisp programmer fonts. It's what almost all new premium laptops with high-resolution screens are optimized for. It's what you'd want to run on a 27" 5K [Apple Studio Display](https://www.apple.com/studio-display/)/[ProArt PA27JCV](https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-5k-pa27jcv/)/[Samsung S9](https://www.samsung.com/us/computing/monitors/5k/27-viewfinity-s9-5k-monitor-with-thunderbolt-4-matte-display-and-smart-features-ls27c900panxza/)/[Kuycon G27P](https://kuycon.us/monitors/G27P/) or 32" 6K [Apple XDR](https://www.apple.com/pro-display-xdr/)/[ProArt PA32QCV](https://www.asus.com/displays-desktops/monitors/proart/proart-display-6k-pa32qcv/)/[Kuycon G32P](https://kuycon.us/monitors/G32P/).
+Omarchy is at its best on a 2x-capable retina-class display. This is what you need to get those nice, crisp programmer fonts. It's what almost all new premium laptops with high-resolution screens are optimized for. It's what you'd want to run on a 27" 5K [Apple Studio Display](https://www.apple.com/studio-display/)/[ProArt PA27JCV](https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-5k-pa27jcv/)/[Samsung S9](https://www.samsung.com/us/computing/monitors/5k/27-viewfinity-s9-5k-monitor-with-thunderbolt-4-matte-display-and-smart-features-ls27c900panxza/)/[Kuycon G27P](https://kuycon.us/monitors/G27P/) or 32" 6K [Apple XDR](https://www.apple.com/pro-display-xdr/)/[ProArt PA32QCV](https://www.asus.com/displays-desktops/monitors/proart/proart-display-6k-pa32qcv/)/[Kuycon G32P](https://kuycon.us/monitors/G32P/).
 
-But if you're not running a display with a PPI of 218 or above, you'll want to change the monitor settings. For example, if you have a 27" or 32" 4K, you can pick a fractional scale for it from the monitor panel in the top bar, or set the default for every monitor by opening `~/.config/hypr/monitors.lua` and switching to the recommendation for that combo:
+Omarchy lets Hyprland pick a scale for each monitor, so a lower-density display isn't forced to 2x. If the pick isn't to your taste, say on a 27" or 32" 4K, choose a fractional scale from the display panel in the top bar (`Super + Ctrl + D`), or set the default for every monitor by opening `~/.config/hypr/monitors.lua` and switching to the recommendation for that combo:
 
 ```lua
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.6 })
 ```
 
-If you're using a 1080p or 1440p display, you'll probably just want to use 1x scaling, and the same for GTK and X11 apps, so you can use:
+GTK and X11 apps are the exception: they start out drawn for a 2x display until you choose a scale in the display panel. If you're using a 1080p or 1440p display and they come out oversized, pick 1x in the panel, or set it yourself:
 
 ```lua
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
@@ -2362,7 +2415,7 @@ hl.env("GDK_SCALE", "1")
 
 Changes to `GDK_SCALE` apply to applications started after the change (and GTK only honors whole numbers, so keep it at the nearest integer of your monitor scale). So make sure you quit the windows that you have that are oversized after the change (or close all windows with `Ctrl + Alt + Del`!).
 
-You can also quickly step through the major monitor scaling ratios (1x, 1.25x, 1.6x, 2x, 3x, 4x) using `Super + /` to go higher and `Super + Alt + /` to go lower, or pick one from the monitor panel in the top bar. These change only the monitor you're focused on, so a laptop screen and an external display can each have their own scale. The panel also sets each monitor's resolution, refresh rate and rotation. Your choices are saved for that physical monitor in `~/.local/state/omarchy/monitors/settings`, so they persist past reboot and follow the monitor to whichever port or dock it's plugged into next. They take precedence over any rule for the same monitor in `~/.config/hypr/monitors.lua`, which Omarchy never edits. If you'd rather set your monitors entirely in that file, add `omarchy_monitor_panel_settings = false` to it, and the panel's changes will last only until Hyprland reloads. Since `GDK_SCALE` is one value for all screens, a chosen scale sets it from the monitor with the lowest scale, so X11 apps come out a little small on the denser screen rather than oversized on the other.
+You can also quickly step through the major monitor scaling ratios (1x, 1.25x, 1.6x, 2x, 3x, 4x) using `Super + /` to go higher and `Super + Alt + /` to go lower, or pick one from the display panel in the top bar. These change only the monitor you're focused on, so a laptop screen and an external display can each have their own scale. The panel also sets each monitor's brightness, resolution, refresh rate and rotation, and has the text size slider described below. Your choices are saved for that physical monitor in `~/.local/state/omarchy/monitors/settings`, so they persist past reboot and follow the monitor to whichever port or dock it's plugged into next. They take precedence over any rule for the same monitor in `~/.config/hypr/monitors.lua`, which Omarchy never edits. If you'd rather set your monitors entirely in that file, add `omarchy_monitor_panel_settings = false` to it, and the panel's changes will last only until Hyprland reloads. Since `GDK_SCALE` is one value for all screens, a chosen scale sets it from the monitor with the lowest scale, so X11 apps come out a little small on the denser screen rather than oversized on the other.
 
 ### Making text bigger or smaller
 
@@ -2376,7 +2429,7 @@ That takes a pixel size between 9 and 20, and moves the Omarchy shell, GTK appli
 
 ### Extending and mirroring laptop displays
 
-When you connect an external screen to your laptop, the display is automatically extended. But you can change that to mirroring instead with _Extend_ | _Mirror_ in the monitor panel in the top bar, _Trigger > Hardware_ in the Omarchy menu, or `Super + Ctrl + Alt + Delete`. This is especially helpful if that external screen is a projector, and you want to show something while working.
+When you connect an external screen to your laptop, the display is automatically extended. But you can change that to mirroring instead with _Extend_ | _Mirror_ in the display panel in the top bar, _Trigger > Hardware_ in the Omarchy menu, or `Super + Ctrl + Alt + Delete`. This is especially helpful if that external screen is a projector, and you want to show something while working.
 
 When you're extending, closing the lid on the laptop will automatically turn off the internal screen. Opening the lid will turn it back on. You can also control this manually using _Trigger > Hardware_ in the Omarchy menu or `Super + Ctrl + Delete`.
 
@@ -2384,7 +2437,7 @@ While the laptop is plugged in, closing the lid never puts it to sleep, so a doc
 
 ### Arranging multiple screens
 
-Hyprland works great with multiple screens. The monitor panel in the top bar draws them where they sit: drag one against the side of another to move it there, and the arrangement is saved with each monitor's other settings. For anything the panel doesn't cover, read more about how to lay them out in [the Hyprland monitor documentation](https://wiki.hypr.land/Configuring/Basics/Monitors/). In Omarchy, these go in `~/.config/hypr/monitors.lua` as `hl.monitor` entries — the file ships with commented examples for keeping a monitor off, modes the panel doesn't offer, 10-bit color, and variable refresh rate.
+Hyprland works great with multiple screens. The display panel in the top bar draws them where they sit: drag one against the side of another to move it there, and the arrangement is saved with each monitor's other settings. For anything the panel doesn't cover, read more about how to lay them out in [the Hyprland monitor documentation](https://wiki.hypr.land/Configuring/Basics/Monitors/). In Omarchy, these go in `~/.config/hypr/monitors.lua` as `hl.monitor` entries — the file ships with commented examples for keeping a monitor off, modes the panel doesn't offer, 10-bit color, and variable refresh rate.
 
 Every monitor has workspaces 1 through 10 of its own, so `Super + 1` always means the first workspace of the monitor you're on. Behind the scenes, Hyprland still numbers workspaces across all monitors: your laptop screen (or first monitor) gets 1–10, the next monitor 11–20, and so on, and each monitor keeps its block every time you plug it in. Use those numbers if you write [workspace rules](https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/) or window rules for a specific monitor, so workspace 12 is the second workspace of your second monitor. `~/.local/state/omarchy/monitors/workspaces` lists which block each monitor has.
 
@@ -2572,6 +2625,8 @@ On NVIDIA GB10 machines, such as the DGX Spark and the ASUS Ascent GX10, suspend
 
 On a laptop, Omarchy remembers your power profile separately for plugged in and running on battery, and switches between the two as you plug and unplug. Out of the box that means performance on AC and balanced on battery.
 
+The quickest way to change it is the power panel in the top bar (`Super + Ctrl + P`), which lists the profiles your machine offers. On supported laptops it also sets a charge limit, with a top-up to 100% for when you travel.
+
 You can see what your machine offers with `omarchy powerprofiles list`, and set the one you want for the state you're currently in with `omarchy powerprofiles set autodetect power-saver`. To set the other state without unplugging anything, name it directly: `omarchy powerprofiles set battery power-saver`. Whatever you pick is what you'll get back the next time you're in that state.
 
 ### Toggle suspend
@@ -2580,7 +2635,7 @@ You toggle suspend by running `omarchy toggle suspend` from the terminal. That j
 
 ### Toggle hibernation
 
-You set up hibernation by running `omarchy hibernation setup` from the terminal (it isn't available on Apple Silicon Macs). Hibernation creates a /swap subvolume on your boot drive the size of your physical RAM allocation, so make sure you have plenty of room to spare. On a 32GB machine, you'll always need 32GB+ free for this volume. Hibernation also requires the default Limine bootloader.
+You set up hibernation by running `omarchy hibernation setup` from the terminal (it isn't available on Apple Silicon Macs). Hibernation creates a /swap subvolume on your boot drive the size of your physical RAM allocation, so make sure you have plenty of room to spare. On a 32GB machine, you'll always need 32GB+ free for this volume. Hibernation works with both systemd-boot and Limine, but not while [Secure Boot](#secure-boot) is on.
 
 When set up, you'll see the hibernate option under _System_ (or `Super + Esc`), and then you can see if it works consistently on your system. If not, you can remove it again by running `omarchy hibernation remove`.
 
@@ -2734,7 +2789,7 @@ hl.config({
 
 You can add your own themes to `~/.config/omarchy/themes`. Just copy one of the existing ones as a base (look in `/usr/share/omarchy/themes`), then tweak to your delight. As long as your theme is inside that folder, it'll be included in the theme selection menu.
 
-The main file you have to tweak is `colors.toml`. That defines the color set that's then used to generate configurations for the terminal (Foot/Alacritty/Ghostty/Kitty), btop, Chromium, Hyprland, Neovim, Helix, VSCode, Obsidian, Qt apps, the keyboard backlight, the input method, the screen-share picker, the app icons, several AI tools (Claude, Pi, Hermes, T3 Code, Herdr), and the entire Omarchy shell (top bar, menu, notifications, OSD, and lock screen).
+The main file you have to tweak is `colors.toml`. That defines the color set that's then used to generate configurations for the terminal (Foot/Alacritty/Ghostty/Kitty), btop, Chrome and other Chromium browsers, Hyprland, Neovim, Helix, VSCode, Obsidian, Qt apps, the keyboard backlight, the input method, the screen-share picker, the app icons, several AI tools (Claude, Pi, Hermes, T3 Code, Herdr), and the entire Omarchy shell (top bar, menu, notifications, OSD, and lock screen).
 
 You can also use the included Aether application to create a new theme using a lovely GUI interface to play with colors and search for backgrounds. Just start it from the app grid on `Super + Alt + Space`.
 
@@ -2832,6 +2887,7 @@ Omarchy Mac is now part of Omarchy for Apple Silicon, and every Mac that ran it 
 ### Good to know
 
 - On M1 and M2 MacBooks, wake from sleep by opening the lid or pressing the power button.
+- Omarchy for Apple Silicon has a stable channel like every other Omarchy machine. Switch under _Update > Channel_ in the Omarchy menu.
 - Questions or problems: ask in our [Discord](https://discord.gg/tXFUdasqhY).
 
 The [installer's README](https://github.com/omacom/omarchy-mac-installer#readme) covers release channels, updating the installer and removing Omarchy.
@@ -2934,7 +2990,7 @@ First try to [rollback your system](#chapter-47-system-snapshots) the version be
 
 ### Why are some apps so large on my display?
 
-Omarchy assumes a 2x high-resolution display, so it sets `GDK_SCALE` to 2 until you choose a scale in the monitor panel. If you're on a 1x display and GTK or X11 apps come out oversized, pick 1x for it in the monitor panel, or add `hl.env("GDK_SCALE", "1")` to `~/.config/hypr/monitors.lua` (and then restart any app that's oversized). See [the manual on monitors](#chapter-33-monitors).
+Omarchy assumes a 2x high-resolution display for GTK and X11 apps, so it sets `GDK_SCALE` to 2 until you choose a scale in the display panel (`Super + Ctrl + D`). If you're on a 1x display and GTK or X11 apps come out oversized, pick 1x for it in the display panel, or add `hl.env("GDK_SCALE", "1")` to `~/.config/hypr/monitors.lua` (and then restart any app that's oversized). See [the manual on monitors](#chapter-33-monitors).
 
 For Spotify, you can use `Ctrl + Minus` to shrink the UI (and `Ctrl + Plus` to make it bigger).
 
@@ -2995,19 +3051,7 @@ Or if you haven't launched 1Password since booting up, the prompt will not appea
 
 ### How do I switch between keyboard layouts?
 
-Edit your `~/.config/hypr/input.lua` file and add this to switch between layouts on `Left Alt + Right Alt`:
-
-```
-hl.config({
-  input = {
-    -- Use multiple keyboard layouts and switch between them with Left Alt + Right Alt
-    kb_layout = "us,fr",
-    kb_options = "omarchy:shift_caps_compose,grp:alts_toggle",
-  },
-})
-```
-
-The bar will automatically show your current keyboard layout once you have multiple layouts configured (and you can click it to switch too).
+Pick the layouts you want under _Setup > Keyboard > Keyboard Inputs_ in the Omarchy menu, then press `Super + I` to cycle through them, and `Super + Shift + I` to go back. The bar shows your current layout once you have more than one, and you can click it to switch too. See [Keyboard, Mouse, Trackpad](#chapter-34-keyboard-mouse-trackpad) for more.
 
 ### How do I change the clock format to 12-hour?
 
@@ -3077,7 +3121,7 @@ For errors and broken bits, see [the Troubleshooting section](#chapter-45-troubl
 
 We create snapshots automatically on every Omarchy update, but should you want to create your own, you can use `omarchy-snapshot create`.
 
-How you boot and restore a snapshot depends on the boot loader your machine starts with. New UEFI installs use systemd-boot; older installs and BIOS machines use Limine. `omarchy-boot-backend` tells you which one you have.
+How you boot and restore a snapshot depends on the boot loader your machine starts with. New UEFI installs use systemd-boot; older installs, BIOS machines, and Intel Macs use Limine. `omarchy-boot-backend` tells you which one you have. An older install moves to systemd-boot when you run _Setup > Security > Secure Boot_ (see [Secure Boot](#secure-boot)). That move can't be undone and deletes the snapshots taken before it, so make sure you don't need any of them first.
 
 ## With systemd-boot
 
@@ -3129,7 +3173,7 @@ You have two passwords on an encrypted install: the one that unlocks the drive a
 
 If you're handing your machine over to someone else, you don't have to reinstall it. Run _Remove > Factory Reset_ in the Omarchy menu, type `reset` to confirm, enter your drive encryption password if asked, and reboot. That wipes every user account and everything in `/home`, throws away all the packages and system changes you made since installation, and clears the machine's identity — network connections, host keys, and all. What comes back up is the setup wizard from the first boot, ready for its new owner to enter their own name and a password, which also unlocks the drive if it's encrypted.
 
-It works by restoring the baseline snapshot the installer takes, so it's only available on machines installed from the Omarchy ISO. And on a drive installed without encryption, as older installers allowed, a reset is deletion rather than a secure erase, so if the data was sensitive, do a fresh install instead.
+It works by restoring the baseline snapshot the installer takes, so it's only available on machines installed from the Omarchy ISO. And on a drive installed without encryption, as older installers allowed, a reset is deletion rather than a secure erase, so if the data was sensitive, do a fresh install instead. If you turned on Secure Boot, [turn it off](#turn-off-secure-boot) before the reset. A machine that was moved to systemd-boot for Secure Boot goes back to its original boot loader, so its next owner sets Secure Boot up from the start.
 
 ## Passwordless sudo
 
@@ -3149,96 +3193,133 @@ While it's on, the encryption no longer protects the machine against someone who
 
 ## Secure Boot
 
-Omarchy offers opt-in UEFI Secure Boot on x86_64 with Omarchy-signed bootloaders and kernels. You do not generate, store, or rotate kernel signing keys on your machine: Omarchy signs the bootloader and kernel centrally, and `omarchy-boot-secure` enrolls Omarchy's public Root CA alongside Microsoft's keys.
+Secure Boot makes your computer check that the bootloader and kernel are signed before it starts them. Some games need it, like [Fortnite](#fortnite). It works on most Intel and AMD PCs. It isn't available on ARM machines (RTX Spark laptops, the DGX Spark, Snapdragon laptops, the Raspberry Pi), Macs, the Steam Deck, or the HP ZBook Ultra G3a 16. The ZBook needs a sleep workaround that conflicts with Secure Boot.
 
-Before enabling Secure Boot, confirm your machine meets these requirements:
+### Before you start
 
-- **x86_64 UEFI firmware** with **TPM 2.0** and **hardware IOMMU** (Intel VT-d or AMD-Vi) enabled in UEFI settings. BIOS/legacy boot, Intel and T2 Macs, Steam Deck, HP ZBook Ultra G3a 16, and ARM (`aarch64`) are not supported today.
-- **`systemd-boot` active:** check with `omarchy-boot-backend`. If your machine uses Limine, switch first with _Update > Secure Bootloader_ (`omarchy-update-secure-bootloader`), which requires two successful boots to complete, and confirm `Switch: active` with `omarchy-boot-switch status`. Switching removes Limine snapshots and can drop other OS entries from the boot menu.
-- **No active DKMS modules:** under kernel lockdown, locally built unsigned DKMS modules cannot load. Remove any `*-dkms` packages and leftover trees under `/var/lib/dkms`, or switch to prebuilt Omarchy driver packages (`linux-omarchy-nvidia-open`, `linux-omarchy-nvidia-580xx`, `linux-omarchy-ipu7`, `linux-omarchy-v4l2loopback`, `linux-omarchy-openrazer`).
-- **UEFI Setup Mode (or existing `sbctl` keys):** your firmware must let you clear Secure Boot keys into Setup Mode so `omarchy-boot-secure` can enroll Omarchy's Root CA. Laptops whose firmware hides Secure Boot key management (such as many Razer Blade models) cannot enroll custom CAs until Omarchy ships a Microsoft-signed shim.
-- **Hibernation trade-off:** kernel lockdown blocks resuming unverified hibernation images, so hibernation is unavailable while Secure Boot is enabled.
+- If you also use Windows with BitLocker, [suspend BitLocker](#windows-and-bitlocker) before changing anything in your UEFI settings.
+- Run `omarchy update` and reboot if it asks you to.
+- In your UEFI settings, turn on **TPM 2.0** (often called Intel PTT or AMD fTPM) and **IOMMU** (Intel VT-d or AMD-Vi).
+- Your UEFI settings must let you clear the Secure Boot keys. Some laptops, like many Razer Blades, don't, and can't use Secure Boot yet.
+- The easiest way is _Setup > Security > Secure Boot_ in the Omarchy menu (`Super + Space`), which walks you through everything below and reopens after each reboot. If that menu item isn't there, Secure Boot isn't available on this install.
+- Run `omarchy-boot-backend` first. If it says `limine`, you have to use the menu, because it first moves your computer to systemd-boot, the boot loader Secure Boot needs. That takes two reboots and can't be undone. The move deletes your older snapshots, and Windows may drop off the boot menu, so make sure your computer's own boot menu can start Windows before you begin.
+- Hibernation doesn't work while Secure Boot is on, and some older snapshots can't be restored.
 
-### Enabling Secure Boot
+### Turn on Secure Boot
 
-1. Run `omarchy update` and reboot if a new kernel was installed.
-
-2. Install the setup tool and check your machine before touching UEFI settings:
-
-   ```bash
-   omarchy-pkg-add omarchy-boot-secure
-   sudo omarchy-boot-secure --check
-   ```
-
-3. If you dual-boot Windows with **BitLocker**, suspend BitLocker in an elevated Windows PowerShell **before** changing any Secure Boot keys or settings (including User Mode key updates), and keep your 48-digit BitLocker recovery key handy:
-
-   ```powershell
-   Suspend-BitLocker -MountPoint C: -RebootCount 0
-   ```
-
-4. **Enter UEFI Setup Mode (one-time BIOS step).** Skip this step if you already manage keys with `sbctl` in User Mode or if Omarchy's Root CA is already enrolled. Back up any custom keys you want to keep, reboot into UEFI settings with `systemctl reboot --firmware-setup`, and clear **all** Secure Boot keys (do not choose _Restore Factory Keys_, Dell's _Reset All Keys_, or _Reset BIOS Defaults_):
-
-   | Firmware / Vendor | Where to enter Setup Mode |
-   |---|---|
-   | **Framework (InsydeH2O)** | _Security > Secure Boot > Erase all Secure Boot Settings_ (keep _Enforce Secure Boot_ enabled). |
-   | **Dell** | _Boot Configuration > Secure Boot > Expert Key Management > Enable Custom Mode > Delete All Keys_. Leave _Custom Mode_ enabled and avoid _Reset All Keys_. On Dell XPS desktops with discrete GPUs (such as XPS 8950/8960), switch the monitor to the integrated display output if POST goes blank after deleting keys. |
-   | **ThinkPad / Lenovo** | Use the model-specific option under _Security > Secure Boot_ that clears **all** Secure Boot keys. Clearing only `PK` can leave `KEK` and `db` immutable. |
-   | **AMI Aptio (ASUS, MSI, Gigabyte, desktops)** | _Security_ or _Boot > Secure Boot > Secure Boot Mode: Custom > Key Management > Clear Secure Boot Keys_ (or _Delete all Secure Boot variables_). |
-
-5. Boot back into Omarchy and enable Secure Boot:
+1. Check whether your computer is ready.
 
    ```bash
-   sudo omarchy-boot-secure enable
+   sudo omarchy boot secure --check
    ```
 
-6. Reboot. Many boards turn Secure Boot on automatically after enrollment; if yours leaves it off, open UEFI settings and set **Secure Boot** to **Enabled**. After booting back into Omarchy, verify all 14 checks pass:
+   If it prints nothing, you're ready. If it reports a problem, fix it (see [Troubleshooting](#troubleshooting)) and run the check again.
+
+2. If you've already set up Omarchy Secure Boot and kept its keys, or you manage your keys with `sbctl`, skip to step 3. If you rely on other custom Secure Boot keys, stop here and check with whoever manages those keys. Clearing them can stop another operating system from booting. Otherwise, reboot into your UEFI settings with `systemctl reboot --firmware-setup`, clear all Secure Boot keys as shown in the table below, then save and exit.
+
+3. Back in Omarchy, turn on Secure Boot and reboot:
 
    ```bash
-   sudo omarchy-boot-secure status
+   sudo omarchy boot secure enable
    ```
 
-7. If you dual-boot Windows, boot Windows via your firmware boot menu to confirm it starts cleanly. If BitLocker was suspended in step 3, verify `Confirm-SecureBootUEFI` returns `True` in an elevated PowerShell and resume BitLocker so it reseals against the updated Secure Boot database:
+4. Most computers switch Secure Boot on by themselves after this. If yours doesn't, turn it on in your UEFI settings. On ASUS boards, also set **OS Type** to **Windows UEFI Mode**.
 
-   ```powershell
-   Resume-BitLocker -MountPoint C:
-   ```
-
-Never run `sbctl sign` on Omarchy's kernel or `systemd-boot` — both arrive pre-signed by Omarchy, and `omarchy-boot-secure` rejects locally re-signed copies.
-
-### Disabling Secure Boot
-
-1. If you dual-boot Windows with BitLocker, suspend BitLocker (`Suspend-BitLocker -MountPoint C: -RebootCount 0`) before changing UEFI Secure Boot settings or restoring factory keys.
-2. Reboot into UEFI firmware settings and set **Secure Boot** to **Disabled**.
-3. Boot back into Omarchy and run:
+5. Check that it's working. Every line should say `PASS`:
 
    ```bash
-   sudo omarchy-boot-secure disable
+   sudo omarchy boot secure status
    ```
 
-`omarchy-boot-secure disable` refuses while firmware still reports Secure Boot enabled so you cannot accidentally leave your machine unbootable. Once disabled, you may optionally restore factory keys in BIOS and then boot Windows to resume BitLocker.
+6. If you suspended BitLocker, boot into Windows and [turn it back on](#windows-and-bitlocker).
+
+### Clearing Secure Boot keys
+
+Choose the option that clears **all** keys. Don't choose **Restore Factory Keys**, **Reset All Keys**, or **Reset BIOS Defaults**. Menu names vary between models, so check your computer's manual if you can't find it.
+
+| Brand | Where to find it |
+|---|---|
+| **Dell / Alienware** | _Boot Configuration > Secure Boot > Expert Key Management_: enable **Custom Mode**, then **Delete All Keys**. Leave Custom Mode on. If the screen stays black at startup afterwards on a desktop with a graphics card, plug the monitor into the motherboard instead. |
+| **Lenovo / ThinkPad** | _Security > Secure Boot_: **Clear All Secure Boot Keys**. On some models, **Reset to Setup Mode** doesn't clear them all. |
+| **ASUS** | _Boot > Secure Boot_: set **Secure Boot Mode** to **Custom**, then _Key Management > Clear Secure Boot Keys_. |
+| **MSI** | _Settings > Security > Secure Boot_: set **Secure Boot Mode** to **Custom**, turn off **Provision Factory Default Keys**, then _Key Management > Delete All Secure Boot Variables_. |
+| **Gigabyte / AORUS** | _Boot > Secure Boot_: set **Secure Boot Mode** to **Custom**, then _Key Management > Reset to Setup Mode_. Answer no if it offers to **Reset without saving**. |
+| **ASRock** | _Security > Secure Boot_: set **Secure Boot Mode** to **Custom**, then _Key Management > Clear Secure Boot Keys_. |
+| **HP / OMEN** | _Security > Secure Boot Configuration_: **Clear All Secure Boot Keys**, then confirm when you reboot. |
+| **Framework** | _Security > Secure Boot > Erase all Secure Boot Settings_. Leave **Enforce Secure Boot** on. |
+
+### Windows and BitLocker
+
+If you also use Windows with BitLocker, save your 48-digit recovery key somewhere other than this computer. Before changing any UEFI settings, open a terminal as administrator in Windows and run:
+
+```powershell
+manage-bde -protectors -disable C: -RebootCount 0
+```
+
+When you're ready to turn BitLocker back on, start Windows from your computer's own boot menu and run this in an administrator terminal.
+
+```powershell
+manage-bde -protectors -enable C:
+```
+
+### Turn off Secure Boot
+
+1. If you use Windows with BitLocker, [suspend it](#windows-and-bitlocker) first.
+2. Reboot into your UEFI settings with `systemctl reboot --firmware-setup` and set **Secure Boot** to **Disabled**.
+3. Back in Omarchy, run:
+
+   ```bash
+   sudo omarchy boot secure disable
+   ```
+
+4. If you suspended BitLocker, boot into Windows and [turn it back on](#windows-and-bitlocker).
 
 ### Troubleshooting
 
-- **`Active DKMS modules (...) cannot load under lockdown=integrity`:** Remove the listed `*-dkms` package and leftover directory under `/var/lib/dkms`, or switch to a prebuilt signed package such as `linux-omarchy-nvidia-open` or `linux-omarchy-nvidia-580xx`, then re-run `sudo omarchy-boot-secure --check`.
-- **`File is immutable: .../KEK-...` or `db-...`:** Only `PK` was cleared. Use the firmware option that clears **all** Secure Boot keys, reboot, and retry `sudo omarchy-boot-secure enable`.
-- **`Stored kernel image has an extra signature` or `Signed systemd-boot loader has an extra signature`:** Untrack the reported path with `sudo sbctl remove-file <path>`, reinstall `linux-omarchy` or `systemd-boot-omarchy-signed`, run `sudo omarchy-boot-rebuild`, and retry.
-- **`Omarchy Secure Boot is enabled` during factory reset or old snapshot restore:** Turn Secure Boot off in firmware and run `sudo omarchy-boot-secure disable` first.
+| Problem | Fix |
+|---|---|
+| The check mentions DKMS modules | Secure Boot can't load drivers your computer built itself. Remove the `-dkms` package it names and its leftover folder in `/var/lib/dkms`, or replace it with Omarchy's signed version, such as `linux-omarchy-nvidia-open` for `nvidia-open-dkms`. For Xbox controllers, run `omarchy install gaming xbox-controllers`. Signed drivers need `linux-omarchy` to be your only kernel, and not held back from updates. |
+| TPM 2.0 is missing | Turn on **TPM 2.0** (Intel PTT or AMD fTPM) in your UEFI settings. If there's a PCR bank setting, choose **SHA-256**. |
+| IOMMU is unavailable | Turn on **Intel VT-d** or **AMD-Vi** in your UEFI settings. |
+| `iommu.passthrough=0 missing or overridden` | Run `sudo omarchy-boot-rebuild` and reboot. |
+| An `immutable` key error during enrollment | Your firmware may have cleared only one key. If you're setting up with new keys, use the option that clears **all** Secure Boot keys. |
+| `SecureBoot=0` after rebooting | Turn on **Secure Boot** in your UEFI settings. On ASUS boards, also set **OS Type** to **Windows UEFI Mode**. |
+| An `extra signature` error | Another tool, such as `sbctl sign`, re-signed Omarchy's boot files. Run `sudo omarchy boot secure status` and use `sudo sbctl remove-file <path>` for each path listed on the `sbctl tracking` line. If the error names the kernel, reinstall it with `sudo pacman -S linux-omarchy`. If it names the loader, run `sudo pacman -S systemd-boot-omarchy-signed`. Then run `sudo omarchy-boot-rebuild`. Don't use `sbctl sign` on Omarchy's files. |
+| Factory reset or snapshot restore refuses to run | [Turn off Secure Boot](#turn-off-secure-boot) first. |
 
 ## Signing Keys
 
 The public key for all ISO signatures and Omarchy repo package is `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([verify at openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). The `omarchy/omarchy-keyring` package contains this as well and will be used to rollout any potential updates seamlessly.
 
-You can find the signature for any ISO release by adding `.sig` to its URL, like `https://iso.omarchy.org/omarchy-x.x.x-x86.iso.sig` or `https://iso.omarchy.org/omarchy-x.x.x-aarch64.iso.sig`.
+You can find the signature for any ISO release by adding `.sig` to its URL, like `https://iso.omarchy.org/omarchy-x.x.x-x86.iso.sig`, `https://iso.omarchy.org/omarchy-x.x.x-aarch64.iso.sig`, or `https://iso.omarchy.org/omarchy-x.x.x-snapdragon.iso.sig`. The China edition's ISOs start with `omarchy-cn` instead, like `https://iso.omarchy.cn/omarchy-cn-x.x.x-x86.iso.sig`.
 
 # Chapter 49: Omarchy on...
 
 ### Apple Silicon Macs
 
-Omarchy for Apple Silicon runs on M1, M2 and M3 Macs and installs next to macOS. See [Omarchy for Apple Silicon](#omarchy-for-apple-silicon) in the Mac support chapter.
+Omarchy for Apple Silicon runs on M1, M2 and M3 Macs and the MacBook Neo, and installs next to macOS. See [Omarchy for Apple Silicon](#omarchy-for-apple-silicon) in the Mac support chapter.
 
 ### Try Omarchy on a Mac
 
 [Try Omarchy](https://github.com/omacom/try-omarchy) runs Omarchy in a virtual machine on any Apple Silicon Mac with macOS 15 or newer, with nothing to partition or install beside macOS.
+
+### NVIDIA RTX Spark laptops
+
+The ASUS ProArt P14 and the Dell XPS 16 Creator Edition are fully supported. Install with the ARM ISO, as in [Getting Started](#chapter-2-getting-started). Update the laptop's firmware first: on pre-release firmware the NVIDIA GPU can't start, and the desktop is drawn by the processor instead.
+
+### NVIDIA DGX Spark
+
+The DGX Spark runs the full Omarchy desktop, so it can be your everyday computer as well as a box for [local models](#local-models). Install with the ARM ISO.
+
+### Snapdragon laptops
+
+Install with the Snapdragon ISO. The ASUS Zenbook A14 and Zenbook A16 are the best supported, with the Lenovo Yoga Slim 7x right behind. These work too: the ASUS Zenbook 14, Vivobook S 15 and S 16, and ProArt PZ13; the Lenovo IdeaPad Slim 5x and IdeaCentre Mini; the Microsoft Surface Laptop 7, Surface Laptop 8, and Surface Pro 11; the HP OmniBook X 14 and OmniBook 3; the Acer Aspire 16 AI; the Samsung Galaxy Book4 Edge 14; and the Anduril BlueChip. See [Are We ARM Yet?](https://arewearmyet.com/) for more.
+
+Omarchy installs the sound, battery, and graphics firmware for your model, so it works even on a machine that never had Windows on it.
+
+### Raspberry Pi 4
+
+The Raspberry Pi 4 Model B runs Omarchy from the ARM ISO, with Bluetooth and displays up to 1440p.
 
 ### VirtualBox
 
@@ -3264,7 +3345,7 @@ If you're trying to get Omarchy running on a configuration that isn't the defaul
 
 You're able to install Omarchy to a single partition alongside Windows or other installations.
 
-This installation method still comes with LUKS encryption for the partition by default so it's effectively no different than full drive and simply requires free space to be available on the disk.
+This installation method still encrypts the partition with LUKS, so it's effectively no different than a full-drive install and simply requires free space to be available on the disk.
 
 ## Making Space on Windows
 
@@ -3272,7 +3353,7 @@ To install alongside Windows, type `disk management` in the start menu and selec
 
 
 
-Find the appropriate partition, right click, and choose **Shrink Volume**.
+If Windows uses BitLocker, [turn it off](#bitlocker) first. Then right-click the partition and choose **Shrink Volume**.
 
 
 
@@ -3293,17 +3374,20 @@ The install process for Omarchy is effectively the same as normal. After you sel
 Confirm that everything looks good and wait for the install to finish like normal.
 
 
-## Adding Other Installs to the Bootloader
+## Choosing your OS at boot
 
-When you finish your Omarchy install, you'll notice that the Limine bootloader is the default now. With this, you can also add options to Limine for your other installs such as Windows.
+Run `omarchy-boot-backend` to see which boot menu you have:
 
-To add other operating systems, run `limine-scan` and follow the prompts to add the entries you want to your Limine config. The boot menu stays hidden by default and starts Omarchy after one second. To choose Windows or another entry, press any key as soon as Limine starts; when the menu appears, use the arrow keys to select an entry and press Enter. If Omarchy starts before you press a key, restart and try again.
+- **`systemd-boot`:** Windows shows up in the menu by itself. If the menu doesn't appear, hold `Space` while the computer starts. If Windows isn't listed, pick Windows Boot Manager from your computer's own boot menu instead.
+- **`limine`:** Run `limine-scan` to add Windows to the menu. Press any key as soon as Limine starts to open the menu.
 
-## Bitlocker
+## BitLocker
 
-It's important to note that this install method is not compatible with Bitlocker as it encrypts the entire drive, not just the partition. If you encounter an error stating that Bitlocker is enabled, boot to Windows, go to **Settings -> Privacy & Security -> Device encryption** and toggle Bitlocker off. It may take some time to decrypt the drive.
+The installer stops if the disk still uses BitLocker. In Windows, turn off BitLocker for every drive on that disk in **Control Panel > BitLocker Drive Encryption**, or turn off **Settings > Privacy & security > Device encryption**. Wait until it's done decrypting before you shrink the volume. Suspending BitLocker isn't enough.
 
 
+
+If you turn BitLocker back on later, start Windows from your computer's own boot menu rather than Omarchy's. Started from Omarchy's menu, Windows asks for its BitLocker recovery key. And [suspend BitLocker](#windows-and-bitlocker) before setting up Secure Boot.
 
 ## Reinstalling Windows
 
