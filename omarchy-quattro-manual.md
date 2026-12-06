@@ -2650,7 +2650,7 @@ On the command line you run Docker with `sudo`: `sudo docker ps`, `sudo docker c
 
 That's because by default your user is *not* in the `docker` group. That group is effectively passwordless root: anything in it can `docker run -v /:/host` and take over the machine, so a single rogue script or dependency running as you would otherwise be one command away from root.
 
-If you want the convenience of running Docker without `sudo` and understand the tradeoff, enable it from _Setup > Security > Sudoless Docker_ (or run `omarchy setup security sudoless docker`), which adds you to the `docker` group after a warning. Then plain `docker` and the `d` alias work without `sudo`.
+If you want the convenience of running Docker without `sudo` and understand the tradeoff, enable it from _Setup > Security > Sudoless Docker_ (or run `omarchy security sudoless docker`), which adds you to the `docker` group after a warning. Then plain `docker` and the `d` alias work without `sudo`.
 
 You can set up the common databases for local development in Docker using _Install > Development > Docker DB_ in the Omarchy menu.
 
@@ -2899,9 +2899,9 @@ What to expect:
 | Machine | Recommended | Also |
 | --- | --- | --- |
 | 32 GB laptops with AMD Strix Point, Strix Halo, or Intel Arc graphics | `inkling-2-mini-llamacpp` | |
-| 64 GB Strix Halo machines | `inkling-2-mini-gufo` | `qwen3.8-27b-gufo` is the second choice at about 40 GiB |
+| 64 GB Strix Halo machines | `inkling-2-mini-gufo` | `qwen4-35b-a3b-gufo` is the second choice at about 50 GiB |
 | 128 GB Strix Halo machines | `qwen3.8-flash-next-gufo` | |
-| NVIDIA RTX Spark laptops and the DGX Spark | The same three models as `inkling-2-mini-tensorfold`, `qwen3.8-27b-tensorfold`, and `qwen3.8-flash-next-tensorfold` | |
+| NVIDIA RTX Spark laptops and the DGX Spark | The same three models as `inkling-2-mini-tensorfold`, `qwen4-35b-a3b-llamacpp-cuda`, and `qwen3.8-flash-next-tensorfold` | |
 
 New recipes and recommendations arrive with `omarchy update`, through the package.
 
@@ -4245,7 +4245,7 @@ An encrypted install has two passwords: one unlocks the drive at boot, the other
 
 ## Passwordless sudo
 
-Sometimes you want `sudo` to stop asking, most often when an AI agent is doing a long stretch of system work for you. _Setup > Security > Passwordless Sudo_ asks how long to allow access: **15 minutes**, **1 Hour**, **1 Day**, or **Permanently**. A red warning icon appears beside the other indicators in the top bar while access is active. Click it or run the command again to turn access off. You can also pass your own number of minutes (from 1 to 1440) with `omarchy sudo passwordless 30`, or use `omarchy sudo passwordless permanent`.
+Sometimes you want `sudo` to stop asking, most often when an AI agent is doing a long stretch of system work for you. _Setup > Security > Passwordless Sudo_ asks how long to allow access: **15 minutes**, **1 Hour**, **1 Day**, or **Permanently**. A red warning icon appears beside the other indicators in the top bar while access is active. Click it or run the command again to turn access off. You can also pass your own number of minutes (from 1 to 1440) with `omarchy security passwordless sudo 30`, or use `omarchy security passwordless sudo permanent`.
 
 Timed access expires automatically, including immediately after resuming from a suspend that crossed the deadline. Restarting the computer ends it early. Permanent access survives reboots and stays enabled until you disable it.
 
