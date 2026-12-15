@@ -982,6 +982,7 @@ See [windows & workspaces](#chapter-8-windows--workspaces) for a walk through th
 | `Super + Scroll Wheel` | Scroll through workspaces on the focused monitor |
 | `Super + S` | Toggle full scratchpad |
 | `Super + Alt + S` | Move window to full scratchpad |
+| `Super + U` | Show or hide the agent workspace, where agents work out of your way |
 | `Super + the key above Tab` (grave on US layouts) | Toggle Quake console |
 | `Super + Shift + the key above Tab` (grave on US layouts) | Move window to Quake console |
 
@@ -2728,6 +2729,20 @@ Agents launched in any of these ways run unattended in their respective don't-st
 
 Theme changes sync to the agents as well: Claude Code, Pi, OpenCode, and Hermes (once Omarchy has installed it) all follow along when you switch the Omarchy theme.
 
+### Voice command confirmation
+
+Omarchy Voice asks aloud before Claude Code runs a common destructive shell command. The Voice overlay shows the command and working directory, with escapes for invisible characters and backslashes and common credentials masked. When Voice detects a credential, it asks whether to run the displayed command. After the question finishes, say “yes” or “confirm” on its own. Short replies like “yes please” also work. Another reply, Escape, or ten seconds without speech cancels the command.
+
+Confirmation covers common deletion and trash-emptying commands, disk formatting, direct block-device writes, package removal, Omarchy power and session commands, and Git's `reset --hard` and `clean`. Scripts, command wrappers, other tools, and shell expansions can perform actions the check cannot see. Audio injected into your microphone, including a virtual source, can answer. Speech recognition can mistake another sound for a standalone “yes.”
+
+Each confirmation covers the final Bash command from Claude Code's permission host. Approved commands run in the foreground under Claude's configured sandbox policy. Claude can use its already-permitted tools. Voice declines other requests that require interactive permission. Voice keeps Claude's hooks enabled, so a user's `PreToolUse` deny can block a command before Voice asks. A user's `PermissionRequest` allow can skip the question, and Voice's approval can override that hook's deny. Claude's permission rules and administrator-managed policy still apply.
+
+Voice commands with confirmation require Claude Code 2.1.317 or newer. If Claude cannot set up confirmation, Voice answers with read-only tools and announces the minimum version once per session.
+
+Codex voice turns use a read-only sandbox while confirmation is on. Codex requires trust for non-interactive hooks, and its invocation-wide trust override would also run unrelated unreviewed hooks.
+
+To let either agent run commands without the voice confirmation gate, run `omarchy voice confirm-destructive-actions off`. Run it with `on` to restore the default, or without an argument to show the current setting. The setting is saved as the boolean `confirm_destructive_actions` in `~/.config/omarchy/voice.json` and applies when you next start local voice mode. Remote voice sessions remain read-only.
+
 ### Claude's browser extension
 
 Choosing Claude also attempts to set up its browser extension for Chromium, Chrome, Brave, Brave Origin, and Edge. Firefox and Zen do not support this extension.
@@ -2910,6 +2925,10 @@ New recipes and recommendations arrive with `omarchy update`, through the packag
 ### Choose what answers Omarchy Voice
 
 Open **Setup → Default → Voice Brain**, or run `omarchy voice brain --list` to see the available routes. Changes apply the next time you start Voice. The speech model set up by `omarchy voice setup` handles listening and speaking on every route.
+
+Voice follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Once Voice has been set up, it offers the recommended speech model if it is missing when you switch languages. Starting Voice in a language without a local speech model also shows the offer once. Choose **Install** to download it in the background or **Not now** to dismiss the offer. **Setup → Default → Voice → Install Voice** installs the model whenever you want it. In automatic mode, Voice can still recognize English and answer questions while the desktop language has no installed model.
+
+Danish uses Supertonic 3 INT8. Its default `woman` preset is F1. Select `omarchy voice voice man` for M1.
 
 | Choice | Command |
 | --- | --- |
