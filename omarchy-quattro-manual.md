@@ -2827,17 +2827,17 @@ But you should treat these skills as experimental. Different models will use the
 
 ## Several subscriptions
 
-If you pay for more than one Claude, Codex, or Grok plan (a personal Max and a work one, say), Omarchy can keep them all signed in and move between them.
+If you pay for more than one Claude, Codex, Grok, or Gemini plan (a personal Max and a work one, say), Omarchy can keep them all signed in and move between them.
 
 ### Adding an account
 
-Add a subscription with the + in the agents panel, which walks you through it right there, or with `omarchy agent account add claude Work` (or `codex`, or `grok`). It installs the CLI if it's missing.
+Add a subscription with the + in the agents panel, which walks you through it right there, or with `omarchy agent account add claude Work` (or `codex`, `grok`, or `gemini`). It installs the CLI if it's missing.
 
 - The first account for a provider signs in through your normal browser, right where the CLI always looks.
 - Every one after that signs in through a private window, so the account your browser is already signed in to doesn't get picked up by mistake. Sign in there as the account you're adding, and close any private window you already had open first.
 - Never log out of the CLI to do this: logging out revokes the saved sign-in, and that account would have to be added again.
 
-The same + and command sign in to Gemini (`gemini`) and OpenCode (`opencode`), and save a Fireworks (`fireworks`) or OpenRouter (`openrouter`) API key in OpenCode. The command also signs in to Copilot (`copilot`), Cursor (`cursor`), and Muse (`muse`). Those keep a single sign-in each.
+The same + and command sign in to OpenCode (`opencode`), and save a Fireworks (`fireworks`) or OpenRouter (`openrouter`) API key in OpenCode. The command also signs in to Copilot (`copilot`), Cursor (`cursor`), and Muse (`muse`). Those keep a single sign-in each.
 
 ### Switching accounts
 
@@ -2847,6 +2847,7 @@ Switch with `omarchy agent account use work` (and back with `omarchy agent accou
 
 - **Running Claude sessions switch too**, from their next message: every Claude session runs in `~/.claude`, which always holds the active account's sign-in. A Claude session started by an older Omarchy version, in an account's own folder, holds that sign-in until it quits, so the switch names those sessions and finishes on its own once they're gone.
 - **Running Codex and Grok sessions** stay on the account they started with.
+- **Gemini switches only while no `agy` is running**, since Antigravity keeps one sign-in per machine: quit every Gemini session first. Gemini's limits come from `agy` itself, so the panel doesn't show a Gemini account's plan.
 - **Conversation history, settings, skills, and plugins are shared** across accounts, so `claude --continue` in the same folder picks up where you left off on the new account.
 - **Claude Desktop** keeps a sign-in of its own, and Codex or Grok tools configured with an absolute path to a CLI binary do not follow the switch.
 - An explicit `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, or `GROK_HOME` takes precedence over the selected account.
@@ -2939,6 +2940,8 @@ Danish uses Supertonic 3 INT8. Its default `woman` preset is F1. Select `omarchy
 With Best local selected, Voice starts warming its preferred recipe in the background when a session starts. It keeps running models in place and uses an available fallback during the warm-up. With a cloud brain selected, Voice warms the local recipe when the cloud route first fails and uses any running local text model while it loads. A start already in progress can finish after you close Voice. With Best local selected, a supported subscription agent is the last fallback. `omarchy voice status --json` identifies the brain that answered the last turn.
 
 Cloud brains receive the conversation. For a cloud API model, asking it to look at your screen can send a screenshot to the provider. To set up the recommended local brain yourself, run `omarchy models use best voice-brain`.
+
+With a local speech model and local voice brain, say “Use my computer to…” for work on the agent's own desktop, or “Use my screen to…” for an app you already have open. For example, “Use my screen to fill in the Message field with blue notebook.” Voice can start looking for the app while you are speaking. It uses your finished request to act on named controls and describe the result. Speak again to interrupt on headphones or with echo cancellation and barge-in enabled.
 
 ### Models in the agents panel
 
@@ -3477,6 +3480,16 @@ The panel also browses your machines, and that's where Taildrop, Tailscale's fil
 The terminal equivalent is `omarchy tailscale send <machine> [file...]`. Files sent to you land in `~/Downloads` automatically, and the notification announcing an arrival waits until you click it open or dismiss it, so a file that turns up while you're away is still there when you get back.
 
 Installing it also adds a web app for the Tailscale admin console.
+
+### Reaching another tailnet
+
+Tailscale is on one tailnet at a time, so reaching work machines from your home tailnet means switching back and forth. A bridge saves you that. Pick the other connection in the Tailscale panel and press `b` (or its bridge button), sign in to it in the browser, and its machines answer over ssh at `<machine>.<tailnet>.local` while Tailscale stays where it is:
+
+```
+ssh server.example.com.local
+```
+
+That covers everything that goes through ssh, like git, rsync, scp, and remote terminals. Its websites open in Chromium, Chrome, and Brave by their own names, like `https://server.example.com` or the machine's `ts.net` name, once the browser restarts after bridging, which Omarchy offers to do for you. While the bridge is down, those sites connect directly, so they still open when Tailscale itself is on that tailnet. The bridge shows up in the other tailnet as a machine of its own, named after this one with `-bridge` on the end, and it starts again at every login until you press `b` once more. That signs it out, which leaves it in the other tailnet's machine list as offline until someone removes it in the admin console. Its machines also show up under Machines in the panel, by the name ssh reaches them at, and Taildrop works with your own devices there both ways: send them files from the panel, and what they send the bridge lands in `~/Downloads` like any other. The terminal equivalent is `omarchy tailscale bridge add|remove|list`.
 
 ## Other VPNs
 
