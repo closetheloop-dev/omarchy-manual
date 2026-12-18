@@ -1994,12 +1994,6 @@ Stop the take and it opens right away in a built-in editor. Double-click a clip 
 
 You start Monologue via the Omarchy menu (`Super + Space`).
 
-### Pinta
-
-[Pinta](https://www.pinta-project.com/) is a basic image editing tool that's great for cropping, resizing, and other basic manipulations. Just don't expect a Photoshop alternative. But it's still got a Magic Wand and layers!
-
-You start Pinta via the Omarchy menu (`Super + Space`).
-
 ### Fantasi
 
 [Fantasi](https://github.com/omacom/fantasi) makes pictures, video clips, and songs on your own machine with Omarchy's [local models](#local-models). Describe a picture and watch it appear, then change it by saying what should change.
@@ -3489,7 +3483,7 @@ Tailscale is on one tailnet at a time, so reaching work machines from your home 
 ssh server.example.com.local
 ```
 
-That covers everything that goes through ssh, like git, rsync, scp, and remote terminals. Its websites open in Chromium, Chrome, and Brave by their own names, like `https://server.example.com` or the machine's `ts.net` name, once the browser restarts after bridging, which Omarchy offers to do for you. While the bridge is down, those sites connect directly, so they still open when Tailscale itself is on that tailnet. The bridge shows up in the other tailnet as a machine of its own, named after this one with `-bridge` on the end, and it starts again at every login until you press `b` once more. That signs it out, which leaves it in the other tailnet's machine list as offline until someone removes it in the admin console. Its machines also show up under Machines in the panel, by the name ssh reaches them at, and Taildrop works with your own devices there both ways: send them files from the panel, and what they send the bridge lands in `~/Downloads` like any other. The terminal equivalent is `omarchy tailscale bridge add|remove|list`.
+That covers everything that goes through ssh, like git, rsync, scp, and remote terminals. Git remotes like `https://server.example.com/app.git` work too, on the standard port. Its websites open in Chromium, Chrome, and Brave by their own names, like `https://server.example.com` or the machine's `ts.net` name, once the browser restarts after bridging, which Omarchy offers to do for you. While the bridge is down, those sites connect directly, so they still open when Tailscale itself is on that tailnet. The bridge shows up in the other tailnet as a machine of its own, named after this one with `-bridge` on the end, and it starts again at every login until you press `b` once more. That signs it out, which leaves it in the other tailnet's machine list as offline until someone removes it in the admin console. Its machines also show up under Machines in the panel, by the name ssh reaches them at, and Taildrop works with your own devices there both ways: send them files from the panel, and what they send the bridge lands in `~/Downloads` like any other. The terminal equivalent is `omarchy tailscale bridge add|remove|list`.
 
 ## Other VPNs
 
