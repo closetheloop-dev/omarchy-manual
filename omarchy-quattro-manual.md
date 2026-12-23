@@ -2161,7 +2161,6 @@ Every gaming installer lives under _Install > Gaming_ in the Omarchy menu (`Supe
 | [Xbox Cloud Gaming](#xbox-cloud-gaming) | Cloud streaming from Microsoft | All |
 | [NVIDIA GeForce NOW](#nvidia-geforce-now) | Cloud streaming from NVIDIA | x86 only |
 | [Moonlight](#moonlight-game-streaming-from-a-pc) | Streaming from your own gaming PC | All |
-| [Gaming Tools](#gaming-tools) | MangoHud, Gamescope, and GameMode | All |
 | [Xbox Controllers](#xbox-controllers) | A fix for wireless controllers that won't pair | All |
 
 While a game has focus, the mouse cursor gets out of the way: it hides after a couple of seconds of sitting still, and comes back when you move the mouse. Handy when you play with a controller.
@@ -2251,18 +2250,6 @@ Install the [Moonlight client](https://github.com/moonlight-stream/moonlight-qt)
 If both machines are wired, the stream feels local. Set native resolution, 120Hz, and maximum bitrate, and you can play Windows-only games like Valorant or Call of Duty from your Omarchy desktop.
 
 You can also turn an Omarchy machine into the host by running `omarchy install service sunshine`, which installs Sunshine and opens the Moonlight streaming ports for your LAN and Tailscale.
-
-## Gaming Tools
-
-Install MangoHud, Gamescope, and GameMode in one go with _Install > Gaming > Gaming Tools_. You use them from a game's launch options in Steam or another launcher:
-
-| Launch option | What it does |
-| --- | --- |
-| `MANGOHUD=1 %command%` | Shows an overlay with FPS and frame times |
-| `gamemoderun %command%` | Gives the game CPU priority |
-| `gamescope -f -- %command%` | Runs the game full screen in its own small compositor, isolated from the desktop |
-
-Log out and back in after installing so GameMode can apply its priority boosts.
 
 ## Laptops with two GPUs
 
@@ -2989,7 +2976,7 @@ Omarchy's own local models are the quickest way to run a model for your agents, 
 
 ## Desktop apps
 
-_Install > AI > Desktop_ carries the graphical AI apps: Amp Desktop, Antigravity Desktop, the ChatGPT desktop app, the Claude desktop app (Anthropic's Linux beta, with Chat, Cowork, and Claude Code tabs), Grok Bot for chatting with xAI's models, Herdr Desktop, Hermes Desktop, LM Studio, OpenClaw, OpenCode Desktop, the Perplexity desktop app, and T3 Code. Grok Bot is the desktop chat app. The coding agent is the `grok` command.
+_Install > AI > Desktop_ carries the graphical AI apps: Amp Desktop, Antigravity Desktop, the ChatGPT desktop app, the Claude desktop app (Anthropic's Linux beta, with Chat, Cowork, and Claude Code tabs), Grok Bot for chatting with xAI's models, Herdr Desktop, Hermes Desktop, LM Studio, Muse (Meta's personal AI agent web app), OpenClaw, OpenCode Desktop, the Perplexity desktop app, and T3 Code. Grok Bot is the desktop chat app. The coding agent is the `grok` command.
 
 Four of them install and update differently from the rest:
 
@@ -3129,7 +3116,7 @@ Almost everything about your screens is set in one place: the display panel in t
 Scale is how big everything is drawn. Omarchy lets Hyprland pick a scale for each monitor, so a lower-density display isn't forced to 2x. If the pick isn't to your taste, say on a 27" or 32" 4K, change it:
 
 - Pick a scale in the display panel (`Super + Ctrl + D`), or
-- Step through the major ones (1x, 1.25x, 1.6x, 2x, 3x, 4x) with `Super + /` to go higher and `Super + Alt + /` to go lower.
+- Step through the major ones (1x, 1.25x, 1.5x, 2x, 3x, 4x) with `Super + /` to go higher and `Super + Alt + /` to go lower.
 
 Either way, the change applies only to the monitor you're focused on, so a laptop screen and an external display can each have their own scale.
 
@@ -3676,7 +3663,7 @@ _Vantablack_
 _Ristretto_
 
 
-_Retro 82_
+_Afterglow_
 
 
 _Flexoki Light_
