@@ -2665,7 +2665,7 @@ Once you have a default agent:
 
 | Do this | To |
 | --- | --- |
-| `Super + Shift + Ctrl + A` | Launch the default agent in a dedicated terminal window |
+| `Super + Shift + Ctrl + A` | Launch the default agent in its preferred desktop or terminal mode |
 | `Super + the key above Tab` | Open the [Quake console](#quake-console), which starts your default agent the first time it opens |
 | Left-click the agents icon, or `Super + Ctrl + X` | Open the agents panel |
 | Right-click the agents icon | Launch your default agent |
@@ -2702,11 +2702,11 @@ Pick your default agent with the star beside an agent in the agents panel, which
 
 ### Launching it
 
-- `Super + Shift + Ctrl + A` launches the default agent in a dedicated terminal window (or brings up the picker if you haven't chosen yet).
+- `Super + Shift + Ctrl + A` launches the default agent in the mode last chosen for that account in the agents panel, defaulting to the desktop app where supported. It brings up the picker if you haven't chosen a default agent yet.
 - `omarchy agent prompt "Review this project"` launches it straight into a task. Freebuff and DeepSeek Harness take no starting prompt, so they open with the prompt on your clipboard to paste instead.
 - In a terminal, `a` runs the default agent inline, while `c`, `cx`, `cy`, and `ca` start OpenCode, Claude Code, Codex, and Antigravity directly.
 
-Agents launched in any of these ways run unattended in their respective don't-stop-to-ask modes, so be ready for them to actually do things! MiniMax Code has no such mode for its interactive sessions, so it asks for permissions as usual. And since agents refuse to remember trust for your home directory, launches from `$HOME` start in `~/Work` instead.
+Terminal launches use each agent's unattended mode where supported. MiniMax Code still asks for permissions in interactive sessions. Desktop apps use their own permission settings. Since agents refuse to remember trust for your home directory, launches from `$HOME` start in `~/Work` when that directory exists.
 
 Theme changes sync to the agents as well: Claude Code, Pi, OpenCode, and Hermes (once Omarchy has installed it) all follow along when you switch the Omarchy theme.
 
@@ -3592,6 +3592,16 @@ Themes have a set of background images that you can pick between using `Super + 
 
 You can find even more themes on [the extra themes page](https://omarchy.org/themes/) or even [make your own theme](#chapter-43-making-your-own-theme).
 
+### Mouse cursors
+
+Open _Appearance > Cursors_ to preview the sets in your current colors. **Kite**, the default, has a folded pointer and a spinning ring. **Arcade** pairs stepped edges and a pixel hourglass with the Arcade icons. Both follow your colors when you change themes. Pick **Adwaita** to return to the standard cursor.
+
+Cursor themes you install yourself, from a package or into `~/.local/share/icons`, show up in the same picker with their own preview. They keep their own colors.
+
+You can also run `omarchy cursors list`, `omarchy cursors current` and `omarchy cursors set Kite`. Install a set from a Git repository under _Install > Style > Cursors_ or with `omarchy cursors install <git-url>`. To remove one, use _Remove > Cursors_ or `omarchy cursors remove <name>`. Removing the active set brings back Kite.
+
+The desktop pointer changes immediately. If a window still shows the previous pointer, quit and reopen the app from the launcher. Qt, Electron, XWayland and Flatpak apps can keep the cursor they loaded at startup. A terminal you already had open can pass the previous choice on to its children.
+
 ### App icons
 
 The icons in the app launcher and dock are drawn in the colors of your theme, so they change along with it. They come from an icon set, which you pick separately from the theme under _Appearance > Icons_, from previews of each set, the same way you pick a theme:
@@ -4276,17 +4286,15 @@ An encrypted install has two passwords: one unlocks the drive at boot, the other
 
 ## Passwordless sudo
 
-Sometimes you want `sudo` to stop asking, most often when an AI agent is doing a long stretch of system work for you. _Setup > Security > Passwordless Sudo_ asks how long to allow access: **15 minutes**, **1 Hour**, **1 Day**, or **Permanently**. A red warning icon appears beside the other indicators in the top bar while access is active. Click it or run the command again to turn access off. You can also pass your own number of minutes (from 1 to 1440) with `omarchy security passwordless sudo 30`, or use `omarchy security passwordless sudo permanent`.
+Sometimes you want `sudo` to stop asking, most often when an AI agent is doing a long stretch of system work for you. _Setup > Security > Passwordless Sudo_ turns that on, and it stays on, across reboots too, until you turn it off. A red warning icon sits beside the other indicators in the top bar the whole time. Click it, or run the command again, to turn passwordless sudo off. From a terminal, it's `omarchy security passwordless sudo`.
 
-Timed access expires automatically, including immediately after resuming from a suspend that crossed the deadline. Restarting the computer ends it early. Permanent access survives reboots and stays enabled until you disable it.
-
-An Omarchy update can end timed access early. And if the command reports an authorization or cleanup error, resolve it before trying again: an error does not mean passwordless access is off.
+If the command reports an authorization or cleanup error, resolve it before trying again: an error does not mean passwordless sudo is off.
 
 Be clear-eyed about this one: while it's on, anything running as your user can do anything as root without being asked. That's the whole point, and it's also the whole risk.
 
 ## Passwordless login
 
-Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop, for the **Next boot**, the **Next 3 boots**, or **Always**. Waking from sleep stops asking for your password too. Run it again to turn it off, which removes the key from the disk.
+Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop. Waking from sleep stops asking for your password too. It stays on, with a red warning icon in the top bar, until you click that icon or run it again to turn it off, which removes the key from the disk.
 
 While it's on, the encryption no longer protects the machine against someone who takes it: the key travels with it. Turn it on only for as long as you need it. (For hands-off installs of such machines, see [unattended installs](#chapter-6-unattended-installs).)
 
