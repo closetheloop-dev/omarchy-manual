@@ -648,14 +648,14 @@ The apps button's menu, _Appearance_ in the Omarchy menu, and commands in a term
 
 | Setting | What it does | In the Omarchy menu | From a terminal |
 | --- | --- | --- | --- |
-| _Position_ | Picks the edge of the screen the dock sits on | _Appearance > Dock > Dock Position_ | `omarchy dock position left` |
+| _Position_ | Picks the edge of the screen the dock sits on | _Appearance > Dock > Position_ | `omarchy dock position left` |
 | _Layout_ | Sets [the default layout](#the-default-layout) | _Appearance > Workspace Layout_ | `omarchy hyprland workspace layout default scrolling` |
-| _Visibility_ | Keeps the dock always on, has the first app hide it, or keeps it always hidden | _Appearance > Dock > Dock Visibility_ | `omarchy dock visibility always` |
-| _Background_ | Keeps the icons _Glassy_ or _Clear_ always | _Appearance > Dock > Dock Background_ | `omarchy dock background glassy` |
+| _Visibility_ | Keeps the dock always on, has the first app hide it, or keeps it always hidden | _Appearance > Dock > Visibility_ | `omarchy dock visibility always` |
+| _Background_ | Keeps the icons _Glassy_ or _Clear_ always | _Appearance > Dock > Background_ | `omarchy dock background glassy` |
 
 Unless you set a background, the icons stand bare on an empty workspace, and on a glassy shelf that blurs whatever is behind them once the workspace has a window.
 
-To turn the dock off, use _Appearance > Dock > Dock Visibility > Disable Dock_ or `omarchy dock visibility off`.
+To turn the dock off, use _Appearance > Dock > Visibility > Disable_ or `omarchy dock visibility off`.
 
 ### Grouping windows
 
@@ -753,6 +753,8 @@ Clicking an icon on the top bar opens a panel, which is a proper popup with slid
 | `Super + Ctrl + X` | Agents |
 | `Super + Ctrl + 1-9` | Toggle the nth panel in the right section |
 
+Bluetooth, Audio, Display, and Power are also in the Omarchy menu under _Setup > Hardware_, and Wi-Fi under _Setup > Network_, each for as long as its icon is on the bar.
+
 The panels aren't read-outs. They're where you actually do the thing:
 
 - **Audio** has a master volume slider, an output-device picker, and a per-app mixer, so you can turn down that one browser tab without touching everything else.
@@ -836,7 +838,7 @@ The middle of the bar is a box: whatever is in it stays centered as one group, a
 
 A widget you want around but not always in view can go in the tray's drawer: drag it onto the tray, and the drawer opens to take it. It sits there after the app icons, shows up whenever the drawer does, and keeps its drawer open while its panel is up. Drag it back out onto the bar to put it back.
 
-If you'd rather pick from a menu, _Appearance > Menu Bar_ has the position, and _Bar Background_ picks how the bar is drawn: _Opaque Bar_, _Glassy Bar_ (see-through, with what's behind it blurred), or _Clear Bar_.
+If you'd rather pick from a menu, _Appearance > Menu Bar_ has the position, and _Background_ picks how the bar is drawn: _Opaque_, _Glassy_ (see-through, with what's behind it blurred), or _Clear_.
 
 The same things have commands, which is what you want for a [dotfiles](#chapter-44-configuration-files-dotfiles) setup:
 
@@ -858,7 +860,7 @@ omarchy plugin disable omarchy.weather
 
 ## Hiding the bar
 
-`Super + Shift + Space` toggles the bar off and back on. Panels and hotkeys keep working, you just get the pixels back. It's also in the menu under _Appearance > Menu Bar > Hide Bar_.
+`Super + Shift + Space` toggles the bar off and back on. Panels and hotkeys keep working, you just get the pixels back. It's also in the menu under _Appearance > Menu Bar > Hide_.
 
 ## The config file
 
@@ -1162,7 +1164,7 @@ All capture options are also accessible under _Trigger > Capture_ in the Omarchy
 | `Super + Backspace` | Toggle transparency on a window |
 | `Super + Ctrl + Backspace` | Toggle single-window square aspect |
 
-Add your own background images with _Install > Style > Background_ in the Omarchy menu.
+Add your own background images with _Appearance > Background > Install_ in the Omarchy menu.
 
 All style options are also accessible under _Appearance_ in the Omarchy menu (`Super + Space`).
 
@@ -1850,7 +1852,7 @@ Two things to know:
 
 Select _Install > Service > Microsoft_ to add Outlook, Word, Excel, PowerPoint, Teams, and OneDrive as web apps. Each app has its own launcher and opens directly, using the commercial Microsoft 365 URLs and your existing browser profile. They open in the same frameless windows as Omarchy's other web apps; they do not install the separate Teams for Linux client.
 
-Remove the bundle with _Remove > Services > Microsoft_, or remove individual apps with _Remove > Web App_. You can also install just the apps you want through _Install > Web App_.
+Remove the bundle with _Remove > Service > Microsoft_, or remove individual apps with _Remove > Web App_. You can also install just the apps you want through _Install > Web App_.
 
 ### Other Microsoft clouds and work profiles
 
@@ -2067,6 +2069,7 @@ Game Vibes opens full screen: `Super + F` makes it a window, and `Super + W` clo
 | Arrows and `Return` | Pick a game |
 | `Esc` from a game's title screen, or `Q` while it's paused | Come back to the list |
 | `N` in the list | Start a new game with your [agent](#chapter-32-ai-agents) |
+| `T` in the list | Switch the launcher's theme: Cracktro, Synthwave, Arcade, or Terminal |
 | `V` on a game | Open it with the agent chat beside it and keep working on it live |
 
 The games you make with an agent show up here too: choose _Make something cool > Game_ in the agents panel and describe one, or name a game already in Game Vibes to keep working on it. The agent copies it into `~/Games/vibes`, where it's yours to change, and opens it when it's done. You can make that copy yourself with `omarchy games vibes copy <game>`.
@@ -2691,10 +2694,12 @@ The usage records behind the panel are regenerated every 15 minutes by `omarchy 
 
 ### Make something cool
 
-Under _Make something cool_, the panel offers starter prompts for a new theme, plugin, app, or game that hand the task to your default agent.
+Under _Make something cool_, the panel starts your default agent on a new theme or game, in a window that shows it being made.
 
-- **Apps** are built the way Omarchy's own Hype, Monologue, and Omacut are, in C++ and Qt Quick, following the omarchy-make-app agent skill. The compiler and Qt pieces they need come installed.
+- **Themes** are made in [Theme Studio](#chapter-43-making-your-own-theme), where you watch the theme take shape and nothing changes on your desktop until you apply it.
 - **Games** are a single three.js page in `~/Games/vibes`, following the omarchy-make-game agent skill, and all open from one [Game Vibes](#game-vibes) launcher in the current theme. three.js comes with Omarchy, so they play offline.
+
+For a plugin for the bar or an app of your own, just ask your agent: it has [skills](#the-omarchy-skills) for both.
 
 ## The default agent
 
@@ -2910,7 +2915,7 @@ Open **Setup → Default → Omavoice Brain**, or run `omarchy voice brain --lis
 
 The first time you press `Super + D`, Omavoice downloads the recommended speech model for your machine in the background and tells you when it is ready. Click that notification or press `Super + D` again to start talking. If your machine can't run one, it tells you why instead.
 
-Omavoice follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Once Omavoice has been set up, it offers the recommended speech model if it is missing when you switch languages. Starting Omavoice in a language without a local speech model also shows the offer once. Choose **Install** to download it in the background or **Not now** to dismiss the offer. **Setup → Default → Omavoice → Install Omavoice** installs the model whenever you want it. In automatic mode, Omavoice can still recognize English and answer questions while the desktop language has no installed model.
+Omavoice follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Once Omavoice has been set up, it offers the recommended speech model if it is missing when you switch languages. Starting Omavoice in a language without a local speech model also shows the offer once. Choose **Install** to download it in the background or **Not now** to dismiss the offer. **Setup → Default → Omavoice → Install** installs the model whenever you want it. In automatic mode, Omavoice can still recognize English and answer questions while the desktop language has no installed model.
 
 Danish uses Supertonic 3 INT8. Its default `woman` preset is F1. Select `omarchy voice voice man` for M1.
 
@@ -3099,7 +3104,7 @@ Every command takes `--help` too, whether you ask a whole group (`omarchy captur
 
 ### Opening the menu from the terminal
 
-The Omarchy menu is scriptable as well, which is handy for your own hotkeys. `omarchy menu` opens it at the root, and you can jump straight to any point in the tree by naming it: `omarchy menu summon appearance.theme` goes right to the theme picker, `omarchy menu toggle system` opens the system menu and closes it again if it's already up, and `omarchy menu close` puts it away.
+The Omarchy menu is scriptable as well, which is handy for your own hotkeys. `omarchy menu` opens it at the root, and you can jump straight to any point in the tree by naming it: `omarchy menu summon theme` goes right to the theme picker, `omarchy menu toggle system` opens the system menu and closes it again if it's already up, and `omarchy menu close` puts it away.
 
 ### Diagnostics
 
@@ -3200,15 +3205,15 @@ Omarchy is at its best on a 2x-capable retina-class display. This is what you ne
 
 # Chapter 35: Keyboard, Mouse, Trackpad
 
-Keyboard layouts and input languages are picked from the Omarchy menu (`Super + Space`), under _Setup > Keyboard_. Everything finer, like key repeat speed, pointer sensitivity, natural scrolling, and trackpad gestures, is set under _Setup > Input_, which opens your input settings in your editor. Anything you set there replaces Omarchy's defaults.
+Keyboard layouts and input languages are picked from the Omarchy menu (`Super + Space`), under _Setup > Keyboard_. Everything finer, like key repeat speed, pointer sensitivity, natural scrolling, and trackpad gestures, is set under _Setup > Hardware > Input_, which opens your input settings in your editor. Anything you set there replaces Omarchy's defaults.
 
 ## Keyboard layouts
 
-Pick the layouts you type with, such as English and French, under _Setup > Keyboard > Keyboard Inputs_. The choices are the same ones the installer offered. With more than one, press `Super + I` to cycle through them and `Super + Shift + I` to go back, or use the keyboard indicator that appears on the right of the top bar.
+Pick the layouts you type with, such as English and French, under _Setup > Keyboard > Layouts_. The choices are the same ones the installer offered. With more than one, press `Super + I` to cycle through them and `Super + Shift + I` to go back, or use the keyboard indicator that appears on the right of the top bar.
 
 ## Tuning keyboard, mouse, and trackpad
 
-Hyprland lets you configure all your inputs in great detail. You can change the keyboard repeat to be supersonically fast or make the trackpad use natural scrolling. Here's an example of what to put under _Setup > Input_:
+Hyprland lets you configure all your inputs in great detail. You can change the keyboard repeat to be supersonically fast or make the trackpad use natural scrolling. Here's an example of what to put under _Setup > Hardware > Input_:
 
 ```lua
 hl.config({
@@ -3285,7 +3290,7 @@ Swipe on the trackpad to move around the desktop:
 | Four fingers left / right | Move the active window to the previous / next workspace |
 | Four fingers down | Toggle fullscreen |
 
-To change one, unset it under _Setup > Input_ before adding your own [touchpad gesture](https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/), since Hyprland won't take two gestures on the same fingers and direction:
+To change one, unset it under _Setup > Hardware > Input_ before adding your own [touchpad gesture](https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/), since Hyprland won't take two gestures on the same fingers and direction:
 
 ```lua
 hl.gesture({ fingers = 3, direction = "up", action = "unset" })
@@ -3313,7 +3318,7 @@ At install, select Japanese, Korean, Chinese (Simplified, Pinyin), Taiwan (Zhuyi
 | Taiwan (Zhuyin) | Chewing, in its standard Zhuyin arrangement |
 | Hong Kong (Cangjie) | Cangjie, with Hong Kong character forms |
 
-After install, add or remove input methods under _Setup > Keyboard > Input Methods_. Like _Keyboard Inputs_, the picker opens inside the Omarchy menu with your current selections checked. Click or press `Enter` to toggle a choice, and each change applies immediately. Deselecting an input method removes it from the cycle without uninstalling it, and the keyboard layout remains available.
+After install, add or remove input methods under _Setup > Keyboard > Input Methods_. Like _Layouts_, the picker opens inside the Omarchy menu with your current selections checked. Click or press `Enter` to toggle a choice, and each change applies immediately. Deselecting an input method removes it from the cycle without uninstalling it, and the keyboard layout remains available.
 
 Selecting an input language does not change the desktop language. The other way round, choosing Japanese, Korean, or Chinese under _Setup > Region > Language_ adds its input method when you have none yet.
 
@@ -3431,7 +3436,7 @@ This pins the band rather than a specific access point, so you keep roaming betw
 
 ## How fast is it?
 
-_Trigger > Speed Test > Network Speed Test_ measures your actual up and down speed with a pair of dials. From the terminal it's `omarchy network speedtest down` or `up`. It measures against Omarchy's own service and counts only its own test transfers, so other downloads running at the same time can slow the result down but aren't added to it. (There's a disk speed test sitting next to it in that menu, if you're benchmarking the other bottleneck.)
+_Trigger > Speed Test > Network_ measures your actual up and down speed with a pair of dials. From the terminal it's `omarchy network speedtest down` or `up`. It measures against Omarchy's own service and counts only its own test transfers, so other downloads running at the same time can slow the result down but aren't added to it. (There's a disk speed test sitting next to it in that menu, if you're benchmarking the other bottleneck.)
 
 ## Renaming your computer
 
@@ -3443,7 +3448,7 @@ A name can use letters, numbers, and hyphens, up to 63 characters, and can't sta
 
 The firewall is on by default and blocks all incoming traffic, with one exception: port 53317, so LocalSend file sharing (see [GUIs](#chapter-20-desktop-apps)) works out of the box.
 
-SSH, for logging in to this machine remotely, is off until you turn it on with _Setup > Security > SSH > Allow SSH Logins_, which starts the service, opens port 22 rate-limited against brute force, and authorizes a key. Docker is locked down too, so containers can't accidentally expose themselves to the world. See [security](#the-firewall-1) for the whole story.
+SSH, for logging in to this machine remotely, is off until you turn it on with _Setup > Security > SSH > Allow Logins_, which starts the service, opens port 22 rate-limited against brute force, and authorizes a key. Docker is locked down too, so containers can't accidentally expose themselves to the world. See [security](#the-firewall-1) for the whole story.
 
 ## Tailscale
 
@@ -3584,7 +3589,7 @@ Remove it with _Remove > Security > Security Key_.
 
 # Chapter 39: Themes
 
-A theme sets the colors and background of the whole system at once. Omarchy comes with twenty-three beautiful themes. You can select between them via _Appearance > Theme_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
+A theme sets the colors and background of the whole system at once. Omarchy comes with twenty-three beautiful themes. You can select between them via _Appearance > Theme > Choose_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
 
 Each theme styles the desktop, terminal, Neovim, Activity Monitor (btop), your browser (Chrome, Chromium, Edge or Brave), and the entire Omarchy shell: top bar, menu, notifications, volume and brightness popups, and the lock screen. For Obsidian, you must manually select the Omarchy theme via _Appearance > Themes_ inside the app.
 
@@ -3594,17 +3599,17 @@ You can find even more themes on [the extra themes page](https://omarchy.org/the
 
 ### Mouse cursors
 
-Open _Appearance > Cursors_ to preview the sets in your current colors. **Kite**, the default, has a folded pointer and a spinning ring. **Arcade** pairs stepped edges and a pixel hourglass with the Arcade icons. Both follow your colors when you change themes. Pick **Adwaita** to return to the standard cursor.
+Open _Appearance > Cursors > Choose_ to preview the sets in your current colors. **Kite**, the default, has a folded pointer and a spinning ring. **Arcade** pairs stepped edges and a pixel hourglass with the Arcade icons. Both follow your colors when you change themes. Pick **Adwaita** to return to the standard cursor.
 
 Cursor themes you install yourself, from a package or into `~/.local/share/icons`, show up in the same picker with their own preview. They keep their own colors.
 
-You can also run `omarchy cursors list`, `omarchy cursors current` and `omarchy cursors set Kite`. Install a set from a Git repository under _Install > Style > Cursors_ or with `omarchy cursors install <git-url>`. To remove one, use _Remove > Cursors_ or `omarchy cursors remove <name>`. Removing the active set brings back Kite.
+You can also run `omarchy cursors list`, `omarchy cursors current` and `omarchy cursors set Kite`. Install a set from a Git repository under _Appearance > Cursors > Install_ or with `omarchy cursors install <git-url>`. To remove one, use _Appearance > Cursors > Remove_ or `omarchy cursors remove <name>`. Removing the active set brings back Kite.
 
 The desktop pointer changes immediately. If a window still shows the previous pointer, quit and reopen the app from the launcher. Qt, Electron, XWayland and Flatpak apps can keep the cursor they loaded at startup. A terminal you already had open can pass the previous choice on to its children.
 
 ### App icons
 
-The icons in the app launcher and dock are drawn in the colors of your theme, so they change along with it. They come from an icon set, which you pick separately from the theme under _Appearance > Icons_, from previews of each set, the same way you pick a theme:
+The icons in the app launcher and dock are drawn in the colors of your theme, so they change along with it. They come from an icon set, which you pick separately from the theme under _Appearance > Icons > Choose_, from previews of each set, the same way you pick a theme:
 
 - _Papercraft_ is the default: everything that comes installed, drawn in one style. Apps known by their logo, like Chrome, HEY, or YouTube, keep its shape and take on the theme's colors.
 - _Arcade_ draws the same apps as 8-bit pixel art, like an old game console would.
@@ -3612,7 +3617,7 @@ The icons in the app launcher and dock are drawn in the colors of your theme, so
 
 #### Installing and making icon sets
 
-You can install an icon set someone else has made with _Install > Style > Icons_ (or `omarchy icons install <git url>`), and remove it again under _Remove > Icons_. _Update > Extra Icons_ fetches the latest version of the sets you have installed.
+You can install an icon set someone else has made with _Appearance > Icons > Install_ (or `omarchy icons install <git url>`), and remove it again under _Appearance > Icons > Remove_. _Appearance > Icons > Update_ fetches the latest version of the sets you have installed.
 
 To make your own, put your icons in `~/.config/omarchy/icons/<name>/`, one file per app, named after the `Icon=` line of the app's `.desktop` file (its launcher entry):
 
@@ -3707,7 +3712,7 @@ Every theme ships with its own set of backgrounds. Press `Super + Ctrl + W` to p
 
 Extra backgrounds are kept per theme, so one you add shows up only with the theme you added it to. To add one:
 
-1. Go to _Install > Style > Background_ in the Omarchy menu (`Super + Space`). That brings up the folder where the backgrounds for your current theme are stored.
+1. Go to _Appearance > Background > Install_ in the Omarchy menu (`Super + Space`). That brings up the folder where the backgrounds for your current theme are stored.
 2. Hit `Super + Shift + F` to start another file manager, find your background, and copy it over.
 3. Press `Super + Ctrl + W`, and it's included in the choices.
 
@@ -3743,7 +3748,7 @@ Omarchy uses one monospace font for everything: the terminal, the top bar, and a
 
 Change it under _Appearance > Font_ in the Omarchy menu (`Super + Space`).
 
-Install other popular programming fonts via _Install > Style > Font_: Cascadia Mono, Meslo LG Mono, Fira Code, Victor Code, Bitstream Vera Mono, Iosevka, and Maple Mono CN are all one click away. They come in their Nerd Font versions, which add the icon glyphs the top bar and terminal rely on. Installing one also switches the whole system to it, and you can switch back any time under _Appearance > Font_.
+Install other popular programming fonts via _Appearance > Font > Install_: Cascadia Mono, Meslo LG Mono, Fira Code, Victor Code, Bitstream Vera Mono, Iosevka, and Maple Mono CN are all one click away. They come in their Nerd Font versions, which add the icon glyphs the top bar and terminal rely on. Installing one also switches the whole system to it, and you can switch back any time under _Appearance > Font_.
 
 ## Chinese, Japanese, and Korean
 
@@ -3814,8 +3819,9 @@ It takes the text as arguments, or reads it from a pipe when given none. The fon
 
 A theme is a folder in `~/.config/omarchy/themes`. Its heart is one file of colors, `colors.toml`, which Omarchy turns into matching configs for every app it themes. As long as your theme is inside that folder, it's included in the theme selection menu.
 
-There are two ways to make one:
+There are three ways to make one:
 
+- **With an agent.** Choose _Make something cool > Theme_ in the agents panel, open Theme Studio from the app launcher, or run `omarchy studio theme`, and describe a look, a mood, or a place. Theme Studio draws the theme as a desktop while your agent works on it. Click the desktop to see the wallpaper without windows, change any color or wallpaper yourself, and press _Apply theme_ when you like it.
 - **By hand.** Copy one of the existing themes as a base (look in `/usr/share/omarchy/themes`), then tweak to your delight.
 - **With Aether.** The included Aether application lets you create a new theme using a lovely GUI to play with colors and search for backgrounds. Start it from the apps grid on `Super + Alt + Space`.
 
@@ -3847,7 +3853,7 @@ There's a fully commented `alacritty.toml.tpl.sample` in that folder to copy fro
 
 ### Distributing your theme
 
-To share your theme, put it on a public git server, like GitHub. Then people can install it using _Install > Style > Theme_ in the Omarchy menu (`Super + Space`) with that URL.
+To share your theme, put it on a public git server, like GitHub. Then people can install it using _Appearance > Theme > Install_ in the Omarchy menu (`Super + Space`) with that URL.
 
 Name the repo `omarchy-[themename]-theme`, and the theme shows correctly as just `[themename]` in the theme selection menu after installation. That `[themename]` becomes the theme's directory name, so there are rules for it:
 
@@ -3886,7 +3892,7 @@ Nearly everything about Omarchy is set in plain text files, and changing your se
 - `~/.config` holds your files, for your changes. Updates leave them alone, except on the rare occasion an update has to restore a config to its original, and then your version is kept next to it as a `.bak.<timestamp>` file.
 - `/usr/share/omarchy` holds Omarchy's own defaults. Don't edit these: they belong to the Omarchy package, so your changes are simply overwritten on the next update. To change a default, override its value in `~/.config` instead.
 
-The easiest way in is the Omarchy menu (`Super + Space`): _Setup > Keyboard > Keybindings_, _Setup > Input_, and _Setup > Config > [file]_ open the key configs in your editor (Plain on new installs, Neovim on machines installed before 4.6; change it under _Setup > Defaults > Editor_). When you edit a file this way, anything that needs restarting is restarted for you when you close the editor.
+The easiest way in is the Omarchy menu (`Super + Space`): _Setup > Keyboard > Keybindings_, _Setup > Hardware > Input_, and _Setup > Config > [file]_ open the key configs in your editor (Plain on new installs, Neovim on machines installed before 4.6; change it under _Setup > Defaults > Editor_). When you edit a file this way, anything that needs restarting is restarted for you when you close the editor.
 
 ### The key files
 
@@ -3995,9 +4001,9 @@ By default, tray icons, like Dropbox, 1Password, or Steam, are hidden behind the
 
 ### Rounded window corners
 
-Omarchy's default design is one of square corners, but if you like to soften that up a bit, pick _Appearance > Windows > Window Corners > Rounded Corners_ in the Omarchy menu, or run `omarchy hyprland corners rounded`. _Theme Corners_ goes back to whatever the theme uses.
+Omarchy's default design is one of square corners, but if you like to soften that up a bit, pick _Appearance > Windows > Corners > Rounded_ in the Omarchy menu, or run `omarchy hyprland corners rounded`. _Theme_ goes back to whatever the theme uses.
 
-To pick your own radius, stay on _Theme Corners_ (`omarchy hyprland corners theme`), since Rounded and Sharp load after your config and override it. Then uncomment rounding in `~/.config/hypr/looknfeel.lua`:
+To pick your own radius, stay on _Theme_ (`omarchy hyprland corners theme`), since Rounded and Sharp load after your config and override it. Then uncomment rounding in `~/.config/hypr/looknfeel.lua`:
 
 ```lua
 hl.config({
@@ -4010,7 +4016,7 @@ hl.config({
 
 ### Remove window gaps
 
-On laptop displays, some people prefer not to waste any pixels on window gaps (or even a top bar, which you can toggle off with `Super + Shift + Space`). Turn all gaps and borders off with _Appearance > Windows > Window Gaps Off_ in the Omarchy menu, or `Super + Shift + Backspace`. They stay off until you turn them back on.
+On laptop displays, some people prefer not to waste any pixels on window gaps (or even a top bar, which you can toggle off with `Super + Shift + Space`). Turn all gaps and borders off with _Appearance > Windows > Gaps Off_ in the Omarchy menu, or `Super + Shift + Backspace`. They stay off until you turn them back on.
 
 ### Making things easier to see
 
@@ -4020,7 +4026,7 @@ Omarchy has a handful of settings for when the screen is hard to read or too bus
 - **Bigger text everywhere.** The display panel in the top bar has a text size setting that scales text in Omarchy's own menus and panels, in apps, and in terminals, without making everything else bigger. `omarchy display text size 16` does it from a terminal, and `omarchy display text size reset` goes back.
 - **Bigger everything.** `Super + /` steps the display scaling up and `Super + Alt + /` steps it down. See [monitors](#chapter-34-monitors).
 - **No motion.** _Appearance > Animations Off_ in the Omarchy menu turns off animations, blur, and shadows.
-- **Solid windows.** _Appearance > Windows > Window Opacity > Opaque Windows_ stops anything showing through behind what you're reading.
+- **Solid windows.** _Appearance > Windows > Opacity > Opaque_ stops anything showing through behind what you're reading.
 - **Dictation instead of typing.** Hold `Right Alt` and talk. See [dictation](#chapter-15-text-extraction--dictation).
 
 Omarchy doesn't come with a screen reader, an on-screen keyboard, or sticky keys.
@@ -4057,7 +4063,7 @@ The bar itself is a plugin with no off state. There's always exactly one bar, so
 
 ## Adding a plugin someone else made
 
-Start at [plugins.omarchy.org](https://plugins.omarchy.org), the marketplace for Omarchy shell plugins. A third-party plugin is just a git repo with a `manifest.json` at its root, so you add one with its URL, from _Setup > Plugins > Add Plugin_ or the terminal:
+Start at [plugins.omarchy.org](https://plugins.omarchy.org), the marketplace for Omarchy shell plugins. A third-party plugin is just a git repo with a `manifest.json` at its root, so you add one with its URL, from _Setup > Plugins > Add_ or the terminal:
 
 ```
 omarchy plugin add https://github.com/acme/omarchy-weather.git --enable
@@ -4094,7 +4100,7 @@ This is my favorite part. If you want to change how a built-in widget behaves, d
 omarchy plugin clone omarchy.clock
 ```
 
-That copies the whole plugin into `~/.config/omarchy/plugins/dhh.clock` (your username, not mine), renames it to "My Clock", enables it, and switches the shell over from the built-in to your copy, keeping an existing bar widget's position and settings. Add `--edit` to open the new directory in your `$EDITOR` right away, which is what the menu's _Setup > Plugins > Clone Plugin_ does for you.
+That copies the whole plugin into `~/.config/omarchy/plugins/dhh.clock` (your username, not mine), renames it to "My Clock", enables it, and switches the shell over from the built-in to your copy, keeping an existing bar widget's position and settings. Add `--edit` to open the new directory in your `$EDITOR` right away, which is what the menu's _Setup > Plugins > Clone_ does for you.
 
 The username prefix keeps your clone's id yours, so sharing it doesn't collide with anyone else's. Anything that referred to `omarchy.clock` is routed to your clone, so nothing else needs updating. And if you make a mess of it, `omarchy plugin remove dhh.clock` puts the built-in back.
 
@@ -4292,6 +4298,12 @@ If the command reports an authorization or cleanup error, resolve it before tryi
 
 Be clear-eyed about this one: while it's on, anything running as your user can do anything as root without being asked. That's the whole point, and it's also the whole risk.
 
+## Disk lock
+
+On a computer with a TPM 2.0 security chip, _Setup > Security > Disk Lock_ ties your encrypted disk to this computer. You still type the same disk password at startup, but it only works together with the chip, so someone who takes the disk out, or copies it, can't open it with the password alone. A new install normally turns this on by itself when the computer supports it, but leaves it off on an encrypted disk you prepared yourself.
+
+Turning it on gives you a recovery key, unless the disk already has one. Save it in your password manager: it opens the disk if the chip is ever reset or replaced. Pick Disk Lock again to turn it off, which you should do before moving the disk to another computer or replacing the motherboard. In a terminal, `omarchy security tpm` does the same.
+
 ## Passwordless login
 
 Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop. Waking from sleep stops asking for your password too. It stays on, with a red warning icon in the top bar, until you click that icon or run it again to turn it off, which removes the key from the disk.
@@ -4308,11 +4320,11 @@ A computer without a TPM, such as an Apple Silicon Mac, gets no key from Omarchy
 
 To use the key between your computers, sign in with `gh auth login` to show Publish and Revoke in the SSH menu.
 
-1. Pick _Setup > Security > SSH > Publish SSH Key to GitHub_ on each computer, or run `omarchy security ssh publish`. It creates the key if there isn't one yet, copies it, and opens GitHub's page for adding it. Title it with the computer's name, so you can tell them apart. That's also what lets you `git push` over SSH.
-2. On a computer you want to log in to, pick _Setup > Security > SSH > Allow SSH Logins_ and choose to grab your keys from GitHub.
-3. When you add or retire a computer, pick _Setup > Security > SSH > Sync SSH Keys from GitHub_ (or run `omarchy security ssh sync`) on the ones you log in to. It adds the keys published since and removes the ones you've deleted from GitHub. Keys you added by hand are left alone. Each account is pinned to its GitHub account ID, so if someone else ever takes over your username, sync refuses rather than let their keys in. After renaming your own account, sync the new name.
+1. Pick _Setup > Security > SSH > Publish Key to GitHub_ on each computer, or run `omarchy security ssh publish`. It creates the key if there isn't one yet, copies it, and opens GitHub's page for adding it. Title it with the computer's name, so you can tell them apart. That's also what lets you `git push` over SSH.
+2. On a computer you want to log in to, pick _Setup > Security > SSH > Allow Logins_ and choose to grab your keys from GitHub.
+3. When you add or retire a computer, pick _Setup > Security > SSH > Sync Keys from GitHub_ (or run `omarchy security ssh sync`) on the ones you log in to. It adds the keys published since and removes the ones you've deleted from GitHub. Keys you added by hand are left alone. Each account is pinned to its GitHub account ID, so if someone else ever takes over your username, sync refuses rather than let their keys in. After renaming your own account, sync the new name.
 
-To retire a computer, or cut off one you've lost, pick _Setup > Security > SSH > Revoke SSH Key on GitHub_ (or run `omarchy security ssh revoke`). It opens GitHub's page of your keys and shows this computer's fingerprint, so you can delete the right one, then sync as in step 3. If you delete the last key on your GitHub account, sync refuses rather than lock you out, so remove its `github:` line from `~/.ssh/authorized_keys` by hand.
+To retire a computer, or cut off one you've lost, pick _Setup > Security > SSH > Revoke Key on GitHub_ (or run `omarchy security ssh revoke`). It opens GitHub's page of your keys and shows this computer's fingerprint, so you can delete the right one, then sync as in step 3. If you delete the last key on your GitHub account, sync refuses rather than lock you out, so remove its `github:` line from `~/.ssh/authorized_keys` by hand.
 
 If every key on a synced account already has local SSH restrictions, sync records its GitHub account ID in a `# omarchy-ssh-sync` comment in `~/.ssh/authorized_keys`. Remove that comment to stop syncing while keeping your restricted keys.
 
@@ -4322,7 +4334,7 @@ GitHub removes keys that haven't been used with it for a year. A computer that o
 
 On a computer with a TPM, Omarchy runs an SSH agent out of the box: the TPM agent, which holds this computer's key. Other keys you add with `ssh-add` go on to OpenSSH's own agent behind it, so one agent serves both, and you type a key's passphrase once per login.
 
-If you set up the older gcr agent before, Omarchy left it alone. Pick _Setup > Security > SSH > Switch SSH to TPM_ to move over, then log out and back in. It creates this computer's key, and if `~/.ssh/config` sends ssh to gcr, it points that line at the TPM agent and keeps the old file as `~/.ssh/config.bak`. Run `ssh-add path/to/private-key` after each login to unlock a key that gcr used to unlock from your keyring.
+If you set up the older gcr agent before, Omarchy left it alone. Pick _Setup > Security > SSH > Switch to TPM_ to move over, then log out and back in. It creates this computer's key, and if `~/.ssh/config` sends ssh to gcr, it points that line at the TPM agent and keeps the old file as `~/.ssh/config.bak`. Run `ssh-add path/to/private-key` after each login to unlock a key that gcr used to unlock from your keyring.
 
 If you use 1Password for SSH, its `IdentityAgent` line in `~/.ssh/config` sends ssh past this computer's key, and `omarchy security ssh key` says so. Remove that line to use the TPM key, or keep both: `~/.config/systemd/user/ssh-tpm-agent.service.d/10-omarchy.conf` shows how to let the TPM agent reach 1Password's keys too.
 
@@ -4339,7 +4351,7 @@ The firewall is on by default and blocks all incoming traffic, with a few except
 
 Two more things are locked down that you might expect to be open:
 
-- **SSH is off** until you turn it on via _Setup > Security > SSH > Allow SSH Logins_, which authorizes your SSH key, turns off password logins, and only then opens port 22 (rate limited against brute force). _Stop SSH Logins_ in the same menu turns it off again.
+- **SSH is off** until you turn it on via _Setup > Security > SSH > Allow Logins_, which authorizes your SSH key, turns off password logins, and only then opens port 22 (rate limited against brute force). _Stop Logins_ in the same menu turns it off again.
 - **Docker can't open ports to the world by accident.** Omarchy uses the [ufw-docker](https://github.com/chaifeng/ufw-docker) setup to keep your containers from being exposed.
 
 ## Where your software comes from
@@ -4686,7 +4698,7 @@ See [dual boot with Windows](#chapter-4-dual-boot-with-windows). To run Windows 
 
 ### How do I switch between keyboard layouts?
 
-Pick the layouts you want under _Setup > Keyboard > Keyboard Inputs_ in the Omarchy menu, then press `Super + I` to cycle through them, and `Super + Shift + I` to go back. The top bar shows your current layout once you have more than one, and you can click it to switch too. See [Keyboard, Mouse, Trackpad](#chapter-35-keyboard-mouse-trackpad).
+Pick the layouts you want under _Setup > Keyboard > Layouts_ in the Omarchy menu, then press `Super + I` to cycle through them, and `Super + Shift + I` to go back. The top bar shows your current layout once you have more than one, and you can click it to switch too. See [Keyboard, Mouse, Trackpad](#chapter-35-keyboard-mouse-trackpad).
 
 ### How do I change the clock format to 12-hour?
 
@@ -4706,11 +4718,11 @@ Run _Setup > Region > Timezone_ in the Omarchy menu and pick from the list. If t
 
 ### How do I change my DNS, share my Wi-Fi, or check my connection speed?
 
-DNS is under _Setup > Network > DNS_, _Setup > Network > QR Code_ shows a code a phone can scan to join your Wi-Fi, and _Trigger > Speed Test > Network Speed Test_ measures your connection. See [networking](#chapter-36-networking).
+DNS is under _Setup > Network > DNS_, _Setup > Network > QR Code_ shows a code a phone can scan to join your Wi-Fi, and _Trigger > Speed Test > Network_ measures your connection. See [networking](#chapter-36-networking).
 
 ### How do I check how fast my disk is?
 
-_Trigger > Speed Test > Disk Speed Test_ measures live read and write speed on your drive, or `omarchy disk speedtest` from the terminal.
+_Trigger > Speed Test > Disk_ measures live read and write speed on your drive, or `omarchy disk speedtest` from the terminal.
 
 ## Printers and displays
 
