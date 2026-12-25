@@ -799,7 +799,7 @@ If sound keeps coming out of the laptop after headphones connect, pick them as t
 
 The Audio panel has three parts:
 
-- _OUTPUT_ has the volume, and every place sound can go: laptop speakers, headphones, a monitor over HDMI, a Bluetooth speaker. Click one to send everything there, including what's already playing.
+- _OUTPUT_ has the volume, and every place sound can go: laptop speakers, headphones, a monitor over HDMI, a Bluetooth speaker. Click one to send everything there, including what's already playing. AirPods with noise cancelling also show their battery and three listening modes here: _Noiseless_ blocks out the world, _Adaptive_ adjusts to it, and _Transparent_ lets it in.
 - _INPUT_ does the same for microphones.
 - _SOURCES_ lists each app that's making sound right now with a volume of its own, so you can turn down one browser tab or a game without touching the rest. It only shows up while something is playing.
 
@@ -1761,7 +1761,7 @@ It won't be in the Omarchy menu or the apps grid, and it updates itself or not a
 
 The quickest way to remove an app is from the apps grid (`Super + Alt + Space`): right-click the app, or select it and press `Delete`. That works whether it came from a package, a Flatpak, or is one of your [web apps](#chapter-19-web-apps).
 
-Most of what you install through the _Install_ menu has a matching entry under _Remove_, and _Remove > Package_ handles anything else.
+Most of what you install through the _Install_ menu has a matching entry under _Remove_, and _Remove > Package_ handles anything else. Uninstalling an app asks for your password and tells you when it's gone.
 
 # Chapter 18: Browsers
 
@@ -1840,10 +1840,7 @@ Two things to know:
 | [ChatGPT](https://chatgpt.com) | `Super + Shift + A` | The most popular AI chat bot in the world |
 | [Grok](https://grok.com) | `Super + Shift + Alt + A` | xAI's chat bot |
 | [WhatsApp](https://www.whatsapp.com/) | `Super + Shift + Alt + G` | One of the most popular messaging services in the world. It opens with Omarchy's WhatsApp Slim extension, which makes it follow your theme and collapses the chat list when the window is narrow |
-| Google Messages | `Super + Shift + Ctrl + G` | |
-| Google Photos | `Super + Shift + P` | |
 | Google Maps | `Super + Shift + S` | |
-| Google Contacts | Omarchy menu | |
 | X | `Super + Shift + X` (`Super + Shift + Alt + X` for a new post) | Where news breaks |
 | [YouTube](https://youtube.com/) | `Super + Shift + Y` | The most popular video platform in the world |
 | [Netflix](https://www.netflix.com/) | Omarchy menu | Included on new installs |
@@ -1851,6 +1848,14 @@ Two things to know:
 | [Discord](https://discord.com/) | Omarchy menu | Where most gaming and open source communities hang out, including [Omarchy's own](https://discord.gg/tXFUdasqhY) |
 
 [Spotify](#spotify) is a web app too, on `Super + Shift + M`. The China edition swaps the services that don't work in mainland China for local ones; see [launching apps](#launching-apps).
+
+## Google apps
+
+New installs come with a _Google Services_ launcher in the Omarchy menu. Open it and it's replaced by the web apps below.
+
+Select _Install > Service > Google_ to add Gmail, Calendar, Contacts, Docs, Drive, Meet, Messages, Photos, Sheets, and Slides as web apps. Remove the bundle with _Remove > Service > Google_, or remove individual apps with _Remove > Web App_. _Remove > Preinstalls_ leaves the bundle in place.
+
+Two of them have hotkeys, which open the site whether or not you've installed the bundle: `Super + Shift + Ctrl + G` for Messages and `Super + Shift + P` for Photos.
 
 ## Microsoft apps
 
@@ -2076,7 +2081,7 @@ Game Vibes opens full screen: `Super + F` makes it a window, and `Super + W` clo
 | `T` in the list | Switch the launcher's theme: Cracktro, Synthwave, Arcade, or Terminal |
 | `V` on a game | Open it with the agent chat beside it and keep working on it live |
 
-The games you make with an agent show up here too: choose _Make something cool > Game_ in the agents panel and describe one, or name a game already in Game Vibes to keep working on it. The agent copies it into `~/Games/vibes`, where it's yours to change, and opens it when it's done. You can make that copy yourself with `omarchy games vibes copy <game>`.
+The games you make with an agent show up here too: choose _Vibe Studios > Game_ in the agents panel and describe one, or name a game already in Game Vibes to keep working on it. The agent copies it into `~/Games/vibes`, where it's yours to change, and opens it when it's done. You can make that copy yourself with `omarchy games vibes copy <game>`.
 
 A game someone else shares installs like a theme: choose _Install > Gaming > Game Vibes_ and paste its git address, or run `omarchy games vibes install <git-repo-url>`. _Remove > Gaming_ takes one out again, and _Update > Game Vibes Games_ fetches new versions. Games use the copy of three.js that comes with Omarchy, so they play without a connection.
 
@@ -2696,9 +2701,9 @@ Every agent is counted once, under whoever bills it, however many of the agent p
 
 The usage records behind the panel are regenerated every 15 minutes by `omarchy agent usage update`, and the panel can even merge usage from your other machines via a synced folder. See the README under `$OMARCHY_PATH/shell/plugins/agents/` for the full settings.
 
-### Make something cool
+### Vibe Studios
 
-Under _Make something cool_, the panel starts your default agent on a new theme or game, in a window that shows it being made.
+Under _Vibe Studios_, the panel starts your default agent on a new theme or game, in a window that shows it being made.
 
 - **Themes** are made in [Theme Studio](#chapter-43-making-your-own-theme), where you watch the theme take shape and nothing changes on your desktop until you apply it.
 - **Games** are a single three.js page in `~/Games/vibes`, following the omarchy-make-game agent skill, and all open from one [Game Vibes](#game-vibes) launcher in the current theme. three.js comes with Omarchy, so they play offline.
@@ -2707,7 +2712,7 @@ For a plugin for the bar or an app of your own, just ask your agent: it has [ski
 
 ## The default agent
 
-Pick your default agent with the star beside an agent in the agents panel, which is filled on the default, or with `omarchy default agent <name>`, which also takes any agent that has no line in the panel. If the agent isn't installed yet, picking it installs it first, and it also gets a launcher of its own in the app launcher, next to Agent.
+Pick your default agent with the star beside an agent in the agents panel, which is filled on the default, or with `omarchy default agent <name>`, which also takes any agent that has no line in the panel. If the agent isn't installed yet, picking it installs it first, and it also gets a launcher of its own in the app launcher, next to Agent, unless its desktop app is installed, which is its launcher then.
 
 ### Launching it
 
@@ -2821,7 +2826,7 @@ If you pay for more than one Claude, Codex, Grok, or Gemini plan (a personal Max
 
 ### Adding an account
 
-Add a subscription with the + in the agents panel, which walks you through it right there, or with `omarchy agent account add claude Work` (or `codex`, `grok`, or `gemini`). It installs the CLI if it's missing.
+Add a subscription with the + in the agents panel, which walks you through it right there, or with `omarchy agent account add claude Work` (or `codex`, `grok`, or `gemini`). It installs the CLI if it's missing, along with the Claude, ChatGPT, or Antigravity desktop app on a first sign-in, and keeps that app in [the dock](#the-dock). Take it out by right-clicking it, and adding another account won't put it back.
 
 - The first account for a provider signs in through your normal browser, right where the CLI always looks.
 - Every one after that signs in through a private window, so the account your browser is already signed in to doesn't get picked up by mistake. Sign in there as the account you're adding, and close any private window you already had open first.
@@ -2839,7 +2844,8 @@ Switch with `omarchy agent account use work` (and back with `omarchy agent accou
 - **Running Codex and Grok sessions** stay on the account they started with.
 - **Running Gemini sessions keep the account they started on**, since `agy` reads its sign-in only when it starts: restart them (`agy --continue` picks the conversation back up) to move them to the new account. Gemini's limits come from `agy` itself, so the panel doesn't show a Gemini account's plan.
 - **Conversation history, settings, skills, and plugins are shared** across accounts, so `claude --continue` in the same folder picks up where you left off on the new account.
-- **Claude Desktop** keeps a sign-in of its own, and Codex or Grok tools configured with an absolute path to a CLI binary do not follow the switch.
+- **The Claude and ChatGPT desktop apps** keep a sign-in per account, so you can have a window open for each: `omarchy agent desktop claude --account work` opens the work one without switching the active account.
+- Codex or Grok tools configured with an absolute path to a CLI binary do not follow the switch.
 - An explicit `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, or `GROK_HOME` takes precedence over the selected account.
 
 ### Limits and notifications
@@ -2950,7 +2956,7 @@ A coding model you add gets its own line in the agents panel, beside your subscr
 
 Its line shows the download, load or stop as it goes, and says so when there isn't enough free memory to start it, or links to its logs when it stopped with an error. Several can run at once when they fit in memory together. A coding model set up from a terminal waits under + until you add it.
 
-Every coding model you set up also gets its own entry in the app launcher, under the model's name and with its maker's logo, the way signing in to Claude, Codex or Grok adds one. It opens your agent on that model, and starts the model first if it isn't running: the terminal shows it loading and hands over to the agent once it's up. Removing a model removes its entry.
+Every coding model you set up also gets its own entry in the app launcher, under the model's name and with its maker's logo, next to Agent. It opens your agent on that model, and starts the model first if it isn't running: the terminal shows it loading and hands over to the agent once it's up. Removing a model removes its entry.
 
 ### Models on your other machines
 
@@ -3825,7 +3831,7 @@ A theme is a folder in `~/.config/omarchy/themes`. Its heart is one file of colo
 
 There are three ways to make one:
 
-- **With an agent.** Choose _Make something cool > Theme_ in the agents panel, open Theme Studio from the app launcher, or run `omarchy studio theme`, and describe a look, a mood, or a place. Theme Studio draws the theme as a desktop while your agent works on it. Click the desktop to see the wallpaper without windows, change any color or wallpaper yourself, and press _Apply theme_ when you like it.
+- **With an agent.** Choose _Vibe Studios > Theme_ in the agents panel, open Theme Studio from the app launcher, or run `omarchy studio theme`, and describe a look, a mood, or a place. Theme Studio draws the theme as a desktop while your agent works on it. Click the desktop to see the wallpaper without windows, change any color or wallpaper yourself, and press _Apply theme_ when you like it.
 - **By hand.** Copy one of the existing themes as a base (look in `/usr/share/omarchy/themes`), then tweak to your delight.
 - **With Aether.** The included Aether application lets you create a new theme using a lovely GUI to play with colors and search for backgrounds. Start it from the apps grid on `Super + Alt + Space`.
 
