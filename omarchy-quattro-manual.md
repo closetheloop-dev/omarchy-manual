@@ -1706,6 +1706,10 @@ You can start it on demand from _System > Screensaver_ (`Super + Esc` opens the 
 
 The logo it draws is yours to change, under _Appearance > Branding > Screensaver_. Upload a png or svg and Omarchy converts it to ASCII. See [branding](#chapter-42-branding).
 
+That one is called Terminal Effects, and it's the default, but it isn't the only one. Pick _Medusa_ under _Appearance > Screensaver_ for translucent jellyfish swimming toward the light, in your theme's colors. Picking one shows it straight away.
+
+_Install_ below the list adds one from a git repository (`omarchy screensaver install <url>`), and _Update_ and _Remove_ show up once you have some of your own. Or have your agent make one from scratch: ask for flying toasters, a starfield, or whatever you remember fondly, and the omarchy-make-screensaver skill takes it from there. A screensaver someone else made is code running on your machine, like a [plugin](#chapter-46-shell-plugins), so install from people you trust. On a machine with no GPU to draw with, like most virtual machines, Omarchy shows Terminal Effects whatever you picked.
+
 ### The lock screen
 
 `Super + Ctrl + L` locks the machine. That runs the lock screen from the Omarchy shell, blanks the display, resets your keyboard layout to the first one so you're not typing your password in the wrong alphabet, and, if you have it running, locks 1Password on the way out.
@@ -1787,7 +1791,7 @@ The Chromium-family browsers (Chromium itself, Chrome, Edge, Brave, and Brave Or
 
 **Copy URL** puts the current tab's address on your clipboard with `Alt + Shift + L`. That's faster than clicking into the address bar and copying, and because it goes through the system clipboard rather than the browser's, you get an Omarchy notification confirming it and the URL is immediately available in [clipboard history](#chapter-11-clipboard) and every other app. There's a toolbar button too, if you prefer clicking.
 
-**Download Video** grabs the video playing on the page you're looking at with `Alt + Shift + D`. It hands the URL to [yt-dlp](https://github.com/yt-dlp/yt-dlp), so it works on far more than YouTube, and the download lands in `~/Videos`. Progress shows up in the same on-screen display that volume and brightness use, updating in place rather than stacking up notifications. Set `OMARCHY_YTDLP_DIR` if you'd rather the files went somewhere else. See the [FAQ](#chapter-51-faq) for where to put environment variables.
+**Download Video** grabs the video playing on the page you're looking at with `Alt + Shift + D`. It hands the URL to [yt-dlp](https://github.com/yt-dlp/yt-dlp), so it works on far more than YouTube, and the download lands in `~/Videos`. A notification follows the download with its name and size, and plays the video when you click it at the end. If the download fails, it says why and offers to try again. Set `OMARCHY_YTDLP_DIR` if you'd rather the files went somewhere else. See the [FAQ](#chapter-51-faq) for where to put environment variables.
 
 Both extensions talk to Omarchy through a small helper that gets installed for you along with the browser. That's the piece that lets a web page's video end up in your home directory and a URL end up in your clipboard history, which a normal extension can't do on its own.
 
@@ -2802,7 +2806,7 @@ An instructions file you already had becomes the shared one if there was none ye
 Agent skills are instructions that help an AI use specific tools in a specific way, and Omarchy ships eight of them:
 
 - **omarchy** covers tailoring the system, like tweaking your Hyprland config or adjusting the top bar.
-- **omarchy-make-theme**, **omarchy-make-plugin**, **omarchy-make-app**, and **omarchy-make-game** cover making something new.
+- **omarchy-make-theme**, **omarchy-make-plugin**, **omarchy-make-app**, **omarchy-make-game**, and **omarchy-make-screensaver** cover making something new.
 - **omarchy-contribute** covers reporting a bug or sending a fix upstream.
 - **omarchy-diagnose-crash** works through a crash's core dump.
 - **omarchy-computer** lets an agent see and work the apps on your screen: read a window, press its buttons, fill in its fields, click and type.
