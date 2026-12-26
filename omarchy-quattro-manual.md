@@ -2826,7 +2826,7 @@ If you pay for more than one Claude, Codex, Grok, or Gemini plan (a personal Max
 
 ### Adding an account
 
-Add a subscription with the + in the agents panel, which walks you through it right there, or with `omarchy agent account add claude Work` (or `codex`, `grok`, or `gemini`). It installs the CLI if it's missing, along with the Claude, ChatGPT, or Antigravity desktop app on a first sign-in, and keeps that app in [the dock](#the-dock). Take it out by right-clicking it, and adding another account won't put it back.
+Add a subscription with the + in the agents panel, which walks you through it right there, or with `omarchy agent account add claude Work` (or `codex`, `grok`, or `gemini`). It installs the CLI if it's missing, along with the Claude, ChatGPT, Antigravity, or OpenCode desktop app on a first sign-in, and keeps that app in [the dock](#the-dock). Take it out by right-clicking it, and adding another account won't put it back.
 
 - The first account for a provider signs in through your normal browser, right where the CLI always looks.
 - Every one after that signs in through a private window, so the account your browser is already signed in to doesn't get picked up by mistake. Sign in there as the account you're adding, and close any private window you already had open first.
@@ -3609,7 +3609,7 @@ You can find even more themes on [the extra themes page](https://omarchy.org/the
 
 ### Mouse cursors
 
-Open _Appearance > Cursors > Choose_ to preview the sets in your current colors. **Kite**, the default, has a folded pointer and a spinning ring. **Arcade** pairs stepped edges and a pixel hourglass with the Arcade icons. Both follow your colors when you change themes. Pick **Adwaita** to return to the standard cursor.
+Open _Appearance > Cursors > Choose_ to preview the sets in your current colors. **Kite**, the default, has a folded pointer and a spinning ring. **Arcade** pairs stepped edges and a pixel hourglass with the Arcade icons. **Monolith** is the sober one: a tailless wedge, straight edges and hard corners throughout, and a ring of blocks for waiting. All three follow your colors when you change themes. Pick **Adwaita** to return to the standard cursor.
 
 Cursor themes you install yourself, from a package or into `~/.local/share/icons`, show up in the same picker with their own preview. They keep their own colors.
 
