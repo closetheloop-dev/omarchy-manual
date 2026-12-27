@@ -655,7 +655,18 @@ The apps button's menu, _Appearance_ in the Omarchy menu, and commands in a term
 
 Unless you set a background, the icons stand bare on an empty workspace, and on a glassy shelf that blurs whatever is behind them once the workspace has a window.
 
-To turn the dock off, use _Appearance > Dock > Visibility > Disable_ or `omarchy dock visibility off`.
+To turn the dock off, use _Appearance > Dock > Visibility > Disable_ or `omarchy dock visibility off`. It then only comes out while a window is minimized, so you can get that window back, unless the bar has a [window list or menu bar](#a-taskbar-or-a-menu-bar).
+
+### Desktop icons
+
+The desktop is bare as it comes. _Appearance > Desktop Icons_ puts icons down the left or right side of it, for your computer, home folder, documents, disk, network, browser, terminal, settings and trash. Double-click one to open it.
+
+To have only some of them, name the ones you want, in order:
+
+```bash
+omarchy desktop icons left home documents trash
+omarchy desktop icons off
+```
 
 ### Grouping windows
 
@@ -679,7 +690,9 @@ It works well for controls or a terminal you want to interact with quickly witho
 
 Finally, there's a half-height Quake console that drops down over whatever workspace you're currently on. Toggle it with `Super + the key above Tab` (grave on US layouts), and place a window there using `Super + Shift + the key above Tab`.
 
-The first time it opens, it starts your default [agent](#chapter-32-ai-agents), or asks you to pick one if you haven't chosen one yet. While the console holds a single window, it drops down as a centered panel rather than spanning the screen. Put a second app on it and it goes back to the full width, so the two have room to sit side by side.
+The first time it opens, it starts a terminal. If you'd rather have your default [agent](#chapter-32-ai-agents) there, pick it under _Setup > Keyboard > Qconsole_. Machines installed before this setting existed stay on the agent until you change it.
+
+While the console holds a single window, it drops down as a centered panel rather than spanning the screen. Put a second app on it and it goes back to the full width, so the two have room to sit side by side.
 
 To move a window off either the scratchpad or the console, send it directly to another workspace with something like `Super + Shift + 1`.
 
@@ -856,6 +869,24 @@ To add or remove a widget entirely, use the plugin commands. `omarchy plugin lis
 ```bash
 omarchy plugin enable omarchy.media --section centerEnd
 omarchy plugin disable omarchy.weather
+```
+
+### A taskbar or a menu bar
+
+Three more widgets are built in and off by default, for a bar that works like the one on the computer you came from. They show on a bar along the top or bottom.
+
+| Widget | What it is | Turn it on |
+| --- | --- | --- |
+| Window list | The workspace's windows by icon and title. Click one to focus it, or to minimize the one you're in; middle-click closes it | `omarchy plugin enable omarchy.window-list` |
+| Menu bar | Menus for the app you're in and its windows, and one for the system when the Omarchy menu isn't on the bar | `omarchy plugin enable omarchy.menu-bar` |
+| Screen title | The Omarchy version and the memory that's free | `omarchy plugin enable omarchy.screen-title` |
+
+The window list and the menu bar also bring minimized windows back. Without either, a dock that's off comes out while a window is minimized.
+
+The Omarchy menu can carry a word beside its logo, such as Start:
+
+```bash
+omarchy bar set omarchy.menu label Start
 ```
 
 ## Hiding the bar
@@ -2678,7 +2709,7 @@ Once you have a default agent:
 | Do this | To |
 | --- | --- |
 | `Super + Shift + Ctrl + A` | Launch the default agent in its preferred desktop or terminal mode |
-| `Super + the key above Tab` | Open the [Quake console](#quake-console), which starts your default agent the first time it opens |
+| `Super + the key above Tab` | Open the [Quake console](#quake-console), which starts your default agent the first time it opens if you pick _Agent_ under _Setup > Keyboard > Qconsole_ |
 | Left-click the agents icon, or `Super + Ctrl + X` | Open the agents panel |
 | Right-click the agents icon | Launch your default agent |
 | Middle-click the agents icon | Refresh the usage numbers |
@@ -2975,7 +3006,7 @@ A model keeps running exactly as it was set up, so an Omarchy update never resta
 | `omarchy models status` | Shows every model, and each one's address |
 | `omarchy models remove <recipe>` | Deletes a model and the downloads no other model uses |
 | `omarchy agent --local-model <recipe>` | Opens that model in pi, whatever your default agent is |
-| `omarchy default agent local` | Makes your local model what the agent hotkey, the Quake console, and _Make something_ open |
+| `omarchy default agent local` | Makes your local model what the agent hotkey, the Quake console (when set to _Agent_), and _Make something_ open |
 
 pi also lists every model you've set up, and those on machines you've paired with, in its own model picker, so plain `pi` reaches them too.
 
@@ -3855,6 +3886,10 @@ If you're making a light mode theme, set `mode = "light"` at the top of your `co
 
 The screen that asks for the drive password at boot, and the login screen, draw the Omarchy logo in your theme's `accent` color on its `background`, with the password field in its `foreground` and `red` for a wrong password. There's nothing extra to ship for them, and a theme's `unlock.png` or `preview-unlock.png` isn't used. On Apple Silicon Macs, the drive password screen keeps Omarchy's default look whatever the theme.
 
+### Startup sound
+
+A theme can greet you with a sound when you log in. Add a `startup.mp3`, `startup.ogg` or `startup.wav` of about two seconds to the root of your theme; anything past two and a half seconds is cut off. Startup sounds are off until you turn them on under _Appearance > Sounds > Startup_, which also plays the current theme's sound so you can hear it. To hear it again, run `omarchy theme startup sound play`.
+
 ### Theming apps Omarchy doesn't cover
 
 If you use an app that isn't in the list above, you can teach Omarchy to theme it yourself with a template. Drop a file in `~/.config/omarchy/themed/` named after the config it generates plus a `.tpl` extension, and write the config with `{{ background }}`, `{{ foreground }}`, `{{ accent }}`, `{{ red }}`, `{{ color0 }}` through `{{ color15 }}`, and the rest of the palette as placeholders. Every time you switch themes, the file is regenerated with that theme's colors.
@@ -3891,9 +3926,38 @@ What gets dropped from an installed theme, and why:
 | The terminal configs (`alacritty.toml`, `foot.ini`, `ghostty.conf`, `kitty.conf`) | A terminal config names the program your terminal starts |
 | `vscode.json` | It names a VSCode extension to install |
 
-Everything else still works exactly as the theme author wrote it: `btop.theme`, `chromium.theme`, `helix.toml`, `shell.toml`, the backgrounds and the previews are all kept. Only what was dropped gets regenerated from `colors.toml` on your machine. So if you're distributing a theme, don't build it around those files.
+Unless the theme has a `theme.toml`, everything else still works exactly as the theme author wrote it: `btop.theme`, `chromium.theme`, `helix.toml`, `shell.toml`, the backgrounds and the previews are all kept. Only what was dropped gets regenerated from `colors.toml` on your machine. So if you're distributing a theme, don't build it around those files. Put the same looks in a `theme.toml` instead, and they work for everyone who installs it.
 
 Omarchy tells the two kinds apart by whether the theme has its own git repo inside it, which is what `omarchy theme install` leaves behind when it clones.
+
+## One file for the whole theme
+
+A `theme.toml` can hold everything: the colors, how see-through terminals are, the windows' layout, gaps, corners, shadows and animations, the bar, menu and panels, the mouse cursors, and the logo in About. Then only the pictures sit beside it, and the older files are ignored. It can hold a light and a dark version of the theme too:
+
+```toml
+[theme]
+mode = "dark"
+
+[hyprland]
+rounding = 12
+
+[terminal]
+opacity = 0.92
+
+[dark.colors]
+background = "#1a1b26"
+foreground = "#a9b1d6"
+accent = "#7aa2f7"
+# and the rest of the palette
+
+[light.colors]
+background = "#e1e2e7"
+foreground = "#3760bf"
+accent = "#2e7de9"
+# and the rest of the palette
+```
+
+Switch between them with `omarchy theme mode light` and `omarchy theme mode dark`. [Every setting is listed here](https://github.com/omacom/omarchy/blob/quattro/docs/theming.md#themetoml).
 
 # Chapter 44: Configuration Files (Dotfiles)
 
