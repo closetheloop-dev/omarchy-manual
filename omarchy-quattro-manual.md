@@ -891,6 +891,12 @@ The Omarchy menu can carry a word beside its logo, such as Start:
 omarchy bar set omarchy.menu label Start
 ```
 
+The menu opens in the middle of the screen. To have it open against its button instead, as a start menu does:
+
+```bash
+omarchy bar set omarchy.menu attached true --json
+```
+
 ## Hiding the bar
 
 `Super + Shift + Space` toggles the bar off and back on. Panels and hotkeys keep working, you just get the pixels back. It's also in the menu under _Appearance > Menu Bar > Hide_.
@@ -1617,8 +1623,8 @@ Four dictation backends (the programs that do the transcribing) are supported, a
 
 | Backend | How it works | Settings |
 | --- | --- | --- |
-| [Superwhisper](https://superwhisper.com/) | The default on fresh installs, using cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
-| [Omarchy](https://github.com/omacom/omarchy-dictation) | Runs entirely on your machine, with no account or background service. A 420MB download. Also takes out "um"s and false starts, in English only | Nothing to set up. While it listens, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
+| [Superwhisper](https://superwhisper.com/) | The default on fresh installs in every other language, using cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
+| [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
 | [Voxtype](https://voxtype.io/) | Runs on your machine. Loads a base English model that takes up 150MB | Change the model with `voxtype setup model`, and other settings in `~/.config/voxtype/config.toml` |
 | [Hex](https://anoma.ly/hex/) | Runs on your machine. Downloads its speech model during setup and runs as the `hex.service` user service | Open its window from the tray icon in the top bar or by running `hex` to change the model and other settings |
 
@@ -1749,6 +1755,8 @@ _Install_ below the list adds one from a git repository (`omarchy screensaver in
 `Super + Ctrl + L` locks the machine. That runs the lock screen from the Omarchy shell, blanks the display, resets your keyboard layout to the first one so you're not typing your password in the wrong alphabet, and, if you have it running, locks 1Password on the way out.
 
 The lock screen takes a password, and it'll take a fingerprint too once you've set one up. That, and the other ways to authenticate, are covered in [hardware authentication](#chapter-38-hardware-authentication).
+
+`omarchy lock screen layout` picks how it looks: `field` for the password field alone, `clock` for a large clock over it, `corner` for a small clock in the corner, or `splash` for the same screen that unlocks your drive. `omarchy lock screen blur off` leaves the wallpaper sharp, and `omarchy-shell lock preview` shows the result without locking. Some themes bring a lock screen of their own, and yours is back when you switch to the next theme.
 
 # Chapter 17: Installing and Removing Software
 
@@ -3633,13 +3641,15 @@ Remove it with _Remove > Security > Security Key_.
 
 # Chapter 39: Themes
 
-A theme sets the colors and background of the whole system at once. Omarchy comes with twenty-three beautiful themes. You can select between them via _Appearance > Theme > Choose_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
+A theme sets the colors and background of the whole system at once. Omarchy comes with twenty-eight beautiful themes. You can select between them via _Appearance > Theme > Choose_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
 
 Each theme styles the desktop, terminal, Neovim, Activity Monitor (btop), your browser (Chrome, Chromium, Edge or Brave), and the entire Omarchy shell: top bar, menu, notifications, volume and brightness popups, and the lock screen. For Obsidian, you must manually select the Omarchy theme via _Appearance > Themes_ inside the app.
 
 Themes have a set of background images that you can pick between using `Super + Ctrl + W`. See [backgrounds](#chapter-40-backgrounds) for adding your own.
 
-You can find even more themes on [the extra themes page](https://omarchy.org/themes/) or even [make your own theme](#chapter-43-making-your-own-theme).
+_Vintage Machines_ is a card of its own near the end. Press `Enter` to open it and pick from _Omarchy 95_, _Omadore 64_, _Omiga Workbench_, _Omac OS 9_ and _Omac OS X_, which turn the whole desktop into another computer, with their own icons, pointers, titlebars, bar, screensaver and lock screen. `Escape` goes back.
+
+The last card, _More themes_, opens the themes made by the community on [themes.omarchy.org](https://themes.omarchy.org). Type to search, and press `Enter` to install the one you've picked and switch to it. _Appearance > Theme > Update_ gets their newest versions. You can also [make your own theme](#chapter-43-making-your-own-theme).
 
 ### Mouse cursors
 
