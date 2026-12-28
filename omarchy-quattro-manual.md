@@ -835,7 +835,9 @@ If sound or Bluetooth stops working altogether, see [troubleshooting](#chapter-5
 
 ## Indicators
 
-The little cluster in the center is the indicators widget. These are status glyphs for modes you've turned on: do not disturb, night light, a queued [reminder](#chapter-13-reminders), an active screen recording, and stay awake, plus red warnings while passwordless sudo or [passwordless login](#passwordless-login) is on. They light up when the mode is active and otherwise stay out of the way. Hover just beside them, where the inactive ones would sit, and those fade in dimmed, so you can click one to turn it on without knowing its hotkey. Clicking an active one turns it back off. One more is status only: a remote session lights up red while someone is connected to this machine through gliff. The modes themselves are covered in [toggles](#chapter-16-toggles-idle--the-screensaver).
+The little cluster in the center is the indicators widget. These are status glyphs for modes you've turned on: do not disturb, night light, a queued [reminder](#chapter-13-reminders), an active screen recording, and stay awake, plus warnings, red in most themes, while passwordless sudo or [passwordless login](#passwordless-login) is on. They light up when the mode is active and otherwise stay out of the way. Hover just beside them, where the inactive ones would sit, and those fade in dimmed, so you can click one to turn it on without knowing its hotkey. Clicking an active one turns it back off. One more is status only: a remote session lights up red while someone is connected to this machine through gliff. The modes themselves are covered in [toggles](#chapter-16-toggles-idle--the-screensaver).
+
+While [Omarchy Dictation](#chapter-15-text-extraction--dictation) is listening, a microphone appears in the bar. Click it to stop recording and paste the text.
 
 If you'd rather they were always visible, set `alwaysShow` to `true` on the `omarchy.indicators` entry in [the config file](#the-config-file). And if you only care about some of them, list the ones you want in `items`: `["Dnd", "Reminder", "NightLight"]`. You can have more than one indicators widget, so different sections can show different subsets.
 
@@ -1611,11 +1613,12 @@ This is very helpful for grabbing addresses out of image footers or phone number
 
 Hold down `Right Alt` and talk, and the dictated text appears in the focused input area when you let go. Or press `Alt + Space` to start dictating and again to stop.
 
-Three dictation backends (the programs that do the transcribing) are supported, and the same hotkeys work with every one. Choose one through _Setup > Defaults > Dictation_ in the Omarchy menu. Selecting a backend installs it if needed and makes it the default for dictation.
+Four dictation backends (the programs that do the transcribing) are supported, and the same hotkeys work with every one. Choose one through _Setup > Defaults > Dictation_ in the Omarchy menu. Selecting a backend installs it if needed and makes it the default for dictation.
 
 | Backend | How it works | Settings |
 | --- | --- | --- |
 | [Superwhisper](https://superwhisper.com/) | The default on fresh installs, using cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
+| [Omarchy](https://github.com/omacom/omarchy-dictation) | Runs entirely on your machine, with no account or background service. A 420MB download. Also takes out "um"s and false starts, in English only | Nothing to set up. While it listens, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
 | [Voxtype](https://voxtype.io/) | Runs on your machine. Loads a base English model that takes up 150MB | Change the model with `voxtype setup model`, and other settings in `~/.config/voxtype/config.toml` |
 | [Hex](https://anoma.ly/hex/) | Runs on your machine. Downloads its speech model during setup and runs as the `hex.service` user service | Open its window from the tray icon in the top bar or by running `hex` to change the model and other settings |
 
@@ -3897,7 +3900,7 @@ A theme can go beyond colors and bring its own of each. They show while your the
 - `icons/` holds app icons, laid out like [an icon set](#chapter-39-themes).
 - `cursors/` holds mouse cursors, laid out like a cursor set.
 - `screensaver/` holds a `screensaver.mp4` that loops, or a `screensaver.frag` shader for the graphics card to draw.
-- `fonts/` holds fonts for the bar, menus and notifications. `family`, the font's name, and `file`, its file in the folder, pick one: under `[font]` in `shell.toml` for a theme with a `colors.toml`, or under `[shell.font]` for one with a `theme.toml`, which holds the whole theme and takes the place of `colors.toml`. The terminal keeps the font people picked.
+- `fonts/` holds fonts for the bar, menus and notifications. `family`, the font's name, and `file`, its file in the folder, pick one: under `[font]` in `shell.toml` for a theme with a `colors.toml`, or under `[shell.font]` for one with a `theme.toml`, which holds the whole theme and takes the place of `colors.toml`. The terminal keeps the font people picked, unless a `theme.toml` has a `font` under `[terminal]`.
 
 ### Theming apps Omarchy doesn't cover
 
@@ -3941,7 +3944,7 @@ Omarchy tells the two kinds apart by whether the theme has its own git repo insi
 
 ## One file for the whole theme
 
-A `theme.toml` can hold everything: the colors, how see-through terminals are, the windows' layout, gaps, corners, shadows and animations, the bar, menu and panels, the mouse cursors, and the logo in About. Then only the pictures sit beside it, and the older files are ignored. It can hold a light and a dark version of the theme too:
+A `theme.toml` can hold everything: the colors, how see-through terminals are, the windows' layout, gaps, corners, shadows, animations, titlebars and picture frames, the bar, menu and panels, the mouse cursors, and the logo in About. It can also arrange the bar, the dock and the icons on the desktop, and yours are back when you switch to another theme. Then only the pictures sit beside it, and the older files are ignored. It can hold a light and a dark version of the theme too:
 
 ```toml
 [theme]
@@ -4377,7 +4380,7 @@ An encrypted install has two passwords: one unlocks the drive at boot, the other
 
 ## Passwordless sudo
 
-Sometimes you want `sudo` to stop asking, most often when an AI agent is doing a long stretch of system work for you. _Setup > Security > Passwordless Sudo_ turns that on, and it stays on, across reboots too, until you turn it off. A red warning icon sits beside the other indicators in the top bar the whole time. Click it, or run the command again, to turn passwordless sudo off. From a terminal, it's `omarchy security passwordless sudo`.
+Sometimes you want `sudo` to stop asking, most often when an AI agent is doing a long stretch of system work for you. _Setup > Security > Passwordless Sudo_ turns that on, and it stays on, across reboots too, until you turn it off. A warning icon, red in most themes, sits beside the other indicators in the top bar the whole time. Click it, or run the command again, to turn passwordless sudo off. From a terminal, it's `omarchy security passwordless sudo`.
 
 If the command reports an authorization or cleanup error, resolve it before trying again: an error does not mean passwordless sudo is off.
 
@@ -4391,7 +4394,7 @@ Turning it on gives you a recovery key, unless the disk already has one. Save it
 
 ## Passwordless login
 
-Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop. Waking from sleep stops asking for your password too. It stays on, with a red warning icon in the top bar, until you click that icon or run it again to turn it off, which removes the key from the disk.
+Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop. Waking from sleep stops asking for your password too. It stays on, with a warning icon in the top bar, until you click that icon or run it again to turn it off, which removes the key from the disk.
 
 While it's on, the encryption no longer protects the machine against someone who takes it: the key travels with it. Turn it on only for as long as you need it. (For hands-off installs of such machines, see [unattended installs](#chapter-6-unattended-installs).)
 
