@@ -974,7 +974,7 @@ See [windows & workspaces](#chapter-8-windows--workspaces) for a walk through th
 | --- | --- |
 | `Super + Space` | Omarchy menu (apps and everything else) |
 | `Super + Alt + Space` | Apps grid |
-| `Super + D` | Start or stop talking with Omavoice (say "stop" to end) |
+| `Super + D` | Start or stop talking with Omi (say "stop" to end) |
 | `Super + Escape` | System menu (suspend, restart, etc) |
 | `Super + Ctrl + L` | Lock computer |
 | `Super + K` | Show all hotkeys |
@@ -1435,7 +1435,7 @@ You can also search the history just by starting to type:
 
 # Chapter 12: Notifications & Notices
 
-Notifications from apps and from Omarchy itself land in the top-right corner of the focused display. Notices are notifications you ask for with a hotkey: the date and time, battery status, and current weather.
+Notifications from apps and from Omarchy itself land in the top-right corner of the focused display, unless your theme puts them in another. Notices are notifications you ask for with a hotkey: the date and time, battery status, and current weather.
 
 ## Notifications
 
@@ -1617,14 +1617,14 @@ This is very helpful for grabbing addresses out of image footers or phone number
 
 ### Dictation
 
-Hold down `Right Alt` and talk, and the dictated text appears in the focused input area when you let go. Or press `Alt + Space` to start dictating and again to stop.
+Hold down `Right Alt` and talk, and the dictated text appears in the focused input area. Or press `Alt + Space` to start dictating and again to stop.
 
 Four dictation backends (the programs that do the transcribing) are supported, and the same hotkeys work with every one. Choose one through _Setup > Defaults > Dictation_ in the Omarchy menu. Selecting a backend installs it if needed and makes it the default for dictation.
 
 | Backend | How it works | Settings |
 | --- | --- | --- |
 | [Superwhisper](https://superwhisper.com/) | The default on fresh installs in every other language, using cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
-| [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
+| [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. It types at every pause while you speak. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
 | [Voxtype](https://voxtype.io/) | Runs on your machine. Loads a base English model that takes up 150MB | Change the model with `voxtype setup model`, and other settings in `~/.config/voxtype/config.toml` |
 | [Hex](https://anoma.ly/hex/) | Runs on your machine. Downloads its speech model during setup and runs as the `hex.service` user service | Open its window from the tray icon in the top bar or by running `hex` to change the model and other settings |
 
@@ -1756,7 +1756,7 @@ _Install_ below the list adds one from a git repository (`omarchy screensaver in
 
 The lock screen takes a password, and it'll take a fingerprint too once you've set one up. That, and the other ways to authenticate, are covered in [hardware authentication](#chapter-38-hardware-authentication).
 
-`omarchy lock screen layout` picks how it looks: `field` for the password field alone, `clock` for a large clock over it, `corner` for a small clock in the corner, or `splash` for the same screen that unlocks your drive. `omarchy lock screen blur off` leaves the wallpaper sharp, and `omarchy-shell lock preview` shows the result without locking. Some themes bring a lock screen of their own, and yours is back when you switch to the next theme.
+`omarchy lock screen layout` picks how it looks: `field` for the password field alone, `clock` for a large clock over it, `corner` for a small clock in the corner, or `splash` for the same screen that unlocks your drive. `omarchy lock screen blur off` leaves the wallpaper sharp, and `omarchy-shell lock preview` shows the result without locking. Some themes bring a lock screen of their own, and yours is back when you switch to the next theme. If you pick another look over it, `omarchy lock screen layout theme` goes back to the theme's.
 
 # Chapter 17: Installing and Removing Software
 
@@ -2768,17 +2768,9 @@ Theme changes sync to the agents as well: Claude Code, Pi, OpenCode, and Hermes 
 
 ### Voice command confirmation
 
-Omavoice asks aloud before Claude Code runs a common destructive shell command. The Omavoice overlay shows the command and working directory, with escapes for invisible characters and backslashes and common credentials masked. When Omavoice detects a credential, it asks whether to run the displayed command. After the question finishes, say “yes” or “confirm” on its own. Short replies like “yes please” also work. Another reply, Escape, or ten seconds without speech cancels the command.
+Omi lets your agent do what it normally does, with the same approval settings Omarchy starts it with. When Claude Code or a Pi extension asks before going on, Omi asks you aloud and shows the command, with common credentials masked. Say “yes” or “confirm” on its own to allow it. Any other reply, Escape, or ten seconds without speech declines. Speech recognition can mistake another sound for a standalone “yes.”
 
-Confirmation covers common deletion and trash-emptying commands, disk formatting, direct block-device writes, package removal, Omarchy power and session commands, and Git's `reset --hard` and `clean`. Scripts, command wrappers, other tools, and shell expansions can perform actions the check cannot see. Audio injected into your microphone, including a virtual source, can answer. Speech recognition can mistake another sound for a standalone “yes.”
-
-Each confirmation covers the final Bash command from Claude Code's permission host. Approved commands run in the foreground under Claude's configured sandbox policy. Claude can use its already-permitted tools. Omavoice declines other requests that require interactive permission. Omavoice keeps Claude's hooks enabled, so a user's `PreToolUse` deny can block a command before Omavoice asks. A user's `PermissionRequest` allow can skip the question, and Omavoice's approval can override that hook's deny. Claude's permission rules and administrator-managed policy still apply.
-
-Voice commands with confirmation require Claude Code 2.1.317 or newer. If Claude cannot set up confirmation, Omavoice answers with read-only tools and announces the minimum version once per session.
-
-Codex voice turns use a read-only sandbox while confirmation is on. Codex requires trust for non-interactive hooks, and its invocation-wide trust override would also run unrelated unreviewed hooks.
-
-To let either agent run commands without the voice confirmation gate, run `omarchy voice confirm-destructive-actions off`. Run it with `on` to restore the default, or without an argument to show the current setting. The setting is saved as the boolean `confirm_destructive_actions` in `~/.config/omarchy/voice.json` and applies when you next start local voice mode. Remote voice sessions remain read-only.
+Codex and Antigravity don't ask during voice turns: Codex reviews its own approvals, and Antigravity runs unattended. Remote voice sessions are read-only.
 
 ### Claude's browser extension
 
@@ -2961,27 +2953,31 @@ What to expect:
 
 New recipes and recommendations arrive with `omarchy update`, through the package.
 
-### Choose what answers Omavoice
+### Choose what answers Omi
 
-Open **Setup → Default → Omavoice Brain**, or run `omarchy voice brain --list` to see the available routes. Changes apply the next time you start Omavoice. The speech model set up by `omarchy voice setup` handles listening and speaking on every route.
+Open **Setup → Default → Omi Brain**, or run `omarchy voice brain --list` to see the available routes. Changes apply the next time you start Omi. Omi listens and speaks the same way on every route.
 
-The first time you press `Super + D`, Omavoice downloads the recommended speech model for your machine in the background and tells you when it is ready. Click that notification or press `Super + D` again to start talking. If your machine can't run one, it tells you why instead.
+In English, press `Super + D` and start talking: Omi hears with the speech model that Omarchy Dictation uses, so there is nothing to set up. In another language, or without Omarchy Dictation, the first press downloads the recommended speech model for your machine in the background, and Omi tells you when it is ready. Click that notification or press `Super + D` again to start talking. If your machine can't run one, it tells you why instead.
 
-Omavoice follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Once Omavoice has been set up, it offers the recommended speech model if it is missing when you switch languages. Starting Omavoice in a language without a local speech model also shows the offer once. Choose **Install** to download it in the background or **Not now** to dismiss the offer. **Setup → Default → Omavoice → Install** installs the model whenever you want it. In automatic mode, Omavoice can still recognize English and answer questions while the desktop language has no installed model.
+Omi follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Once Omi has been set up, it offers the recommended speech model if it is missing when you switch languages. Starting Omi in a language without a local speech model also shows the offer once. Choose **Install** to download it in the background or **Not now** to dismiss the offer. **Setup → Default → Omi → Install** installs the model whenever you want it. In automatic mode, Omi can still recognize English and answer questions while the desktop language has no installed model.
+
+In English, Omi speaks with a small voice that comes with Omarchy and starts almost at once. `omarchy voice voice af_heart` picks one of the speech model's own voices instead, which take about half a second longer to start; `omarchy voice voice --list` shows them. Other languages always use the speech model's voices.
 
 Danish uses Supertonic 3 INT8. Its default `woman` preset is F1. Select `omarchy voice voice man` for M1.
 
 | Choice | Command |
 | --- | --- |
-| **Best local** (default) | `omarchy voice brain local` |
-| **Subscription** | `omarchy voice brain agent claude`, `omarchy voice brain agent codex`, or `omarchy voice brain agent agy`. Append a model ID to override that CLI's default for Omavoice. |
+| **Default agent** (default) | `omarchy voice brain default` |
+| **Subscription** | `omarchy voice brain agent claude`, `omarchy voice brain agent codex`, or `omarchy voice brain agent agy`. `omarchy voice brain local` picks the local model instead. Append a model ID to override that CLI's default for Omi. |
 | **Streaming API** | Save a key with `omarchy voice brain key <provider>`, then select `omarchy voice brain api <provider> <model>`. Providers are `openrouter`, `openai`, `anthropic` and `google`. Keys are stored in the desktop keyring. |
 
-With Best local selected, Omavoice starts warming its preferred recipe in the background when a session starts. It keeps running models in place and uses an available fallback during the warm-up. With a cloud brain selected, Omavoice warms the local recipe when the cloud route first fails and uses any running local text model while it loads. A start already in progress can finish after you close Omavoice. With Best local selected, a supported subscription agent is the last fallback. `omarchy voice status --json` identifies the brain that answered the last turn.
+Out of the box, Omi is a voice for [your default agent](#the-default-agent): Claude, Codex, Antigravity, Pi, or a local model, which runs in Pi with its usual tools and skills. If you haven't picked a default agent, it uses the local model. A local model that is set up but not running is started; Omi never downloads one by itself. Without an agent that works with voice, Omi tells you and opens the agents panel, so you can pick one.
 
-Cloud brains receive the conversation. For a cloud API model, asking it to look at your screen can send a screenshot to the provider. To set up the recommended local brain yourself, run `omarchy models use best voice-brain`.
+`omarchy voice status --json` identifies the brain that answered the last turn.
 
-With a local speech model and local voice brain, say “Use my computer to…” for work on the agent's own desktop, or “Use my screen to…” for an app you already have open. For example, “Use my screen to fill in the Message field with blue notebook.” Omavoice can start looking for the app while you are speaking. It uses your finished request to act on named controls and describe the result. Speak again to interrupt on headphones or with echo cancellation and barge-in enabled.
+Cloud brains receive the conversation, and a screenshot when you ask about your screen. To set up a local model, run `omarchy models use best text`.
+
+With a local speech model and a local model running, say “Use my computer to…” for work on the agent's own desktop, or “Use my screen to…” for an app you already have open. For example, “Use my screen to fill in the Message field with blue notebook.” Omi can start looking for the app while you are speaking. It uses your finished request to act on named controls and describe the result. Speak again to interrupt on headphones or with echo cancellation and barge-in enabled.
 
 ### Models in the agents panel
 
@@ -3897,7 +3893,7 @@ If you're making a light mode theme, set `mode = "light"` at the top of your `co
 
 ### Boot and login screens
 
-The screen that asks for the drive password at boot, and the login screen, draw the Omarchy logo in your theme's `accent` color on its `background`, with the password field in its `foreground` and `red` for a wrong password. There's nothing extra to ship for them, but a theme can: a `splash/unlock.png` takes the logo's place, and a `splash/shutdown.png` the shutdown screen's icon. Draw them as pixel art of up to 320 by 200 pixels and 16 colors. Bigger ones are shrunk to that. An `unlock.png` or `preview-unlock.png` beside `colors.toml` isn't used. On Apple Silicon Macs, the drive password screen keeps Omarchy's default look whatever the theme.
+The screen that asks for the drive password at boot, and the login screen, draw the Omarchy logo in your theme's `accent` color on its `background`, with the password field in its `foreground` and `red` for a wrong password. There's nothing extra to ship for them, but a theme can: a `splash/unlock.png` takes the logo's place, and a `splash/shutdown.png` the shutdown screen's icon. Small images up to 320 by 200 pixels are treated as pixel art and enlarged in whole steps; larger images render smoothly at full resolution (up to 1920 by 1200 for unlock and 960 by 540 for shutdown). An `unlock.png` or `preview-unlock.png` beside `colors.toml` isn't used. On Apple Silicon Macs, the drive password screen keeps Omarchy's default look whatever the theme.
 
 ### Startup sound
 
