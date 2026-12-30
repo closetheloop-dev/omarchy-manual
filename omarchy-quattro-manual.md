@@ -1176,8 +1176,8 @@ These work everywhere, including the terminal. See [clipboard](#chapter-11-clipb
 | `Super + Alt + ]` | Make webcam overlay larger while recording |
 | `Alt + Shift + L` | Copy current URL from webapp or browser |
 | `Alt + Shift + D` | Download the video on the current page to `~/Videos` |
-| `Alt + Space` | Start/stop dictation (requires _Setup > Defaults > Dictation_) |
-| `Right Alt` | Hold to dictate (requires _Setup > Defaults > Dictation_) |
+| `Alt + Space` | Start/stop dictation (requires _Setup > Dictation > Engine_) |
+| `Right Alt` | Hold to dictate (requires _Setup > Dictation > Engine_) |
 
 With screenrecordings, the hotkey first asks which audio you want, then starts recording. Hit it again to stop. See [screenshots and recording](#chapter-14-screenshots--recording) for the details.
 
@@ -1619,12 +1619,12 @@ This is very helpful for grabbing addresses out of image footers or phone number
 
 Hold down `Right Alt` and talk, and the dictated text appears in the focused input area. Or press `Alt + Space` to start dictating and again to stop.
 
-Four dictation backends (the programs that do the transcribing) are supported, and the same hotkeys work with every one. Choose one through _Setup > Defaults > Dictation_ in the Omarchy menu. Selecting a backend installs it if needed and makes it the default for dictation.
+Four dictation backends (the programs that do the transcribing) are supported, and the same hotkeys work with every one. Choose one through _Setup > Dictation > Engine_ in the Omarchy menu. Selecting a backend installs it if needed and makes it the default for dictation.
 
 | Backend | How it works | Settings |
 | --- | --- | --- |
 | [Superwhisper](https://superwhisper.com/) | The default on fresh installs in every other language, using cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
-| [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. It types at every pause while you speak. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
+| [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. It types all at once when you stop, or as you speak with _Setup > Dictation > Live_. List names and terms it gets wrong under _Setup > Dictation > Words_, one to a line. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
 | [Voxtype](https://voxtype.io/) | Runs on your machine. Loads a base English model that takes up 150MB | Change the model with `voxtype setup model`, and other settings in `~/.config/voxtype/config.toml` |
 | [Hex](https://anoma.ly/hex/) | Runs on your machine. Downloads its speech model during setup and runs as the `hex.service` user service | Open its window from the tray icon in the top bar or by running `hex` to change the model and other settings |
 
@@ -1646,7 +1646,7 @@ Additional backends can integrate without changing Omarchy:
 - Provide an executable named `omarchy-dictation-<backend>` on `PATH` that accepts `start`, `stop`, and `toggle` and returns promptly, with a nonzero status on failure. `stop` must succeed when the provider is idle or unavailable.
 - Provide `omarchy-install-dictation-<backend>` for setup; `omarchy default dictation <backend>` launches it. It configures the provider and calls `omarchy-dictation-use <backend>` after successful setup, which stops the previous backend and saves the selection.
 - Backend names use lowercase letters, digits, and hyphens.
-- Add a Defaults menu entry through an Omarchy menu extension to call that selector.
+- Add a menu entry under `setup.dictation.engine` through an Omarchy menu extension to call that selector.
 - Optional desktop integration can live in `${XDG_CONFIG_HOME:-$HOME/.config}/<backend>/shortcuts.lua`.
 
 # Chapter 16: Toggles, Idle & the Screensaver
@@ -2953,35 +2953,27 @@ What to expect:
 
 New recipes and recommendations arrive with `omarchy update`, through the package.
 
-### Choose what answers Omi
+### Talk to Omi
 
-Open **Setup → Default → Omi Brain**, or run `omarchy voice brain --list` to see the available routes. Changes apply the next time you start Omi. Omi listens and speaks the same way on every route.
+Press `Super + D` and start talking. Omi comes with the same speech model as Omarchy Dictation and works even if you remove Dictation. It hears Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. It speaks English; in the others it answers in text, and offers a voice to download the first time you start it. In any other language Omi starts in English and offers a speech model for yours.
 
-In English, press `Super + D` and start talking. Omi comes with the same speech model as Omarchy Dictation and works even if you remove Dictation. In another language, the first press downloads the recommended speech model for your machine in the background, and Omi tells you when it is ready. Click that notification or press `Super + D` again to start talking. If your machine can't run one, it tells you why instead.
-
-Omi follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Once Omi has been set up, it offers the recommended speech model if it is missing when you switch languages. Starting Omi in a language without a local speech model also shows the offer once. Choose **Install** to download it in the background or **Not now** to dismiss the offer. **Setup → Default → Omi → Install** installs the model whenever you want it. In automatic mode, Omi can still recognize English and answer questions while the desktop language has no installed model.
+Omi follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Omi makes an offer once for the language you use. Choose **Install** to download it in the background or **Not now** to dismiss it. Once you have installed one, Omi also offers the one for your new language when you switch. In any language but English, **Setup → Default → Omi → Install** installs it whenever you want. If you chose a language yourself that Omi can't hear, it needs that speech model before it starts.
 
 In English, Omi speaks with a small voice that comes with Omarchy and starts almost at once. `omarchy voice voice af_heart` picks one of the speech model's own voices instead, which take about half a second longer to start; `omarchy voice voice --list` shows them. Other languages always use the speech model's voices.
 
 Danish uses Supertonic 3 INT8. Its default `woman` preset is F1. Select `omarchy voice voice man` for M1.
 
-| Choice | Command |
-| --- | --- |
-| **Default agent** (default) | `omarchy voice brain default` |
-| **Subscription** | `omarchy voice brain agent claude`, `omarchy voice brain agent codex`, or `omarchy voice brain agent agy`. `omarchy voice brain local` picks the local model instead. Append a model ID to override that CLI's default for Omi. |
-| **Streaming API** | Save a key with `omarchy voice brain key <provider>`, then select `omarchy voice brain api <provider> <model>`. Providers are `openrouter`, `openai`, `anthropic` and `google`. Keys are stored in the desktop keyring. |
+Omi is a voice for [your default agent](#the-default-agent): Claude, Codex, Antigravity, Pi, or a local model, which runs in Pi with its usual tools and skills. If you haven't picked a default agent, it uses the local model. A local model that is set up but not running is started; Omi never downloads one by itself. Without an agent that works with voice, Omi tells you, and opens the agents panel so you can pick one when it is able to act on your desktop.
 
-Out of the box, Omi is a voice for [your default agent](#the-default-agent): Claude, Codex, Antigravity, Pi, or a local model, which runs in Pi with its usual tools and skills. If you haven't picked a default agent, it uses the local model. A local model that is set up but not running is started; Omi never downloads one by itself. Without an agent that works with voice, Omi tells you and opens the agents panel, so you can pick one.
+`omarchy voice status --json` says what answered the last turn.
 
-`omarchy voice status --json` identifies the brain that answered the last turn.
+An agent in the cloud receives the conversation, and a screenshot when you ask about your screen. To set up a local model, run `omarchy models use best text`.
 
-Cloud brains receive the conversation, and a screenshot when you ask about your screen. To set up a local model, run `omarchy models use best text`.
-
-Your agent can work in apps and on the web with [the Omarchy skills](#the-omarchy-skills), so just ask. With a local speech model and a local model running, you can also have the local model do it while you keep talking: say “Use my computer to mute the browser in the mixer”, “Use my computer to find out when the museum opens on Sunday” or “Use my screen to show me where I turn off history in this window.” It works in the app you have open when you talk about that, and otherwise on its own desktop, out of your way. While it works, Omi shows the step it is on, and what you say is about that task: “no, the blue one” changes what it is doing, “how far are you?” gets an answer, and “stop” ends it. Buying, sending and deleting wait for you to approve them on the screen.
+Your agent can work in apps and on the web with [the Omarchy skills](#the-omarchy-skills), so just ask. With a local speech model and a local model running, you can also have the local model do it while you keep talking: say “Use my computer to mute the browser in the mixer”, “Use my computer to find out when the museum opens on Sunday” or “Use my screen to show me where I turn off history in this window.” It works in the app you have open when you talk about that, and otherwise on its own desktop, out of your way. While it works, what you say is about that task: “no, the blue one” changes what it is doing, “how far are you?” gets an answer, and “stop” ends it. Buying, sending and deleting wait for you to approve them on the screen.
 
 A task can take in several apps, or an app and the web: “Use my computer to put the museum's opening hours on Sunday in my note.” In a task for one app that doesn't list its controls, Omi works from pictures of its window if its model can see.
 
-Omi goes on with your conversation when you start it again: ask about Norway, close it, and an hour later “and how many people live there?” still works. It keeps the last eight exchanges, for up to twelve hours, in memory only, so logging out clears them. What a task or a look at your screen brought into the conversation is only taken up again when your agent runs on a model on this machine, and only within ten minutes. When you have picked another brain, it starts with an empty conversation. Say “new conversation” to start over yourself, which also ends what Omi is working on.
+Omi goes on with your conversation when you start it again: ask about Norway, close it, and an hour later “and how many people live there?” still works. It keeps the last eight exchanges, for up to twelve hours, in memory only, so logging out clears them. What a task or a look at your screen brought into the conversation is only taken up again when your agent runs on a model on this machine, and only within ten minutes. When you have picked another agent, it starts with an empty conversation. Say “new conversation” to start over yourself, which also ends what Omi is working on.
 
 Omi remembers how it did a task, so that the same one goes faster the next time. It keeps what you asked for and the steps it took on this machine, leaves out tasks with passwords in them, and never repeats buying, sending or deleting from memory. Delete `~/.local/state/omarchy/agent-computer-ways.json` to make it forget.
 
@@ -3183,11 +3175,9 @@ Your choices in the panel are saved per physical monitor in `~/.local/state/omar
 
 #### When some apps come out oversized
 
-GTK and X11 apps are the exception to per-monitor scaling. They share one scale for all screens, set by an environment variable called `GDK_SCALE`, and they start out drawn for a 2x display until you choose a scale in the display panel. So on a 1080p or 1440p display they can come out oversized.
+GTK and X11 apps share one scale for all screens. Omarchy sets `GDK_SCALE` from the lowest connected monitor scale, rounded to a whole number, even before you open the display panel. On two different screens, those apps can look a little small on the denser one.
 
-The fix is to pick 1x for that monitor in the panel, then quit and reopen the oversized apps, since the change only reaches applications started after it. (You can close all windows at once with `Ctrl + Alt + Del`!)
-
-Once you've chosen a scale, `GDK_SCALE` follows the monitor with the lowest scale, so with two different screens, these apps come out a little small on the denser one rather than oversized on the other.
+If the automatic scale is wrong for your display, pick a scale in the panel and restart the apps that look wrong. If apps opened from the launcher still use the earlier scale, sign out and back in. You can also set `GDK_SCALE` with a line like `hl.env("GDK_SCALE", "1")` in `~/.config/hypr/monitors.lua`. A scale saved in the panel for a connected monitor takes precedence.
 
 ### Making text bigger or smaller
 
@@ -3899,7 +3889,7 @@ If you're making a light mode theme, set `mode = "light"` at the top of your `co
 
 ### Boot and login screens
 
-The screen that asks for the drive password at boot, and the login screen, draw the Omarchy logo in your theme's `accent` color on its `background`, with the password field in its `foreground` and `red` for a wrong password. There's nothing extra to ship for them, but a theme can: a `splash/unlock.png` takes the logo's place, and a `splash/shutdown.png` the shutdown screen's icon. Small images up to 320 by 200 pixels are treated as pixel art and enlarged in whole steps; larger images render smoothly at full resolution (up to 1920 by 1200 for unlock and 960 by 540 for shutdown). An `unlock.png` or `preview-unlock.png` beside `colors.toml` isn't used. On Apple Silicon Macs, the drive password screen keeps Omarchy's default look whatever the theme.
+The screen that asks for the drive password at boot, and the login screen, draw the Omarchy logo in your theme's `accent` color on its `background`, with the password field in its `foreground` and `red` for a wrong password. There's nothing extra to ship for them, but a theme can: a `splash/unlock.png` takes the logo's place, and a `splash/shutdown.png` the shutdown screen's icon. Small images up to 320 by 200 pixels are treated as pixel art and enlarged in whole steps; larger images render smoothly at full resolution (up to 1920 by 1200 for unlock and 960 by 540 for shutdown). To make one move, add its next frames beside it as `unlock-2.png`, `unlock-3.png` and so on (or `shutdown-2.png`), up to 16 of the same size: the unlock picture plays while the drive unlocks, and the shutdown picture until the machine is off. An `unlock.png` or `preview-unlock.png` beside `colors.toml` isn't used. On Apple Silicon Macs, the drive password screen keeps Omarchy's default look whatever the theme.
 
 ### Startup sound
 
@@ -4182,7 +4172,7 @@ omarchy plugin update acme.weather
 omarchy plugin update
 ```
 
-With no id it updates every plugin you added from git. It shows you the diff before applying it, refuses to update if you've got local changes it can't fast-forward past, and rolls back if the new version fails validation.
+With no id it updates every plugin you added from git. It shows you the diff before applying it and refuses updates that would overwrite local edits or ignored files. It validates the update together with any retained local edits before changing the installed copy. If validation fails, the installed version and local edits stay as they were.
 
 ### Removing
 
@@ -4514,7 +4504,7 @@ Then check each of these:
 
    If it prints nothing, you're ready. If it reports a problem, fix it (see [Troubleshooting](#troubleshooting)) and run the check again.
 
-2. If you've already set up Omarchy Secure Boot and kept its keys, or you manage your keys with `sbctl`, skip to step 3. If you rely on other custom Secure Boot keys, stop here and check with whoever manages those keys. Clearing them can stop another operating system from booting. Otherwise, reboot into your UEFI settings with `systemctl reboot --firmware-setup`, clear all Secure Boot keys as shown in the table below, then save and exit.
+2. If you've already set up Omarchy Secure Boot and kept its keys, or you manage your keys with `sbctl`, skip to step 3. If you rely on other custom Secure Boot keys, stop here and check with whoever manages those keys. Changing them can stop another operating system from booting. Otherwise, reboot into your UEFI settings with `systemctl reboot --firmware-setup` and follow the steps for your firmware below to enter Setup Mode. Save your final changes and boot Omarchy.
 
 3. Back in Omarchy, enroll the Secure Boot keys:
 
@@ -4538,7 +4528,7 @@ Then check each of these:
 
 ### Clearing Secure Boot keys
 
-Choose the option that clears **all** keys. Don't choose **Restore Factory Keys**, **Reset All Keys**, or **Reset BIOS Defaults**. Menu names vary between models, so check your computer's manual if you can't find it.
+Use the steps for your firmware to enter Setup Mode. On other brands, choose the option that clears **all** Secure Boot keys. Choose **Restore Factory Keys** only when those steps call for it. Avoid **Reset All Keys** and **Reset BIOS Defaults**. Menu names vary between models, so check your computer's manual if you can't find the option.
 
 | Brand | Where to find it |
 |---|---|
@@ -4549,7 +4539,7 @@ Choose the option that clears **all** keys. Don't choose **Restore Factory Keys*
 | **Gigabyte / AORUS** | _Boot > Secure Boot_: set **Secure Boot Mode** to **Custom**, then _Key Management > Reset to Setup Mode_. Answer no if it offers to **Reset without saving**. |
 | **ASRock** | _Security > Secure Boot_: set **Secure Boot Mode** to **Custom**, then _Key Management > Clear Secure Boot Keys_. |
 | **HP / OMEN** | _Security > Secure Boot Configuration_ (or _Boot Options_ on OmniBook): **Clear All Secure Boot Keys**, then confirm when you reboot. |
-| **Framework** | _Security > Secure Boot > Erase all Secure Boot Settings_. Leave **Enforce Secure Boot** on. |
+| **Framework** | _Security > Secure Boot > PK Options_: delete only the **Platform Key (PK)**. Leave **Enforce Secure Boot** as it is while deleting the PK. Avoid **Erase all Secure Boot Settings**, which can hide the Secure Boot state from Linux on affected firmware. If you already erased the keys, turn **Enforce Secure Boot** off, choose **Restore Secure Boot to Factory Settings**, then save and boot Omarchy once. Return to firmware to delete the PK and leave **Enforce Secure Boot** off until Omarchy enrolls its keys. After enrolling and rebooting, turn **Enforce Secure Boot** back on in UEFI if Secure Boot stays off. |
 
 ### Windows and BitLocker
 
@@ -4587,7 +4577,7 @@ manage-bde -protectors -enable C:
 | TPM 2.0 is missing | Turn on **TPM 2.0** (Intel PTT or AMD fTPM) in your UEFI settings. If there's a PCR bank setting, choose **SHA-256**. |
 | IOMMU is unavailable | Turn on **Intel VT-d** or **AMD-Vi** in your UEFI settings. |
 | `iommu.passthrough=0 missing or overridden` | Run `sudo omarchy boot rebuild` and reboot. |
-| An `immutable` key error during enrollment | Your firmware may have cleared only one key. If you're setting up with new keys, use the option that clears **all** Secure Boot keys. |
+| An `immutable` key error during enrollment | An existing firmware key may be blocking enrollment. If you're setting up with new keys, follow the [instructions for your firmware](#clearing-secure-boot-keys) to enter Setup Mode. |
 | Setup keeps asking you to clear the keys, or the UEFI offers only **Audit Mode** | On affected Dell firmware, clear all Secure Boot keys and select **Audit Mode** in UEFI. On XPS 13 DX13260 InsydeH2O firmware (_Security_ tab), set **Secure Boot** to **Enabled**, **Select Secure Mode** to **Audit Mode**, then under _Expert Key Management_ set **Custom Mode** to **Enabled** and **Delete all Keys** to **YES**, and accept the confirmation code shown on reboot. Secure Boot enforcement stays off while the firmware is in Audit Mode. Boot Omarchy and open _Setup > Security > Secure Boot_. Choose **Re-enroll Secure Boot keys** if offered, then confirm **Enable Secure Boot now?** and follow the wizard's reboot instructions. |
 | `SecureBoot=0` after rebooting | Turn on **Secure Boot** in your UEFI settings. On ASUS boards, also set **OS Type** to **Windows UEFI Mode**. |
 | An `extra signature` error | Another tool, such as `sbctl sign`, re-signed Omarchy's boot files. Run `sudo omarchy boot secure status` and use `sudo sbctl remove-file <path>` for each path listed on the `sbctl tracking` line. If the error names the kernel, reinstall it with `sudo pacman -S linux-omarchy`. If it names the loader, run `sudo pacman -S systemd-boot-omarchy-signed`. Then run `sudo omarchy boot rebuild`. Don't use `sbctl sign` on Omarchy's files. |
@@ -4692,9 +4682,9 @@ On some ASUS ROG and TUF laptops, `Fn + Super` is an easy-to-miss chord that tog
 
 Press `Fn + Super` once before you dig into `~/.config/hypr/`, and if that doesn't bring Super back, press it again so you don't leave the lock on. This is not Fn-lock, which only changes what the F-key row does.
 
-### Some apps are huge on my display
+### Some apps are too large or too small on my display
 
-GTK and X11 apps start out drawn for a 2x display. If you're on a 1x display, pick 1x for it in the display panel (`Super + Ctrl + D`), then restart any app that's oversized. See [monitors](#when-some-apps-come-out-oversized).
+GTK and X11 apps share one scale across all displays. With several screens connected, apps can look small on the denser one. If apps are oversized, check for a `GDK_SCALE` override in `~/.config/hypr/monitors.lua`. Pick a scale for your display in the display panel (`Super + Ctrl + D`) and restart the affected apps. See [monitors](#when-some-apps-come-out-oversized).
 
 For Spotify, you can use `Ctrl + Minus` to shrink the UI (and `Ctrl + Plus` to make it bigger).
 
