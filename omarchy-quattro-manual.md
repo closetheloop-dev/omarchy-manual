@@ -116,11 +116,13 @@ The DGX Spark runs the full Omarchy desktop, so it can be your everyday computer
 
 Install with the Snapdragon ISO. Omarchy installs the sound, battery, and graphics firmware for your model, so it works even on a machine that never had Windows on it.
 
-| How well | Models |
+The flagship picks are the **ASUS Zenbook A14** and **Zenbook A16**, with the **Lenovo Yoga Slim 7x** right behind. All verified models:
+
+| Generation | Models |
 | --- | --- |
-| Best supported | ASUS Zenbook A14 and Zenbook A16 |
-| Right behind | Lenovo Yoga Slim 7x |
-| Also work | ASUS Zenbook 14, Vivobook S 15 and S 16, and ProArt PZ13; Lenovo IdeaPad Slim 5x and IdeaCentre Mini; Microsoft Surface Laptop 7, Surface Laptop 8, and Surface Pro 11; HP OmniBook X 14 and OmniBook 3; Acer Aspire 16 AI; Samsung Galaxy Book4 Edge 14; Anduril BlueChip |
+| Snapdragon X2 | Acer Swift Spin 14 AI; Anduril BlueChip; ASUS Zenbook A14 (UX3407NA) and Zenbook A16; HP OmniBook Ultra 14 and OmniBook X 14 (14-kr1); Lenovo ThinkPad T14s Gen 7 and Yoga Slim 7 (14Q8Y11); Microsoft Surface Laptop 8 (13.8" and 15") and Surface Pro 12th Edition |
+| Snapdragon X | Acer Aspire 16 AI; ASUS Zenbook A14 (UX3407QA/RA), Zenbook 14 (UX3480QA), Vivobook S 14, S 15, and S 16, and ProArt PZ13; Dell XPS 13 9345 (including Googlebook) and Inspiron 14 5441; HP OmniBook X 14 (14-fe0), OmniBook 5, and OmniBook 3; Lenovo Yoga Slim 7x, ThinkPad T14s Gen 6, IdeaPad Slim 5x, and IdeaCentre Mini; Microsoft Surface Laptop 7 (13.8" and 15"), Surface Pro 11, and Surface Pro 12-inch; Samsung Galaxy Book4 Edge 14" and 16" |
+| Snapdragon 7c+ | HP OmniBook 3 (16-ct0) |
 
 See [Are We ARM Yet?](https://arewearmyet.com/) for more.
 
@@ -538,6 +540,8 @@ The instincts transfer faster than you'd think. Skim the [hotkeys](#chapter-10-h
 # Chapter 8: Windows & Workspaces
 
 Omarchy is a tiling desktop: windows arrange themselves to fill the screen instead of overlapping, and you move between them, and between workspaces (virtual desktops), from the keyboard. Everything in Omarchy happens via the keyboard. _EVERYTHING!_
+
+The quickest way to learn it is to let Omi show you: pick _Learn > Tour with Omi_ in the Omarchy menu, or click the notification you get on a new install. She opens a few apps, moves them around, and then has you try the hotkeys yourself. It takes a couple of minutes, turns your sound on if it's muted, and stops with `Super + D`.
 
 When the system first starts, you get an empty workspace with the top bar and the dock, and you can click an app in the dock or the Omarchy logo in the top bar. But the fast way is to hit `Super + Space` to reveal the Omarchy menu, and from here you can do just about everything.
 
@@ -1556,6 +1560,10 @@ While you're recording, a little indicator shows up in the top bar. Click it to 
 
 Stopping does a bit of tidying before it hands you the file: the first frame gets trimmed, and if there's audio, its loudness is evened out (to -14 LUFS) and the pop at the very start is muted out. Then a notification appears with a thumbnail from the recording. Choose _Open_ to play the file in Omaview, or _Cut_ to trim it in Omacut.
 
+### Visible hotkeys
+
+Making a screencast? Turn on _Trigger > Toggle > Visible Hotkeys On_ (or run `omarchy toggle visible-hotkeys`), and every hotkey you press shows up on screen as a row of keys. Only combinations with `Super`, `Ctrl` or `Alt` are shown, never what you type, so a password won't end up in the recording. _Visible Hotkeys Off_ in the same place turns it off again.
+
 ### The webcam overlay
 
 When you record with a webcam, the camera appears as a pinned, cropped portrait window in the bottom-right corner of whatever you're recording. If it's sitting on top of something you need, resize it on the fly:
@@ -1623,8 +1631,8 @@ Four dictation backends (the programs that do the transcribing) are supported, a
 
 | Backend | How it works | Settings |
 | --- | --- | --- |
-| [Superwhisper](https://superwhisper.com/) | The default on fresh installs in every other language, using cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
-| [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. It types all at once when you stop, or as you speak with _Setup > Dictation > Live_. List names and terms it gets wrong under _Setup > Dictation > Words_, one to a line. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
+| [Superwhisper](https://superwhisper.com/) | The default on fresh installs in every other language, where pressing `Alt + Space` for the first time installs it (a 65MB download). Uses cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
+| [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. It types all at once when you stop, or as you speak with _Setup > Dictation > Live_. Names in the window you dictate into come out right, as it reads the window while you talk, without storing or sending anything. List other names and terms it gets wrong under _Setup > Dictation > Words_, one to a line. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
 | [Voxtype](https://voxtype.io/) | Runs on your machine. Loads a base English model that takes up 150MB | Change the model with `voxtype setup model`, and other settings in `~/.config/voxtype/config.toml` |
 | [Hex](https://anoma.ly/hex/) | Runs on your machine. Downloads its speech model during setup and runs as the `hex.service` user service | Open its window from the tray icon in the top bar or by running `hex` to change the model and other settings |
 
@@ -2768,9 +2776,9 @@ Theme changes sync to the agents as well: Claude Code, Pi, OpenCode, and Hermes 
 
 ### Voice command confirmation
 
-Omi lets your agent do what it normally does, with the same approval settings Omarchy starts it with. When Claude Code or a Pi extension asks before going on, Omi asks you aloud and shows the command, with common credentials masked. Say “yes” or “confirm” on its own to allow it. Any other reply, Escape, or ten seconds without speech declines. Speech recognition can mistake another sound for a standalone “yes.”
+Omi lets your agent do what it normally does, with the same approval settings Omarchy starts it with. When Claude Code, Codex or a Pi extension asks before going on, Omi asks you aloud and shows the command, with common credentials masked. Say “yes” or “confirm” on its own to allow it. Any other reply, Escape, or ten seconds without speech declines. Speech recognition can mistake another sound for a standalone “yes.”
 
-Codex and Antigravity don't ask during voice turns: Codex reviews its own approvals, and Antigravity runs unattended. Remote voice sessions are read-only.
+Codex reviews its own approvals, so it rarely asks, and Antigravity runs unattended. Remote voice sessions are read-only.
 
 ### Claude's browser extension
 
@@ -2974,6 +2982,8 @@ Your agent can work in apps and on the web with [the Omarchy skills](#the-omarch
 A task can take in several apps, or an app and the web: “Use my computer to put the museum's opening hours on Sunday in my note.” In a task for one app that doesn't list its controls, Omi works from pictures of its window if its model can see.
 
 Omi goes on with your conversation when you start it again: ask about Norway, close it, and an hour later “and how many people live there?” still works. It keeps the last eight exchanges, for up to twelve hours, in memory only, so logging out clears them. What a task or a look at your screen brought into the conversation is only taken up again when your agent runs on a model on this machine, and only within ten minutes. When you have picked another agent, it starts with an empty conversation. Say “new conversation” to start over yourself, which also ends what Omi is working on.
+
+With Claude, the conversation is one long session that goes on after those twelve hours and after logging out, so Omi also remembers what it did for you. Once it gets long, Claude sums it up after Omi closes, so that you don't wait for it. The session is saved on this machine like any other Claude Code session, including screenshots you asked about, and is called _Omi_ in `claude --resume`. “New conversation” starts another one and leaves the old one in that list.
 
 Omi remembers how it did a task, so that the same one goes faster the next time. It keeps what you asked for and the steps it took on this machine, leaves out tasks with passwords in them, and never repeats buying, sending or deleting from memory. Delete `~/.local/state/omarchy/agent-computer-ways.json` to make it forget.
 
@@ -3633,7 +3643,7 @@ Remove it with _Remove > Security > Security Key_.
 
 # Chapter 39: Themes
 
-A theme sets the colors and background of the whole system at once. Omarchy comes with twenty-eight beautiful themes. You can select between them via _Appearance > Theme > Choose_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
+A theme sets the colors and background of the whole system at once. Omarchy comes with thirty beautiful themes. You can select between them via _Appearance > Theme > Choose_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
 
 Each theme styles the desktop, terminal, Neovim, Activity Monitor (btop), your browser (Chrome, Chromium, Edge or Brave), and the entire Omarchy shell: top bar, menu, notifications, volume and brightness popups, and the lock screen. For Obsidian, you must manually select the Omarchy theme via _Appearance > Themes_ inside the app.
 
@@ -3659,6 +3669,7 @@ The icons in the app launcher and dock are drawn in the colors of your theme, so
 
 - _Papercraft_ is the default: everything that comes installed, drawn in one style. Apps known by their logo, like Chrome, HEY, or YouTube, keep its shape and take on the theme's colors.
 - _Arcade_ draws the same apps as 8-bit pixel art, like an old game console would.
+- _Cutout_ draws them as bold hand-cut prints with a paper edge. It is the set _Bound_ comes with.
 - _Original_ shows every app with the icon its maker gave it.
 
 #### Installing and making icon sets
@@ -3749,6 +3760,12 @@ _Solitude_
 
 
 _Starship_
+
+
+_Bound_
+
+
+_Giants_
 
 # Chapter 40: Backgrounds
 
@@ -3899,7 +3916,7 @@ A theme can greet you with a sound when you log in. Add a `startup.mp3`, `startu
 
 A theme can go beyond colors and bring its own of each. They show while your theme is on, and what people had picked themselves comes back with the next one:
 
-- `icons/` holds app icons, laid out like [an icon set](#chapter-39-themes).
+- `icons/` holds app icons, laid out like [an icon set](#chapter-39-themes). To use a set Omarchy already has, name it in `theme.toml` instead: `name = "Cutout"` under `[icons]`. With both, your icons go over that set.
 - `cursors/` holds mouse cursors, laid out like a cursor set.
 - `screensaver/` holds a `screensaver.mp4` that loops, or a `screensaver.frag` shader for the graphics card to draw.
 - `fonts/` holds fonts for the bar, menus and notifications. `family`, the font's name, and `file`, its file in the folder, pick one: under `[font]` in `shell.toml` for a theme with a `colors.toml`, or under `[shell.font]` for one with a `theme.toml`, which holds the whole theme and takes the place of `colors.toml`. The terminal keeps the font people picked, unless a `theme.toml` has a `font` under `[terminal]`.
@@ -4396,7 +4413,7 @@ Turning it on gives you a recovery key, unless the disk already has one. Save it
 
 ## Passwordless login
 
-Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop. Waking from sleep stops asking for your password too. It stays on, with a warning icon in the top bar, until you click that icon or run it again to turn it off, which removes the key from the disk.
+Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you've handed to an agent. _Setup > Security > Passwordless Login_ puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop. Waking from sleep or from an idle screen stops asking for your password too, so you're only asked when you locked the screen yourself. It stays on, with a warning icon in the top bar, until you click that icon or run it again to turn it off, which removes the key from the disk.
 
 While it's on, the encryption no longer protects the machine against someone who takes it: the key travels with it. Turn it on only for as long as you need it. (For hands-off installs of such machines, see [unattended installs](#chapter-6-unattended-installs).)
 
@@ -4446,7 +4463,7 @@ Two more things are locked down that you might expect to be open:
 
 ## Where your software comes from
 
-By default, Omarchy only relies on packages from Arch's own core/extra/multilib repositories (Arch Linux ARM's on ARM machines) and its own Omarchy Package Repository. You can install software from the AUR, but the base install doesn't. Only a few optional installs, like the third-party browsers, pull from the AUR.
+By default, Omarchy only relies on packages from Arch's own core/extra/multilib repositories (Arch Linux ARM's on ARM machines) and its own Omarchy Package Repository. The built-in browser and editor installers also use these repositories. You can still install software from the AUR using _Install > AUR_.
 
 Omarchy's distribution infrastructure (the ISOs, the Omarchy packages, the Arch mirror) is hosted on Cloudflare's CDN, behind its DDoS protection, which keeps it available. Everything is signed, see [signing keys](#signing-keys).
 
