@@ -120,8 +120,8 @@ The flagship picks are the **ASUS Zenbook A14** and **Zenbook A16**, with the **
 
 | Generation | Models |
 | --- | --- |
-| Snapdragon X2 | Acer Swift Spin 14 AI; Anduril BlueChip; ASUS Zenbook A14 (UX3407NA) and Zenbook A16; HP OmniBook Ultra 14 and OmniBook X 14 (14-kr1); Lenovo ThinkPad T14s Gen 7 and Yoga Slim 7 (14Q8Y11); Microsoft Surface Laptop 8 (13.8" and 15") and Surface Pro 12th Edition |
-| Snapdragon X | Acer Aspire 16 AI; ASUS Zenbook A14 (UX3407QA/RA), Zenbook 14 (UX3480QA), Vivobook S 14, S 15, and S 16, and ProArt PZ13; Dell XPS 13 9345 (including Googlebook) and Inspiron 14 5441; HP OmniBook X 14 (14-fe0), OmniBook 5, and OmniBook 3; Lenovo Yoga Slim 7x, ThinkPad T14s Gen 6, IdeaPad Slim 5x, and IdeaCentre Mini; Microsoft Surface Laptop 7 (13.8" and 15"), Surface Pro 11, and Surface Pro 12-inch; Samsung Galaxy Book4 Edge 14" and 16" |
+| Snapdragon X2 | Acer Swift Spin 14 AI; Anduril BlueChip; ASUS Zenbook A14 (UX3407NA) and Zenbook A16; HP OmniBook Ultra 14 and OmniBook X 14 (14-kr1); Lenovo ThinkPad T14s Gen 7, Yoga Slim 7x Gen 11 (14Q8Y11), and IdeaPad Slim 5 (15Q8Y11); Microsoft Surface Laptop 8 (13.8" and 15") and Surface Pro 12th Edition |
+| Snapdragon X | Acer Aspire 16 AI; ASUS Zenbook A14 (UX3407QA/RA), Zenbook 14 (UX3480QA), Vivobook S 14, S 15, and S 16, and ProArt PZ13; Dell XPS 13 9345 (including Googlebook) and Inspiron 14 5441; HP OmniBook X 14 (14-fe0), OmniBook 5, and OmniBook 3 (14-hz0 and 16-bz0); Lenovo Yoga Slim 7x (Gen 9, 14Q8X9), ThinkPad T14s Gen 6, IdeaPad Slim 5x, and IdeaCentre Mini; Microsoft Surface Laptop 7 (13.8" and 15"), Surface Pro 11, and Surface Pro 12-inch; Samsung Galaxy Book4 Edge 14" and 16" |
 | Snapdragon 7c+ | HP OmniBook 3 (16-ct0) |
 
 See [Are We ARM Yet?](https://arewearmyet.com/) for more.
@@ -1627,14 +1627,12 @@ This is very helpful for grabbing addresses out of image footers or phone number
 
 Hold down `Right Alt` and talk, and the dictated text appears in the focused input area. Or press `Alt + Space` to start dictating and again to stop.
 
-Four dictation backends (the programs that do the transcribing) are supported, and the same hotkeys work with every one. Choose one through _Setup > Dictation > Engine_ in the Omarchy menu. Selecting a backend installs it if needed and makes it the default for dictation.
+Two dictation backends (the programs that do the transcribing) are supported, and the same hotkeys work with both. Choose one through _Setup > Dictation > Engine_ in the Omarchy menu. Selecting a backend installs it if needed and makes it the default for dictation.
 
 | Backend | How it works | Settings |
 | --- | --- | --- |
 | [Superwhisper](https://superwhisper.com/) | The default on fresh installs in every other language, where pressing `Alt + Space` for the first time installs it (a 65MB download). Uses cloud processing without offline model downloads | Its own settings window, where you choose cloud or local processing. It's kept up to date by `omarchy update` |
 | [Omarchy](https://github.com/omacom/omarchy-dictation) | The default on fresh installs in Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese, and it hears by itself which of them you speak. Runs entirely on your machine, with no account or background service. A 430MB download, plus about 440MB on Intel Panther Lake, where it runs on the NPU. Also takes out "um"s and false starts | Nothing to set up. It types all at once when you stop, or as you speak with _Setup > Dictation > Live_. Names in the window you dictate into come out right, as it reads the window while you talk, without storing or sending anything. List other names and terms it gets wrong under _Setup > Dictation > Words_, one to a line. While it listens, music and videos pause, a microphone icon shows in the top bar and a glow follows your voice along the bottom of the window |
-| [Voxtype](https://voxtype.io/) | Runs on your machine. Loads a base English model that takes up 150MB | Change the model with `voxtype setup model`, and other settings in `~/.config/voxtype/config.toml` |
-| [Hex](https://anoma.ly/hex/) | Runs on your machine. Downloads its speech model during setup and runs as the `hex.service` user service | Open its window from the tray icon in the top bar or by running `hex` to change the model and other settings |
 
 Run `omarchy default dictation` to see which one is selected.
 
@@ -2963,7 +2961,7 @@ New recipes and recommendations arrive with `omarchy update`, through the packag
 
 ### Talk to Omi
 
-Press `Super + D` and start talking. Omi comes with the same speech model as Omarchy Dictation and works even if you remove Dictation. It hears Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. It speaks English; in the others it answers in text, and offers a voice to download the first time you start it. In any other language Omi starts in English and offers a speech model for yours.
+Press `Super + D` and start talking. If you don't say anything for two seconds, Omi greets you. Omi comes with the same speech model as Omarchy Dictation and works even if you remove Dictation. It hears Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. It speaks English; in the others it answers in text, and offers a voice to download the first time you start it. In any other language Omi starts in English and offers a speech model for yours.
 
 Omi follows your Omarchy language. Use `omarchy voice language da` to choose Danish independently, or `omarchy voice language auto` to follow Omarchy again. Omi makes an offer once for the language you use. Choose **Install** to download it in the background or **Not now** to dismiss it. Once you have installed one, Omi also offers the one for your new language when you switch. In any language but English, **Setup → Default → Omi → Install** installs it whenever you want. If you chose a language yourself that Omi can't hear, it needs that speech model before it starts.
 
@@ -2971,7 +2969,9 @@ In English, Omi speaks with a small voice that comes with Omarchy and starts alm
 
 Danish uses Supertonic 3 INT8. Its default `woman` preset is F1. Select `omarchy voice voice man` for M1.
 
-Omi is a voice for [your default agent](#the-default-agent): Claude, Codex, Antigravity, Pi, or a local model, which runs in Pi with its usual tools and skills. If you haven't picked a default agent, it uses the local model. A local model that is set up but not running is started; Omi never downloads one by itself. Without an agent that works with voice, Omi tells you, and opens the agents panel so you can pick one when it is able to act on your desktop.
+In English, quick commands like “move this window to workspace three”, “turn it up” or “open Docker” don't need an agent or the internet: a small model that comes with Omarchy does them at once.
+
+For everything else, Omi is a voice for [your default agent](#the-default-agent): Claude, Codex, Antigravity, Pi, or a local model, which runs in Pi with its usual tools and skills. If you haven't picked a default agent, it uses the local model. A local model that is set up but not running is started; Omi never downloads one by itself. Without an agent that works with voice, Omi tells you, and opens the agents panel so you can pick one when it is able to act on your desktop.
 
 `omarchy voice status --json` says what answered the last turn.
 
@@ -3811,7 +3811,7 @@ Omarchy uses one monospace font for everything: the terminal, the top bar, and a
 
 Change it under _Appearance > Font_ in the Omarchy menu (`Super + Space`).
 
-Install other popular programming fonts via _Appearance > Font > Install_: Cascadia Mono, Meslo LG Mono, Fira Code, Victor Code, Bitstream Vera Mono, Iosevka, and Maple Mono CN are all one click away. They come in their Nerd Font versions, which add the icon glyphs the top bar and terminal rely on. Installing one also switches the whole system to it, and you can switch back any time under _Appearance > Font_.
+The list also has other popular programming fonts: Cascadia Mono (as CaskaydiaMono), Meslo LG Mono, Fira Code, Victor Mono, Bitstream Vera Mono (as BitstromWera), Iosevka, and Maple Mono CN. Pick one you don't have yet, and Omarchy downloads it before switching to it. They come in their Nerd Font versions, which add the icon glyphs the top bar and terminal rely on.
 
 ## Chinese, Japanese, and Korean
 
