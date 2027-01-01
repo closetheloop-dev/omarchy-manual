@@ -14,7 +14,7 @@ Let's get started with the basics.
 
 On an Apple Silicon Mac, you install from macOS instead, with no ISO or USB stick. See [Omarchy for Apple Silicon](#omarchy-for-apple-silicon).
 
-On other supported machines, Omarchy installs from a USB stick in under a minute on the fastest modern machines and no more than 5 minutes even on an older computer. The installation is always fully encrypted, and a full-disk install wipes the selected drive, so be sure to take a backup before using an existing one!
+On other supported machines, Omarchy installs from a USB stick in as little as a few seconds on the fastest modern machines and no more than 30 seconds even on an older computer. The installation is always fully encrypted, and a full-disk install wipes the selected drive, so be sure to take a backup before using an existing one!
 
 1. [Download the Omarchy ISO](https://omarchy.org/) for your machine (see [which ISO](#which-iso) below).
 2. Put it on a USB stick. Use [Rufus](https://rufus.ie/) on Windows, [balenaEtcher](https://etcher.balena.io/) on Mac, or [caligula](https://github.com/ifd3f/caligula) on Linux.
@@ -71,25 +71,13 @@ There's no option to install without encryption. It's the safe, responsible choi
 
 For a machine that has to boot with nobody there to type the disk password, like a remote machine or one you've handed to an agent, turn on [Passwordless login](#passwordless-login) instead.
 
-### Language
-
-Omarchy speaks 50 languages, the same set as omarchy.org, and English is the default. To switch, open the Omarchy menu and go to _Setup > Region > Language_, or run `omarchy language <code>` in a terminal (`omarchy language list` shows the codes). The menu, desktop, and Omarchy's own notifications change language immediately, and every app you open afterwards follows too. Apps that were already open switch once you restart them.
-
-
-
-To keep the language but write dates, times, numbers, money, units and paper sizes the way another region does (English with European dates and a 24-hour clock, say), pick a region under _Setup > Region > Formats_, where each choice shows a sample, or run `omarchy region formats <code>` (`omarchy region formats list` shows the codes). _Same as language_ goes back to the language's own formats. Like a language switch, it reaches the apps you open afterwards.
-
-Omarchy comes in two editions. The China edition has Omarchy's China mirrors (the servers updates download from), and apps that work in mainland China in place of blocked ones, with their hotkeys. The global edition is everything else. The installer picks the China edition from a mainland China timezone.
-
-To switch, pick _China_ or _Global_ under _Setup > Region > Edition_, or run `omarchy region set cn` or `omarchy region set global`. It adds the edition's apps and hotkeys and updates the system from its mirrors straight away; developer tools such as npm, pip and Go follow after your next restart.
-
 ### Help if you're stuck
 
 If you get stuck, you can usually find someone willing to help in the _#omarchy-help_ channel on [the community Discord](https://omarchy.org/discord).
 
 # Chapter 3: Supported Hardware & Virtual Machines
 
-On a PC with an Intel or AMD processor, you install Omarchy with the x86 ISO as described in [Installing Omarchy](#chapter-2-installing-omarchy). This chapter covers everything else: the ARM machines and Macs Omarchy supports, how to try it in a virtual machine, and the community projects that take it further.
+On a PC with an Intel or AMD processor, you install Omarchy with the x86 ISO as described in [Installing Omarchy](#chapter-2-installing-omarchy). This chapter covers everything else: the ARM machines and Macs Omarchy supports, and how to try it in a virtual machine.
 
 ## Supported machines
 
@@ -104,7 +92,7 @@ On a PC with an Intel or AMD processor, you install Omarchy with the x86 ISO as 
 
 ### NVIDIA RTX Spark laptops
 
-The ASUS ProArt P14 and the Dell XPS 16 Creator Edition are fully supported. Install with the ARM ISO, as in [Installing Omarchy](#chapter-2-installing-omarchy).
+The ASUS ProArt P14 and the Dell XPS 16 Creator Edition are fully supported. Install with the ARM ISO, as in [Installing Omarchy](#chapter-2-installing-omarchy). We're working on getting the RTX Spark machines from MSI, Lenovo, and HP certified soon too.
 
 Update the laptop's firmware first: on pre-release firmware the NVIDIA GPU can't start, and the desktop is drawn by the processor instead.
 
@@ -116,7 +104,7 @@ The DGX Spark runs the full Omarchy desktop, so it can be your everyday computer
 
 Install with the Snapdragon ISO. Omarchy installs the sound, battery, and graphics firmware for your model, so it works even on a machine that never had Windows on it.
 
-The flagship picks are the **ASUS Zenbook A14** and **Zenbook A16**, with the **Lenovo Yoga Slim 7x** right behind. All verified models:
+The flagship picks are the **ASUS Zenbook A14** and **Zenbook A16**, and the **Lenovo Yoga Slim 7x**. All verified models:
 
 | Generation | Models |
 | --- | --- |
@@ -140,19 +128,9 @@ A virtual machine (VM) lets you try Omarchy inside the operating system you alre
 | VirtualBox | [You can run Omarchy inside that too](https://github.com/omacom/omarchy/discussions/176), but performance probably won't be great |
 | VMware Workstation on Windows 11 | [Omarchy has been set up inside of that as well](https://github.com/omacom/omarchy/discussions/572) |
 
+Already on Omarchy? Omamox runs more Omarchy machines inside it, which is handy for trying something out or giving an agent a computer of its own. Install it with `omarchy pkg add omamox`, then run `omarchy vm open`.
+
 You can also try Omarchy on a real PC without installing it: press `Space` on the installer's welcome screen, as described in [Installing Omarchy](#chapter-2-installing-omarchy).
-
-## Community projects
-
-These are made by members of the community, not by Omarchy itself.
-
-### Steam Deck
-
-The Steam Deck runs on Arch, which means you can run Omarchy on your Steam Deck. Altynbek Orumbayev has [a full setup script and explanation on how to do it](https://github.com/aorumbayev/deckarchy). How cool is that!
-
-### NixOS
-
-Omarchy is really Arch + Hyprland, but Henry Sipp has [ported the essence of the setup to NixOS](https://github.com/henrysipp/omarchy-nix). So if you've been nix-pilled, here's a good starting point. It may or may not stay up-to-date with the latest Omarchy changes, but it's pretty cool none the less!
 
 ## Something else!
 
@@ -716,7 +694,7 @@ The top bar has three sections:
 
 - **Left:** the Omarchy logo (which opens the Omarchy menu) and the workspace indicators.
 - **Center:** the status [indicators](#indicators), the clock, Elsewhen (a world clock), the weather, and an Omarchy update badge.
-- **Right:** the system tray (icons from running apps), the keyboard layout, agents, bluetooth, audio, network, display, and power.
+- **Right:** the system tray (icons from running apps), the keyboard layout, agents, bluetooth, audio, network, display, and power. When several people [share the computer](#sharing-a-computer), there is an icon for switching between them at the end.
 
 
 
@@ -1095,7 +1073,7 @@ Resizing uses the two keys right of 0, whatever your keyboard prints on them: `-
 | `Super + Ctrl + .` | Transcode media |
 | `Super + Shift + Ctrl + A` | Start your default agent |
 | `Power` key | System menu |
-| `Super + Shift + Copilot` key | Omarchy menu |
+| `Copilot` key | Start or stop talking with Omi |
 
 ## Adjustments
 
@@ -1606,6 +1584,13 @@ A 4K screen recording or a raw HEIC off your phone is often too big to just send
 Pictures go to jpg or png at high, medium, or low, which cap the width at 3160, 2160, and 1080 pixels. Videos go to mp4 or an animated gif at 4k, 1080p, or 720p. The converted file is written next to the original with the resolution in the name (`demo-1080p.mp4`), and the path is copied to the clipboard as a file URI, so you can paste it directly into an app that takes file drops.
 
 It works from the terminal too, if you already know what you want: `omarchy transcode ~/Videos/demo.mov mp4 1080p`. There's also `omarchy transcode ascii`, which turns an image into ASCII art. That one's mostly for [branding](#chapter-42-branding).
+
+### Upscaling and transcribing
+
+Two more commands use [local models](#local-models), so nothing leaves your machine:
+
+- `omarchy media upscale photo.png --5k` makes a picture larger, and saves it next to the original. Set up the model first with `omarchy models use best upscale`.
+- `omarchy media transcribe meeting.m4a` prints what's said in a recording or video, and `omarchy media transcribe talk.mp4 -o talk.srt` makes subtitles. Set up the model first with `omarchy models use best voice`.
 
 ## Sending it somewhere
 
@@ -2829,6 +2814,12 @@ Except for Hermes and OpenClaw, every agent is a package from Omarchy's own repo
 
 Since the system's package manager keeps them current, the agents' own updaters are turned off: `claude update` or an update button in an app has nothing to do. If you'd rather run an agent from its own installer, use that and leave Omarchy's package uninstalled; a copy already on your `PATH` counts as installed. Skip `curl | bash` installers that put a second copy ahead of Omarchy's on `PATH`, such as x.ai's for `grok`.
 
+### Reaching an agent from your other devices
+
+_Install > AI > Service_ keeps Claude Code, Codex, or Antigravity running in the background, so you can start and steer work on this machine from that agent's apps elsewhere. It starts at boot, before you've logged in, and uses the agent's default account: Claude needs a claude.ai sign-in and Codex a ChatGPT one. Claude works in `~/Work`, unless you pick another directory with `omarchy install ai service --dir <path> claude`.
+
+Antigravity's service lets the agent run commands without asking, and changes that setting for Antigravity in the terminal too. Take a service away again under _Remove > AI > Service_.
+
 ### DeepSeek Harness
 
 `dsh` opens its browser UI on `127.0.0.1:3080`, with the launch directory as its default workspace.
@@ -2971,7 +2962,24 @@ Danish uses Supertonic 3 INT8. Its default `woman` preset is F1. Select `omarchy
 
 In English, quick commands like “move this window to workspace three”, “turn it up” or “open Docker” don't need an agent or the internet: a small model that comes with Omarchy does them at once.
 
+You can add quick commands of your own, which also run without an agent. Put them in a `.toml` file in `~/.config/omarchy/voice/commands/`:
+
+```toml
+[words.room]
+"living room" = "living-room"
+"kitchen" = "kitchen"
+
+[[command]]
+say = ["(set|dim) (the )?{room} lights? to {number}"]
+run = ["my-lights", "{room}", "{number}"]
+reply = "{room} lights at {number} percent."
+```
+
+`say` lists regular expressions for the whole request, in lowercase. `{room}` stands for any of the words listed under it, and `{number}` is built in. `run` is the command with its arguments, and `reply` is what Omi says once it worked.
+
 For everything else, Omi is a voice for [your default agent](#the-default-agent): Claude, Codex, Antigravity, Pi, or a local model, which runs in Pi with its usual tools and skills. If you haven't picked a default agent, it uses the local model. A local model that is set up but not running is started; Omi never downloads one by itself. Without an agent that works with voice, Omi tells you, and opens the agents panel so you can pick one when it is able to act on your desktop.
+
+Double-click Omi, or run `omarchy voice open`, to go on in a terminal: it closes Omi and opens the agent with the conversation so far. With Claude it is the same conversation, so Omi also knows what you said there when you call her again.
 
 `omarchy voice status --json` says what answered the last turn.
 
@@ -3571,7 +3579,7 @@ This chapter covers how your machine saves power: the power profile it runs in, 
 
 A power profile trades performance against battery life. On a laptop, Omarchy remembers your profile separately for plugged in and running on battery, and switches between the two as you plug and unplug. Out of the box that means performance on AC and balanced on battery.
 
-The quickest way to change it is the power panel in the top bar (`Super + Ctrl + P`), which lists the profiles your machine offers. On supported laptops it also sets a charge limit, with a top-up to 100% for when you travel.
+The quickest way to change it is the power panel in the top bar (`Super + Ctrl + P`), which lists the profiles your machine offers. If your laptop has a performance key, it cycles through them. On supported laptops it also sets a charge limit, with a top-up to 100% for when you travel.
 
 
 
@@ -3884,7 +3892,7 @@ A theme is a folder in `~/.config/omarchy/themes`. Its heart is one file of colo
 
 There are three ways to make one:
 
-- **With an agent.** Choose _Vibe Studios > Theme_ in the agents panel, open Theme Studio from the app launcher, or run `omarchy studio theme`, and describe a look, a mood, or a place. Theme Studio draws the theme as a desktop while your agent works on it. Click the desktop to see the menu and panels, and again to see only the wallpaper, change any color or wallpaper yourself, and press _Apply theme_ when you like it. Tick _A full theme_ to get one with everything a theme can hold: light and dark, window corners, gaps and borders, animations, see-through terminals, menus, cursors, and logos. _In this theme_ shows what a theme has and adds what it lacks, so a simple one can grow later.
+- **With an agent.** Choose _Vibe Studios > Theme_ in the agents panel, open Theme Studio from the app launcher, or run `omarchy studio theme`, and describe a look, a mood, or a place. Theme Studio draws the theme as a desktop while your agent works on it. Switch it between windows, the menu and panels, and only the wallpaper, change any color or wallpaper yourself, and press _Apply theme_ when you like it. Choose _Full theme_ to get one with everything a theme can hold: light and dark, window corners, gaps and borders, animations, see-through terminals, menus, cursors, and logos. _Add to this theme_ adds what a theme lacks, so a simple one can grow later.
 - **By hand.** Copy one of the existing themes as a base (look in `/usr/share/omarchy/themes`), then tweak to your delight.
 - **With Aether.** The included Aether application lets you create a new theme using a lovely GUI to play with colors and search for backgrounds. Start it from the apps grid on `Super + Alt + Space`.
 
@@ -4094,7 +4102,7 @@ Look, this is your computer. You can do whatever you want with it. But if you in
 
 # Chapter 45: Common Tweaks
 
-These are the small changes people most often make to the look of Omarchy. For where the config files live and how they work, see [configuration files](#chapter-44-configuration-files-dotfiles).
+These are the small changes people most often make to Omarchy. For where the config files live and how they work, see [configuration files](#chapter-44-configuration-files-dotfiles).
 
 Occasionally a system update has to restore a config to its original condition. If this happens, your changes aren't lost, but put in a `.bak.<timestamp>` file next to the original.
 
@@ -4135,6 +4143,18 @@ Omarchy has a handful of settings for when the screen is hard to read or too bus
 - **Dictation instead of typing.** Hold `Right Alt` and talk. See [dictation](#chapter-15-text-extraction--dictation).
 
 Omarchy doesn't come with a screen reader, an on-screen keyboard, or sticky keys.
+
+### Language and region
+
+Omarchy speaks 50 languages, the same set as omarchy.org, and English is the default. To switch, open the Omarchy menu and go to _Setup > Region > Language_, or run `omarchy language <code>` in a terminal (`omarchy language list` shows the codes). The menu, desktop, and Omarchy's own notifications change language immediately, and every app you open afterwards follows too. Apps that were already open switch once you restart them.
+
+
+
+To keep the language but write dates, times, numbers, money, units and paper sizes the way another region does (English with European dates and a 24-hour clock, say), pick a region under _Setup > Region > Formats_, where each choice shows a sample, or run `omarchy region formats <code>` (`omarchy region formats list` shows the codes). _Same as language_ goes back to the language's own formats. Like a language switch, it reaches the apps you open afterwards.
+
+Omarchy comes in two editions. The China edition has Omarchy's China mirrors (the servers updates download from), and apps that work in mainland China in place of blocked ones, with their hotkeys. The global edition is everything else. The installer picks the China edition from a mainland China timezone.
+
+To switch, pick _China_ or _Global_ under _Setup > Region > Edition_, or run `omarchy region set cn` or `omarchy region set global`. It adds the edition's apps and hotkeys and updates the system from its mirrors straight away; developer tools such as npm, pip and Go follow after your next restart.
 
 # Chapter 46: Shell Plugins
 
@@ -4396,6 +4416,18 @@ An encrypted install has two passwords: one unlocks the drive at boot, the other
 - On a machine without drive encryption, it changes just your login password.
 - If a change is interrupted, run _Update > Password_ again. It asks for the password that unlocks the drive now, finishes the change, and sets your login password to it.
 - To change the password of another encrypted drive, run `omarchy drive password` in a terminal.
+
+## Sharing a computer
+
+_Setup > Users > Add_ gives someone else an account on your computer. Everyone picks a password of their own, and that password is all it takes to say who you are: type yours when the computer starts and it opens your desktop, type theirs and it opens theirs. The login screen works the same way.
+
+To change person, lock the screen and have them type their password. Your desktop stays open behind theirs, and comes back as you left it when you lock theirs and type yours. The people icon at the right end of the top bar shows who is signed in and how much space everyone's files take; picking someone there locks the screen for you. Shutting down or restarting warns you when somebody else is still signed in.
+
+- **Administrators** can change the system and add or delete people. **Standard** users can't.
+- Each password must be different from everyone else's. An administrator can set a new one for anybody under _Setup > Users_. Standard users change their own under _Update > Password_, unless the computer is encrypted, where an administrator does it.
+- On an encrypted computer every person's password opens the disk, so the disk is only as safe as the weakest of them. Accounts keep people out of each other's files in everyday use, but someone who can open the disk and knows how can read everything on it, so share a computer with people you trust.
+- Disk Lock (below) works for one person. Adding a second turns it off, along with its recovery key.
+- When you delete someone, their password stops opening the disk. You can keep their files, which then become yours.
 
 ## Passwordless sudo
 
@@ -4819,7 +4851,7 @@ This will display Sunday 10:55 AM.
 
 ### How do I change my timezone?
 
-Run _Setup > Region > Timezone_ in the Omarchy menu and pick from the list. If the timezone is right but the clock itself has drifted, _Update > Time_ restarts the time synchronization for you.
+Run _Setup > Region > Timezone_ in the Omarchy menu and pick from the list. When you travel, Omarchy notices that the local time is different and offers to switch. If the timezone is right but the clock itself has drifted, _Update > Time_ restarts the time synchronization for you.
 
 ## Network and disks
 
